@@ -1,29 +1,97 @@
 # Miami ring station
 
-Walk, drive, fly and dock around a spinning space station with Miami Beach and downtown laid along the inside. The ring
-goes from 120 m to 2,000 km across, and you can change its spin and feel what that does to gravity.
+Walk, drive, fly and dock around a spinning space station with Miami laid along the inside. The ring goes from 120 m to
+2,000 km across. Change its size and spin, and see what that does to gravity.
 
-![The ring from outside, a speedboat at night, parked cars, the docking shuttle's cockpit, Ocean Drive at night and an alligator](preview.jpg)
+It is one web page in plain JavaScript and WebGL2, with no libraries.
 
-It is one web page written in plain JavaScript and WebGL2, with no libraries.
+![Ocean Drive at sunset, with the street and beach curving up and overhead](screenshots/ocean-drive-sunset.jpg)
 
-## Run it
+## Watch the demo
 
-Open `dist/index.html` in a browser that supports WebGL2. Nothing needs installing. The page loads its fonts from
-Google Fonts and otherwise works offline.
+[![Watch the video demo on YouTube](https://img.youtube.com/vi/DpYJrldj22g/maxresdefault.jpg)](https://youtu.be/DpYJrldj22g)
 
-It has only been tested in Chrome on a Mac.
+**[▶ Watch it on YouTube](https://youtu.be/DpYJrldj22g)**
 
-## What's in it
+## Try it
 
-- **Ways to look around:** on foot, driving, riding a lift to the hub, flying, or from outside. Click for mouse look and
-  press Esc to let go.
-- **Eleven guided tours** with play, pause, rewind and fast forward. You can take over at any point.
-  They include a night speedboat race, a jump from the hub, a day in 60 seconds, an alligator crossing the road, and
-  docking a shuttle with the spinning hub.
-- **Real physics:** thrown balls, jumps and falls follow the true paths for the ring's size and spin.
-- **Music**, off until you press the button. It is played by a small synth in the page. The docking tour plays
-  *The Blue Danube* (Johann Strauss II, 1867).
+1. Open [`dist/index.html`](dist/index.html) here on GitHub and click **Download raw file**. It is the whole thing in one
+   3.3 MB file, so you don't need the rest of the repo.
+2. Open the downloaded file in a browser that supports WebGL2.
+3. Pick a tour under **Facts and tours**, or click the picture and start walking.
+
+It loads its fonts from Google Fonts and otherwise works offline. It has only been tested in Chrome on a Mac.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![The ring from outside with Earth behind it](screenshots/outside.jpg) | ![The city at noon from above Ocean Drive](screenshots/noon.jpg) |
+| The ring from outside, 450 m across | Noon, in "A day in 60 seconds" |
+| ![A speedboat in the air beside a cruise ship at night](screenshots/speedboat.jpg) | ![A speedboat heading for the downtown skyline at night](screenshots/skyline.jpg) |
+| Weightless for a second off another boat's wake | Racing to downtown across Biscayne Bay |
+| ![The shuttle cockpit, lined up with the docking slot in the hub](screenshots/docking.jpg) | ![The shuttle docked in a bay lit teal, with the boarding arm out](screenshots/docked.jpg) |
+| Matching the station's spin, as in *2001* | Docked in the hub |
+| ![An alligator crossing the road in front of a taxi](screenshots/alligator.jpg) | ![Looking down at the ring and Earth while falling from the hub](screenshots/hub-jump.jpg) |
+| Every so often, an alligator crosses | Jumping from the hub |
+| ![Neon hotels and traffic on Ocean Drive at night](screenshots/ocean-drive-night.jpg) | ![The page with its controls showing](screenshots/controls.jpg) |
+| Ocean Drive at night | The controls: size, spin, time of day and more |
+
+<details>
+<summary>On a phone</summary>
+
+<img src="screenshots/phone.jpg" width="320" alt="The page at phone size, with the tour controls above the size and spin sliders">
+
+</details>
+
+## The tours
+
+You can play, pause, rewind and fast-forward every tour, or take over at any point.
+
+- Cruise Ocean Drive at sunset
+- Drive until the car floats
+- Throw a ball that never lands
+- Run until you weigh nothing
+- Jump from the hub
+- Dock like in *2001*
+- Grow from three blocks to the whole city
+- Wait for the alligator to cross
+- Race a speedboat to downtown at night
+- A day in 60 seconds
+- See Miami's lights arch overhead
+
+## Ring sizes
+
+The slider covers everything from 120 m to 2,000 km, with shortcuts for these sizes:
+
+| Shortcut | Diameter |
+|---|---|
+| Small wheel | 120 m |
+| *2001*'s Station V | 300 m |
+| Easy spin | 450 m |
+| Stanford torus | 1.8 km |
+| O'Neill cylinder | 8 km |
+| City ring | 120 km |
+| Bishop ring | 2,000 km |
+
+Thrown balls, jumps and falls follow the true paths for the ring's size and spin.
+
+## Controls
+
+Click the picture to look around with the mouse, and press Esc to free it.
+
+| | Keys |
+|---|---|
+| On foot | W A S D to walk, Shift to run, Space to jump |
+| Driving | W and S for gas and brake, A and D to steer, Space to hop |
+| Speedboat | W and S for the throttle, A and D to steer |
+| Flying | W A S D to fly, E and Q for up and down, Shift for speed |
+| Docking the shuttle | W for forward, S for back, A and D to roll |
+| Tours | J, K and L to rewind, pause and fast-forward |
+| Anywhere | F throws a ball, G drops one, N changes the time of day, M turns the music on or off, H hides the controls |
+
+Music is off until you turn it on. The page plays it on its own small synth. During the docking tour, that's
+*The Blue Danube* (Johann Strauss II, 1867).
 
 ## Build it
 
@@ -43,6 +111,8 @@ older-graphics test pages.
 
 ## Where things are
 
+This is a complete working folder, so it keeps every test picture and old version. It takes up about 570 MB.
+
 | Path | What it is |
 |---|---|
 | `v3/` | The current source |
@@ -57,13 +127,12 @@ older-graphics test pages.
 | `osm/`, `convert.mjs` | Map downloads, and the script that lays them along the ring |
 | `sculpt/` | Scripts that generate the people, cars and alligator |
 | `dist/` | Built pages |
+| `screenshots/` | The pictures on this page |
 | `v1/`, `v2*/`, `v*-live/`, `v3-pre*/` | Earlier versions |
 | `bt/`, `dk/`, `dy/`, `lp/`, `tl*/` and loose files | Test scripts, results and pictures |
 
 **Don't edit `v3/shaders.js` or `v3/frame.js`.** `rebuild.sh` generates them from `_s1.js` and `_f2.js`, and overwrites
 any changes.
-
-This is a complete working folder, so it keeps every test picture and old version. It takes up about 570 MB.
 
 ## Test it
 
