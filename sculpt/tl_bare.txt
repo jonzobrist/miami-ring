@@ -1,0 +1,6 @@
+legsm_hi 2000
+legsm_mid 380
+legsm_lo 96
+legsf_hi 2000
+legsf_mid 380
+legsf_lo 96

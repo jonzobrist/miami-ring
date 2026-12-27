@@ -1,0 +1,3 @@
+dress_hi 4400
+dress_mid 640
+dress_lo 220

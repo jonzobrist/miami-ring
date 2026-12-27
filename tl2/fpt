@@ -1,0 +1,3 @@
+eval {"grow14":[60,17,1,2],"grow26":[60,17,1,2],"cruise30":[60,17,1,2],"float8":[60,17,1,2],"orbit20":[60,17,1,2],"run10":[60,17,1,2],"arch10":[60,17,1,2],"gator12":[60,17,1,2],"gator20":[60,17,1,2],"gator42":[60,17,1,2],"err":0}
+no console output
+timeout 90 node shot.mjs fptg.json  2.18s user 1.45s system 10% cpu 34.427 total

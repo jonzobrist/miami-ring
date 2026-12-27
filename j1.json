@@ -1,0 +1,1 @@
+[{"out":"a1.jpg","js":"return ring.facts"},{"out":"a2.jpg","js":"ring.setView('out');","wait":900}]

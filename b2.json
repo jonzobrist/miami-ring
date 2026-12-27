@@ -1,0 +1,1 @@
+[{"js":"document.body.classList.add('bare'); ring.resize(120);ring.me.yaw=-.35;ring.me.pitch=.2;","wait":10,"size":[1500,844]},{"out":"t5.jpg","wait":1800},{"out":"t6.jpg","js":"ring.resize(1800);ring.me.yaw=-.3","wait":1800},{"out":"t7.jpg","js":"ring.resize(8000);ring.me.yaw=-.3;ring.me.pitch=.2","wait":1800},{"out":"t8.jpg","js":"ring.resize(120000);","wait":1800}]

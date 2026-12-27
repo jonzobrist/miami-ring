@@ -1,0 +1,6 @@
+import fs from 'fs';const r=f=>fs.readFileSync((process.env.SRC||'v3')+'/'+f,'utf8').trimEnd(),test=process.argv[2]==='test',out=test?'dist/test.html':'dist/index.html';
+let p=r('page.html');for(const [k,f] of [['MAP','map.b64'],['PHYS','phys.js'],['SHADERS','shaders.js'],['ENGINE','engine.js'],['MUSIC','music.js'],['MAIN','main.js'],['FRAME','frame.js'],['MODELS','models.b64'],['CAST','cast.js'],['GATOR','gator.js'],['TOURS','tours.js']])p=p.replace('//@'+k,()=>r(f));
+p=p.replace('//@HOOKS\n',test?'Object.assign(window,{CROWDX:CROWD,CARX:CAR,GATE,GATOR,T:{screens,fit,gl,cv,PR,FB:()=>FB,mapOf,dOf,zOf,odAt,bAt,roadIn,shore,dry,placeName,draw,orb,goTo,launch,traffic:()=>traffic,gen:()=>gen,GRP,BLD,ROAD,SIGN,Music,look,plants,PV,PATH,odRange,key,stepMe,camera,TOURS,seek,wind,playPause,mode,setRing,time:()=>time,spin:()=>spin,spokeZ,dm:()=>dm,roofAt,MAP}});\n':'');
+if(test)p=p.replace('CAR.place(autos,',"CAR.place(autos.concat(window.SHOWC?SHOWC(Sc,cam):[]),").replace('CROWD.place(cast.filter',"CROWD.place((window.SHOWP?SHOWP(Sc,cam,cast):cast).filter");
+if(/\/\/@[A-Z]+/.test(p.replace(/\/\/@HOOKS/,'')))throw new Error('placeholder left');
+fs.mkdirSync('dist',{recursive:true});fs.writeFileSync(out,p+'\n');console.log('built',out,p.length);

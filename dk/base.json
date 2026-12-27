@@ -1,0 +1,5 @@
+[{"js":"document.body.classList.add('bare');ring.resize(300);ring.st.x=Math.sqrt(.168);ring.resize(300);ring.setMood('night');ring.setView('fly',true);const {R}=ring.facts;window.P=(z,r,yaw,pitch)=>{ring.me.S=0;ring.me.h=R-r;ring.me.z=z;ring.me.yaw=yaw;ring.me.pitch=pitch;};ring.st.still=true;P(600,0,-Math.PI/2,0);return [ring.facts,T.dm(),T.spin()]","wait":2500,"size":[1500,844]},
+{"js":"P(600,0,-Math.PI/2,0);ring.st.view='foo';","wait":900,"size":[1500,844],"out":"dk/b1.jpg"},
+{"js":"P(300,40,-Math.PI/2,-.1)","wait":900,"size":[1500,844],"out":"dk/b2.jpg"},
+{"js":"P(150,0,-Math.PI/2,0)","wait":900,"size":[1500,844],"out":"dk/b3.jpg"},
+{"js":"P(90,30,-Math.PI/2-.7,.4)","wait":900,"size":[1500,844],"out":"dk/b4.jpg"}]

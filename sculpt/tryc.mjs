@@ -1,0 +1,5 @@
+import { build, wheel, MODELS } from './cars.mjs'; import { pack } from './lib.mjs'; import fs from 'fs'; import zlib from 'zlib';
+const want = process.argv[2] ? process.argv[2].split(',') : Object.keys(MODELS), out = []; const spec = {};
+for (const n of want) { const t = Date.now(); if (n === 'wheel') { const w = wheel(); w.forEach((m, i) => out.push(['wheel' + i, m])); console.log(n, w.map(m => m.T.length / 3).join(' '), Date.now() - t); continue; } const c = build(n); spec[n] = c.spec; for (const k of ['hi', 'mid', 'lo']) out.push([n + '_' + k, c[k]]); console.log(n, ['hi', 'mid', 'lo'].map(k => c[k].T.length / 3).join(' '), 'verts', c.hi.P.length / 3, Date.now() - t + 'ms'); }
+for (const [n, m] of out) { fs.writeFileSync('out_' + n + '.json', JSON.stringify({ P: Array.from(m.P, x => +x.toFixed(4)), N: Array.from(m.N, x => +x.toFixed(3)), A: Array.from(m.A, x => +x.toFixed(2)), M: [...m.M], T: [...m.T] })); } if (Object.keys(spec).length) for (const n in spec) fs.writeFileSync('spec_' + n + '.json', JSON.stringify(spec[n]));
+const b = pack(out); console.log('packed', b.length, 'zipped', zlib.gzipSync(b, { level: 9 }).length);

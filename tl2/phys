@@ -1,0 +1,28 @@
+ok   R=60 S one-step vs ODE 8.2067045 vs 8.2067045
+ok   R=60 h one-step vs ODE -3.3043362 vs -3.3043362
+ok   R=60 S 200 steps vs one 8.2067045 vs 8.2067045
+ok   R=60 S one-step vs ODE -7.8506790 vs -7.8506790
+ok   R=60 h one-step vs ODE 4.3829480 vs 4.3829480
+ok   R=60 S 200 steps vs one -7.8506790 vs -7.8506790
+ok   R=224 S one-step vs ODE 1.3931656 vs 1.3931656
+ok   R=224 h one-step vs ODE 5.4218477 vs 5.4218477
+ok   R=224 S 200 steps vs one 1.3931656 vs 1.3931656
+ok   R=900 S one-step vs ODE 14.287320 vs 14.287320
+ok   R=900 h one-step vs ODE 7.1852674 vs 7.1852674
+ok   R=900 S 200 steps vs one 14.287320 vs 14.287320
+ok   R=60000 S one-step vs ODE 22.258016 vs 22.258016
+ok   R=60000 h one-step vs ODE 17.351750 vs 17.351750
+ok   R=60000 S 200 steps vs one 22.258016 vs 22.258016
+ok   R=1000000 S one-step vs ODE -21.919275 vs -21.919275
+ok   R=1000000 h one-step vs ODE 23.242384 vs 23.242384
+ok   R=1000000 S 200 steps vs one -21.919275 vs -21.919275
+ok   drop 1.5 m at 120 m ring -0.22963890 vs -0.22962814
+ok   rpm for 1 g at 120 m 3.8606115 vs 3.8610000
+ok   rpm for 1 g at 1.8 km (Stanford torus ~1) 0.99680559 vs 0.99700000
+ok   rpm for 1 g at 8 km (O'Neill ~0.47) 0.47282641 vs 0.47300000
+ok   300 m at 1 rpm is lunar g 0.16773659 vs 0.16800000
+ok   ball at minus rim speed hovers 1.6000000 vs 1.6000000
+ok   ...and laps the ring -500.06957 vs -500.06957
+ok   running at rim speed is weightless 0.0000000 vs 0.0000000
+all passed
+  0.18s user 0.02s system 130% cpu 0.156 total

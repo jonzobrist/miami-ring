@@ -1,0 +1,3 @@
+jeans_hi 2800
+jeans_mid 460
+jeans_lo 120

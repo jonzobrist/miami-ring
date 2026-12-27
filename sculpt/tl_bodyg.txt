@@ -1,0 +1,3 @@
+bodyg_hi 5400
+bodyg_mid 760
+bodyg_lo 160

@@ -1,0 +1,4 @@
+ring.resize(120);ring.setView('foot');GATE.begin(2899,-21,T.time()-26,20);const e=GATE.ev,h=e.path(GATE.state(26).s+1);ring.me.S=e.S0+h[0]-6;ring.me.z=h[1]+4;ring.me.yaw=Math.atan2(h[1]-ring.me.z,6);ring.me.pitch=-.12;document.body.classList.add('bare') || 900
+ring.resize(1800);ring.setView('drive');GATE.begin(2899,-21,T.time()-28,20) || 4000
+ring.resize(8000);ring.setView('foot');GATE.begin(2899,-21,T.time()-27,20);const e=GATE.ev,h=e.path(GATE.state(27).s+1);ring.me.S=e.S0+h[0]+5;ring.me.z=h[1]+3;ring.me.yaw=Math.atan2(h[1]-ring.me.z,-5);ring.me.pitch=-.12 || 900
+ring.resize(1800);ring.setView('orbit');GATE.begin(2899,-21,T.time()-28,20) || 1500

@@ -1,0 +1,4 @@
+bt/dr1.jpg {"cameraJump":0,"took":[2258,4039,"99 mph","drive",true],"help":"Click to look around with the mouse. W and S for the throttle, A and D to steer.","gas":[2266,4078,"99 mph","drive",true],"turn":[2286,4141,"99 mph","drive",true]}
+bt/dr2.jpg {"closestToShore":-32,"says":[],"now":[2449,4414,"99 mph","drive",true]}
+bt/dr3.jpg {"drive":["drive",false,"Ocean Drive at 8th Street","8"],"walk":["foot",false,true,"Miami"],"names":["On foot","Drive","Ride to the hub","Fly","Outside"]}
+no console output

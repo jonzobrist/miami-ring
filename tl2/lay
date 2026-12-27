@@ -1,0 +1,10 @@
+L1.jpg [1280,1280,[]]
+L2b.jpg [1500,1500,[]]
+no console output
+L3.jpg [720,720,[]]
+L3b.jpg [900,900,[]]
+no console output
+L4.jpg [390,390,[]]
+L4b.jpg [360,360,[]]
+no console output
+timeout 60 python3 lay.py  7.12s user 4.73s system 90% cpu 13.095 total

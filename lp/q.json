@@ -1,0 +1,1 @@
+[{"js":"return {x:T.MAP.x.slice(0,14),od:T.odRange(),r:T.ROAD.filter(r=>/^(5|6|7|8|9|10|11|12)(st|nd|rd|th) Street/.test(r.name)&&r.p.some(p=>p[1]<60)).map(r=>[r.name,r.hw,Math.round(r.len),r.fl,r.p[0].map(Math.round),r.p[r.p.length-1].map(Math.round)])}","wait":10}]

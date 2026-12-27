@@ -1,0 +1,3 @@
+ftee_hi 3000
+ftee_mid 520
+ftee_lo 154

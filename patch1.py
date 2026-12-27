@@ -1,0 +1,10 @@
+for f in ('play.mjs','drive_lib.mjs'):
+    t=open(f).read()
+    t=t.replace("'--no-first-run',","'--no-first-run','--disable-features=IsolateSandboxedIframes',",1)
+    t=t.replace("await send('Page.enable');","await send('Page.enable');await send('Page.bringToFront');await send('Emulation.setFocusEmulationEnabled',{enabled:true});",1)
+    open(f,'w').write(t)
+t=open('play.mjs').read()
+t=t.replace("const o={mode},S=","const o={mode};await ev('window.lk=[];document.addEventListener(\"pointerlockerror\",()=>lk.push(\"error event\"));const c=document.getElementById(\"c\"),q=c.requestPointerLock.bind(c);c.requestPointerLock=()=>{const p=q();p&&p.catch(e=>lk.push(e.name+\": \"+e.message));return p}');const S=")
+t=t.replace("await press('KeyK','k');await press('KeyK','k');o.paused","await press('KeyK','k');o.paused")
+t=t.replace("console.log(JSON.stringify(o,null,0));","o.lock=await ev('return lk');console.log(JSON.stringify(o,null,0));")
+open('play.mjs','w').write(t)

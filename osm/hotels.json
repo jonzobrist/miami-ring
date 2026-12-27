@@ -1,0 +1,6106 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T07:34:07Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3839885174,
+  "lat": 25.7821926,
+  "lon": -80.1311651,
+  "tags": {
+    "addr:city": "Miami",
+    "addr:housenumber": "1119",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "name": "Palmer House",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4268001294,
+  "lat": 25.8245637,
+  "lon": -80.1214194,
+  "tags": {
+    "name": "River park hotel e suits miami",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4980786159,
+  "lat": 25.7872715,
+  "lon": -80.1306932,
+  "tags": {
+    "addr:housenumber": "1500",
+    "addr:postcode": "33139",
+    "addr:street": "Collins Avenue",
+    "name": "The Hall SouthBeach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5671158945,
+  "lat": 25.8347540,
+  "lon": -80.1203218,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "5445",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "image": "https://newpointmiami.com/images/fotos/fachada.jpg",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "New Point",
+    "phone": "+13053978952",
+    "tourism": "hotel",
+    "website": "https://newpointmiami.com/en/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5671158946,
+  "lat": 25.8344450,
+  "lon": -80.1202977,
+  "tags": {
+    "air_conditioning": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Design Suites",
+    "tourism": "hotel",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 6037322124,
+  "lat": 25.7954564,
+  "lon": -80.1282576,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "101",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "20th Street",
+    "image": "https://symphony.cdn.tambourine.com/the-setai-miami-beach/media/setaihotelmiami-08-gallery-35-62b3497ed6f06.jpg",
+    "name": "The Setai Ocean Suites",
+    "phone": "+13054330305",
+    "tourism": "hotel",
+    "website": "https://www.thesetaihotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6037322522,
+  "lat": 25.7936875,
+  "lon": -80.1304563,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1775",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "James Avenue",
+    "name": "UMA House South Beach",
+    "official_name": "UMA House South Beach by Yurbban",
+    "tourism": "hotel",
+    "website": "https://umahouse.yurbban.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12049609309,
+  "lat": 25.8606037,
+  "lon": -80.1200779,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7450",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Ocean Terrace",
+    "air_conditioning": "yes",
+    "email": "res@broadmoremiamibeach.com",
+    "image": "https://image-tc.galaxy.tf/wipng-79bnks2t54wev8khcqvnosxu/logo-scroll.png",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "The Broadmore Miami Beach",
+    "phone": "+1-305-866-1631",
+    "reservation": "yes",
+    "tourism": "hotel",
+    "website": "https://www.broadmoremiamibeach.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13017351902,
+  "lat": 25.7918030,
+  "lon": -80.1417548,
+  "tags": {
+    "addr:housenumber": "1220",
+    "addr:postcode": "33139",
+    "addr:street": "17th Street",
+    "name": "Sonder",
+    "tourism": "hotel",
+    "website": "http://marriot.com"
+  }
+},
+{
+  "type": "node",
+  "id": 13119896902,
+  "lat": 25.7850580,
+  "lon": -80.1311645,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1350",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "name": "Donatella Boutique Hotel",
+    "phone": "+1 305-400-4393",
+    "tourism": "hotel",
+    "website": "https://donatellahotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13908580508,
+  "lat": 25.8605156,
+  "lon": -80.1219518,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7451",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "75th Street",
+    "name": "MB Playa Hotel and Apartments",
+    "phone": "+16404441484",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13970963943,
+  "lat": 25.7760530,
+  "lon": -80.1341119,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "660",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "email": "frontdesk@anglershotelmiami.com",
+    "image": "https://hapi.mmcreation.com/hapidam/e2b8cca5-75d7-46ae-b58b-2024734e31f2/anglers-hotel-miami-facade-002.jpg",
+    "name": "Angler's Hotel",
+    "phone": "+13055349600",
+    "tourism": "hotel",
+    "website": "https://www.anglershotelmiami.com"
+  }
+},
+{
+  "type": "node",
+  "id": 14122754535,
+  "lat": 25.8659357,
+  "lon": -80.1224917,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "8040",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "81st Street",
+    "name": "8040 Harding by At Mine Hospitality",
+    "phone": "+13054977553",
+    "tourism": "hotel",
+    "website": "https://hotels.cloudbeds.com/en/reservation/uQDYRk?currency=usd"
+  }
+},
+{
+  "type": "node",
+  "id": 14181669697,
+  "lat": 25.7964050,
+  "lon": -80.1292794,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2000",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "image": "https://image-tc.galaxy.tf/wijpeg-6vqzzve692z4q0qalupsgbnzw/image1.jpg",
+    "name": "Boulan South Beach",
+    "phone": "+13053914233",
+    "tourism": "hotel",
+    "website": "https://www.boulanmiami.com/",
+    "wikidata": "Q111393173"
+  }
+},
+{
+  "type": "node",
+  "id": 14262159665,
+  "lat": 25.7902347,
+  "lon": -80.1417589,
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1200",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Lincoln Road",
+    "brand": "citizenM",
+    "brand:wikidata": "Q5122531",
+    "image": "https://cache.marriott.com/is/image/marriotts7prod/cm-miazs-016cb13a5c2643bfa6287470654907f7:Classic-Hor?wid=1336&fit=constrain.jpeg",
+    "name": "citizenM Miami South Beach",
+    "phone": "+13056868533",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/miazs-citizenm-miami-south-beach/overview/"
+  }
+},
+{
+  "type": "way",
+  "id": 89640206,
+  "center": {
+    "lat": 25.7991762,
+    "lon": -80.1269293
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2341",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "18",
+    "internet_access": "wlan",
+    "name": "1 Hotel South Beach",
+    "official_name": "1 Hotel South Beach",
+    "phone": "+1 305-604-1000",
+    "rooms": "594",
+    "tourism": "hotel",
+    "website": "https://www.1hotels.com/south-beach",
+    "wikidata": "Q111393172"
+  }
+},
+{
+  "type": "way",
+  "id": 100348830,
+  "center": {
+    "lat": 25.7894143,
+    "lon": -80.1293442
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1601",
+    "addr:postcode": "33139",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Loews Miami Beach Hotel",
+    "operator": "Loews",
+    "tourism": "hotel",
+    "wikidata": "Q111393196"
+  }
+},
+{
+  "type": "way",
+  "id": 100457586,
+  "center": {
+    "lat": 25.7696829,
+    "lon": -80.1323668
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "101",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "brand": "Hilton",
+    "brand:wikidata": "Q598884",
+    "building": "yes",
+    "email": "MIABM_GM@hilton.com",
+    "name": "Hilton Bentley Miami/South Beach",
+    "operator": "Hilton",
+    "phone": "+13059384600",
+    "tourism": "hotel",
+    "website": "https://www.hilton.com/en/hotels/miabmhf-hilton-bentley-miami-south-beach/",
+    "wikidata": "Q111393237"
+  }
+},
+{
+  "type": "way",
+  "id": 110155605,
+  "center": {
+    "lat": 25.7997267,
+    "lon": -80.1281992
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2360",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "email": "Rooms@gatessouthbeach.com",
+    "name": "The Gates Hotel South Beach",
+    "phone": "+1 305-860-9444",
+    "tourism": "hotel",
+    "website": "https://www.gatessouthbeach.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 117913336,
+  "center": {
+    "lat": 25.7704493,
+    "lon": -80.1322617
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "161",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "brand": "Marriott",
+    "brand:wikidata": "Q3918608",
+    "building": "yes",
+    "building:levels": "11",
+    "name": "Marriott Stanton South Beach",
+    "tourism": "hotel",
+    "wikidata": "Q111393236"
+  }
+},
+{
+  "type": "way",
+  "id": 134467794,
+  "center": {
+    "lat": 25.8239671,
+    "lon": -80.1215638
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4833",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Miami Beach Resort Spa",
+    "name:en": "Miami Beach Resort Spa",
+    "source": "survey;bing",
+    "tourism": "hotel",
+    "wikidata": "Q5297504"
+  }
+},
+{
+  "type": "way",
+  "id": 134592269,
+  "center": {
+    "lat": 25.8274763,
+    "lon": -80.1210675
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "5055",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "14",
+    "name": "Crystal House Condominiums",
+    "source": "survey;bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 134592270,
+  "center": {
+    "lat": 25.8281762,
+    "lon": -80.1211509
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "5101",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "building:levels": "15",
+    "image": "https://www.seacoastsuites.com/wp-content/uploads/2023/02/DSC_0377-copy-2.jpg",
+    "name": "Seacoast Suites Hotel",
+    "phone": "+13058655152",
+    "source": "survey;bing",
+    "tourism": "hotel",
+    "website": "http://www.seacoastsuites.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 134592271,
+  "center": {
+    "lat": 25.8264103,
+    "lon": -80.1210474
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "5005",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "15",
+    "name": "Carriage Club North",
+    "source": "survey;bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 134592272,
+  "center": {
+    "lat": 25.8245640,
+    "lon": -80.1214200
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4835",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "5",
+    "name": "Grand Beach Hotel",
+    "phone": "+13055388666",
+    "source": "survey;bing",
+    "tourism": "hotel",
+    "website": "https://www.grandbeachhotel.com/miami-beach",
+    "wikidata": "Q111393154"
+  }
+},
+{
+  "type": "way",
+  "id": 134592273,
+  "center": {
+    "lat": 25.8251847,
+    "lon": -80.1212500
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4925",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "12",
+    "name": "The Executive",
+    "source": "survey;bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 134592274,
+  "center": {
+    "lat": 25.8269620,
+    "lon": -80.1209424
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "5025",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "24",
+    "name": "Capobella",
+    "source": "survey;bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 134592275,
+  "center": {
+    "lat": 25.8256539,
+    "lon": -80.1211669
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "5001",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "17",
+    "name": "Carriage Club South",
+    "source": "survey;bing",
+    "tourism": "hotel",
+    "website": "https://www.ccscondos.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 134644421,
+  "center": {
+    "lat": 25.8219568,
+    "lon": -80.1218522
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4747",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "15",
+    "name": "Mimosa",
+    "phone": "+13057047605",
+    "source": "survey;bing",
+    "tourism": "hotel",
+    "website": "https://www.edenrochotelmiami.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 135296603,
+  "center": {
+    "lat": 25.8194752,
+    "lon": -80.1217731
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4525",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "alt_name": "Eden Roc Miami Beach Hotel",
+    "architect": "Morris Lapidus",
+    "bar": "yes",
+    "beach_access": "yes",
+    "breakfast": "yes",
+    "breakfast:fee": "yes",
+    "building": "hotel",
+    "building:architecture": "miami_modern",
+    "business_centre": "yes",
+    "check_in": "16:00",
+    "check_out": "11:00",
+    "email": "edenrocreservations@nobuedenroc.com",
+    "fitness_centre": "yes",
+    "hot_tub": "yes",
+    "image": "https://admin.edenrochotelmiami.com/content/uploads/2023/07/about-8-1920x900.png",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "laundry": "yes",
+    "layer": "1",
+    "lgbtq": "welcome",
+    "minibar": "yes",
+    "name": "Eden Roc Resort Miami Beach",
+    "parking": "yes",
+    "parking:fee": "yes",
+    "pets": "yes",
+    "phone": "+1-305-704-7605",
+    "restaurant": "yes",
+    "room_service": "yes",
+    "rooms": "415",
+    "short_name": "Eden Roc Miami Beach",
+    "smoking": "no",
+    "spa": "yes",
+    "start_date": "1956",
+    "swimming_pool": "yes",
+    "tourism": "hotel",
+    "website": "https://www.edenrochotelmiami.com/",
+    "wheelchair": "yes",
+    "wikidata": "Q5336912",
+    "wikimedia_commons": "Category:Eden Roc Miami Beach",
+    "wikipedia": "en:Eden Roc Miami Beach Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 143530924,
+  "center": {
+    "lat": 25.8342961,
+    "lon": -80.1201475
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "5445",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "height": "58.8",
+    "image": "https://newpointmiami.com/images/fotos/fachada.jpg",
+    "name": "Castle Beach Club",
+    "phone": "+1 786-575-5222",
+    "roof:shape": "flat",
+    "tourism": "hotel",
+    "website": "https://miamihotelresort.com/the-castle-hotel/"
+  }
+},
+{
+  "type": "way",
+  "id": 207799793,
+  "center": {
+    "lat": 25.7911821,
+    "lon": -80.1290251
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Lincoln Road",
+    "brand": "The Ritz-Carlton",
+    "brand:wikidata": "Q782200",
+    "building": "commercial",
+    "internet_access": "wlan",
+    "name": "The Ritz-Carlton, South Beach",
+    "phone": "+1-786-276-4000",
+    "rooms": "375",
+    "tourism": "hotel",
+    "website": "https://www.ritzcarlton.com/en/hotels/miami/south-beach",
+    "wikidata": "Q111393192"
+  }
+},
+{
+  "type": "way",
+  "id": 207799797,
+  "center": {
+    "lat": 25.7919190,
+    "lon": -80.1302740
+  },
+  "tags": {
+    "building": "hotel",
+    "check_date": "2025-04-08",
+    "name": "San Juan Hotel South Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 207940948,
+  "center": {
+    "lat": 25.7921248,
+    "lon": -80.1302587
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1690",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Gale South Beach",
+    "tourism": "hotel",
+    "wikidata": "Q111393184"
+  }
+},
+{
+  "type": "way",
+  "id": 255201971,
+  "center": {
+    "lat": 25.8566730,
+    "lon": -80.1217314
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7130",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Harding Avenue",
+    "building": "yes",
+    "name": "Costa Norte Boutique Hotel",
+    "phone": "+17865785490",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "http://miamihotelresort.com/costa-norte-boutique-hotel/"
+  }
+},
+{
+  "type": "way",
+  "id": 255202127,
+  "center": {
+    "lat": 25.8550911,
+    "lon": -80.1220734
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6945",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Abbott Avenue",
+    "building": "yes",
+    "name": "M Boutique Hotel",
+    "phone": "+13057134052",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.mboutiquehotelmiami.top/"
+  }
+},
+{
+  "type": "way",
+  "id": 255208059,
+  "center": {
+    "lat": 25.8603031,
+    "lon": -80.1202285
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7436",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Ocean Terrace",
+    "building": "yes",
+    "name": "Ocean Surf Hotel",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255208115,
+  "center": {
+    "lat": 25.8599210,
+    "lon": -80.1225204
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7418",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Harding Avenue",
+    "building": "yes",
+    "image": "https://images.squarespace-cdn.com/content/v1/672bb6380e3df72628b1ef8a/be698514-76f0-41a3-ab07-8c9c58d072c0/MF_AnaBejarano_Sep2025_Exteriores_11.jpg",
+    "name": "Maison Felix",
+    "phone": "+17865085791",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.maisonfelix.miami/"
+  }
+},
+{
+  "type": "way",
+  "id": 255394172,
+  "center": {
+    "lat": 25.7729564,
+    "lon": -80.1336832
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "336",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "image": "https://irp.cdn-website.com/de207032/dms3rep/multi/atmine-portfolio-ourboutiquehotels-thejulia-66be2f3d8e66b.jpg",
+    "name": "The Julia Hotel",
+    "phone": "+13054977553",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.atminehospitality.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 255394175,
+  "center": {
+    "lat": 25.7790092,
+    "lon": -80.1323559
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "844",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "height": "13.5",
+    "name": "Hotel Shelley",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-531-3341",
+    "ref:miabldg": "56280",
+    "smoking": "outside",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://hotelshelley.com/",
+    "wikidata": "Q119265572"
+  }
+},
+{
+  "type": "way",
+  "id": 255394176,
+  "center": {
+    "lat": 25.7733141,
+    "lon": -80.1340731
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "355",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "hotel",
+    "building:levels": "1",
+    "name": "Hotel Casa Coloretta",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255394209,
+  "center": {
+    "lat": 25.7737240,
+    "lon": -80.1316937
+  },
+  "tags": {
+    "building": "hotel",
+    "name": "The Savoy Hotel",
+    "source": "Bing",
+    "tourism": "hotel",
+    "wikidata": "Q111395257"
+  }
+},
+{
+  "type": "way",
+  "id": 255394219,
+  "center": {
+    "lat": 25.7784570,
+    "lon": -80.1324857
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "808",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "email": "bookings@miamibeachhotelgroup.com",
+    "image": "https://www.whitelawhotel.com/site/assets/files/14667/banner.2000x1336.webp",
+    "name": "Whitelaw Hotel",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-398-7000",
+    "smoking": "outside",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.whitelawhotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 255394222,
+  "center": {
+    "lat": 25.7734445,
+    "lon": -80.1324834
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "400",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "name": "Local House Hotel",
+    "tourism": "hotel",
+    "website": "https://sense-south-beach-hotel.miamibeachfl-hotel.com/en/"
+  }
+},
+{
+  "type": "way",
+  "id": 255394242,
+  "center": {
+    "lat": 25.7790283,
+    "lon": -80.1317181
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "855",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "contact:facebook": "chesterfieldhotel",
+    "contact:instagram": "chesterfieldhotelandsuites",
+    "email": "bookings@miamibeachhotelgroup.com",
+    "internet_access": "wlan",
+    "name": "Chesterfield Hotel & Suites",
+    "opening_hours": "24/7",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-531-5831",
+    "self_service": "no",
+    "smoking": "outside",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.thechesterfieldhotel.com/",
+    "wikidata": "Q119702456"
+  }
+},
+{
+  "type": "way",
+  "id": 255394286,
+  "center": {
+    "lat": 25.7730866,
+    "lon": -80.1352436
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "334",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Euclid Avenue",
+    "building": "hotel",
+    "building:levels": "3",
+    "name": "The Fountain Condo Vacation Rentals",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255394287,
+  "center": {
+    "lat": 25.7766635,
+    "lon": -80.1317684
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "660",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "name": "Majestic Hotel",
+    "phone": "+1 305-455-3270",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.majesticsouthbeach.com/",
+    "wikidata": "Q116272173",
+    "wikimedia_commons": "File:Casablanca_and_Majestic.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 255394305,
+  "center": {
+    "lat": 25.7792788,
+    "lon": -80.1323084
+  },
+  "tags": {
+    "building": "hotel",
+    "name": "Jetset Franklin",
+    "source": "Bing",
+    "tourism": "hotel",
+    "wikidata": "Q119692695"
+  }
+},
+{
+  "type": "way",
+  "id": 255394320,
+  "center": {
+    "lat": 25.7711002,
+    "lon": -80.1334479
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "205",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Blanc Kara",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255394360,
+  "center": {
+    "lat": 25.7765191,
+    "lon": -80.1318033
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "650",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "The Gabriel Miami South Beach, Curio Collection by Hilton",
+    "source": "Bing",
+    "tourism": "hotel",
+    "wikidata": "Q116479658",
+    "wikimedia_commons": "File:Casablanca_and_Majestic.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 255394411,
+  "center": {
+    "lat": 25.7763719,
+    "lon": -80.1318326
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "640",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "internet_access": "wlan",
+    "name": "Park Central Hotel",
+    "phone": "+1 305-538-1611",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "http://www.theparkcentral.com/",
+    "wikidata": "Q116618794",
+    "wikimedia_commons": "File:Park_Central_Hotel_(Miami_Beach).jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 255394427,
+  "center": {
+    "lat": 25.7728151,
+    "lon": -80.1351986
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "320",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Euclid Avenue",
+    "building": "hotel",
+    "building:levels": "2",
+    "name": "The Brooklyn South Beach",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255394472,
+  "center": {
+    "lat": 25.7731717,
+    "lon": -80.1341109
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "347",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "hotel",
+    "building:levels": "2",
+    "name": "Hotel Saint Augustine",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255402002,
+  "center": {
+    "lat": 25.7848661,
+    "lon": -80.1323582
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1334",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "yes",
+    "name": "Casa Boutique Hotel",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255402018,
+  "center": {
+    "lat": 25.7848356,
+    "lon": -80.1305950
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1343",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://www.cliftonmiamibeach.com/data/2560/clifton-hotel-camera-foto-orizzontali-30.webp",
+    "name": "The Clifton South Beach Hotel",
+    "phone": "+17863719222",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "http://www.cliftonmiamibeach.com/",
+    "wikimedia_commons": "File:Miami_Beach_-_Hotel_Clifton.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 255402029,
+  "center": {
+    "lat": 25.7846526,
+    "lon": -80.1312363
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Suites On South Beach",
+    "source": "Bing",
+    "tourism": "hotel",
+    "wikidata": "Q111331279"
+  }
+},
+{
+  "type": "way",
+  "id": 255402047,
+  "center": {
+    "lat": 25.7849215,
+    "lon": -80.1311955
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:country": "US",
+    "addr:housenumber": "1340",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://theshepleyhotel.com/wp-content/smush-webp/2025/08/hotelamenities2.jpg.webp",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "The Shepley Hotel",
+    "phone": "+17862606124",
+    "tourism": "hotel",
+    "website": "https://theshepleyhotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 255402051,
+  "center": {
+    "lat": 25.7831541,
+    "lon": -80.1314721
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Azure Luxury Suites",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255402104,
+  "center": {
+    "lat": 25.7809763,
+    "lon": -80.1308145
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1024",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Ocean Drive Studios Beach Front",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255402160,
+  "center": {
+    "lat": 25.7835597,
+    "lon": -80.1314050
+  },
+  "tags": {
+    "air_conditioning": "yes",
+    "brand": "Kasa",
+    "building": "yes",
+    "email": "reservations@kasa.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Kasa La Flora Miami Beach",
+    "phone": "+1-786-751-2047",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://kasa.com/properties/kasa-la-flora-miami-beach"
+  }
+},
+{
+  "type": "way",
+  "id": 255402190,
+  "center": {
+    "lat": 25.7823771,
+    "lon": -80.1316157
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1130",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Court",
+    "building": "yes",
+    "name": "Ocean Reef Suites",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://oceanreefsuites.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 255402236,
+  "center": {
+    "lat": 25.7843720,
+    "lon": -80.1301938
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1320",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Cavalier Hotel",
+    "phone": "+13056731199",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://cavaliersouthbeach.com/",
+    "wikidata": "Q111393206"
+  }
+},
+{
+  "type": "way",
+  "id": 255402267,
+  "center": {
+    "lat": 25.7807587,
+    "lon": -80.1319802
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1000",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Fairwind Hotel Miami",
+    "source": "Bing",
+    "tourism": "hotel",
+    "wikidata": "Q111393211"
+  }
+},
+{
+  "type": "way",
+  "id": 255402268,
+  "center": {
+    "lat": 25.7830100,
+    "lon": -80.1314929
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1200",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "13.7",
+    "name": "The Marlin",
+    "phone": "+1 305 695 3000",
+    "ref:miabldg": "24232",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.themarlinhotel.com",
+    "wikidata": "Q111393207"
+  }
+},
+{
+  "type": "way",
+  "id": 255402270,
+  "center": {
+    "lat": 25.7814640,
+    "lon": -80.1311930
+  },
+  "tags": {
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Wynwood South Beach Hotel",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255410012,
+  "center": {
+    "lat": 25.7859888,
+    "lon": -80.1304042
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1423",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://d1qj22jvd5xg3a.cloudfront.net/assets/files/11153/dsc8333.1200x900.webp",
+    "name": "The President Hotel South Beach",
+    "phone": "+1 888-805-8521",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.presidentsouthbeach.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 255410036,
+  "center": {
+    "lat": 25.7858758,
+    "lon": -80.1310541
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1414",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Nassau Suite Hotel",
+    "phone": "+1 305-532-0043",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://nassausuite.com/",
+    "wikidata": "Q124337701"
+  }
+},
+{
+  "type": "way",
+  "id": 255410067,
+  "center": {
+    "lat": 25.7861451,
+    "lon": -80.1310069
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1420",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "The Odyssey of South Beach Hotel",
+    "phone": "+1-305-673-0800",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.odysseysouthbeachhotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 255410083,
+  "center": {
+    "lat": 25.7862898,
+    "lon": -80.1309850
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1424",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Riviere South Beach Hotel",
+    "phone": "+13055313488",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "http://www.rivierehotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 255427145,
+  "center": {
+    "lat": 25.7915793,
+    "lon": -80.1314957
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1671",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "yes",
+    "name": "Greenview",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255427182,
+  "center": {
+    "lat": 25.7919769,
+    "lon": -80.1310927
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1680",
+    "addr:state": "FL",
+    "addr:street": "James Avenue",
+    "building": "hotel",
+    "name": "James",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255437899,
+  "center": {
+    "lat": 25.7931928,
+    "lon": -80.1290236
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1741",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Marseilles Beachfront Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255437905,
+  "center": {
+    "lat": 25.8058356,
+    "lon": -80.1258052
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2925",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Indian Creek Drive",
+    "building": "yes",
+    "name": "Alden Hotel Miami Beach",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255437919,
+  "center": {
+    "lat": 25.8133343,
+    "lon": -80.1232299
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4100",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "building:levels": "5",
+    "email": "reservations@westoverarmshotel.com",
+    "image": "https://www.westoverarmshotel.com/wp-content/uploads/2021/10/street-front3-1.jpg",
+    "name": "Westover Arms Hotel",
+    "phone": "+13053908088",
+    "roof:levels": "0",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.westoverarmshotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 255437920,
+  "center": {
+    "lat": 25.8135374,
+    "lon": -80.1231965
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4122",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "building:levels": "6",
+    "name": "Caesarea",
+    "roof:levels": "0",
+    "source": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 255437948,
+  "center": {
+    "lat": 25.7967718,
+    "lon": -80.1306058
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "336",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "21st Street",
+    "building": "yes",
+    "image": "https://image-tc.galaxy.tf/wijpeg-302g1z0n4ios17ajdwki9bpdf/imgi-51-website-theplymouthfinalized-20.jpg",
+    "name": "Plymouth Hotel",
+    "phone": "+13052390434",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.theplymouth.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 255437954,
+  "center": {
+    "lat": 25.7958522,
+    "lon": -80.1306244
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "318",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "20th Street",
+    "building": "yes",
+    "name": "Riviera Hotel & Suites South Beach",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-538-7444",
+    "smoking": "outside",
+    "source": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.rivierahotelsouthbeach.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 258238120,
+  "center": {
+    "lat": 25.7905850,
+    "lon": -80.1439343
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1409",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Lincoln Road",
+    "air_conditioning": "yes",
+    "alt_name": "Gaythering Hotel",
+    "bar": "yes",
+    "breakfast": "yes",
+    "breakfast:fee": "no",
+    "building": "hotel",
+    "check_in": "15:00",
+    "check_out": "11:00",
+    "description": "MIAMI BEACH'S ONLY GAY HOTEL Featuring: Bar Lounge, Men's Self-Spa and Daily Events.",
+    "female": "no",
+    "fitness_centre": "no",
+    "hot_tub": "yes",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "latino_owner": "yes",
+    "lgbtq": "only",
+    "lgbtq_owner": "yes",
+    "male": "yes",
+    "name": "Hôtel Gaythering",
+    "parking": "yes",
+    "parking:fee": "yes",
+    "pets": "yes",
+    "phone": "+1 786-284-1176",
+    "restaurant": "yes",
+    "sauna": "yes",
+    "smoking": "no",
+    "spa": "yes",
+    "swimming_pool": "no",
+    "tourism": "hotel",
+    "unisex": "no",
+    "website": "https://www.gaythering.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 259854641,
+  "center": {
+    "lat": 25.8003296,
+    "lon": -80.1293232
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2365",
+    "addr:street": "Pinetree Drive",
+    "name": "Tradewinds Apartment Hotel",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-531-6795",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://www.tradewindsapartmenthotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 262990050,
+  "center": {
+    "lat": 25.7819215,
+    "lon": -80.1427314
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1100",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "West Avenue",
+    "building": "yes",
+    "building:levels": "17",
+    "name": "Mondrian South Beach Hotel",
+    "phone": "+13055141500",
+    "tourism": "hotel",
+    "website": "http://mondriansouthbeach.com/",
+    "wikidata": "Q111393182"
+  }
+},
+{
+  "type": "way",
+  "id": 263075233,
+  "center": {
+    "lat": 25.7731182,
+    "lon": -80.1325653
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:country": "US",
+    "addr:housenumber": "350",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "building:levels": "3",
+    "email": "info@balfourhotel.com",
+    "fax": "+1-305-538-1056",
+    "name": "The Balfour Hotel",
+    "phone": "+1-305-538-1055",
+    "smoking": "no",
+    "tourism": "hotel",
+    "website": "https://www.thebalfourmiamibeach.com",
+    "wikidata": "Q112026585"
+  }
+},
+{
+  "type": "way",
+  "id": 263592315,
+  "center": {
+    "lat": 25.7929191,
+    "lon": -80.1289517
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1717",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "Kimpton",
+    "brand:wikidata": "Q6410248",
+    "building": "yes",
+    "name": "Kimpton Surfcomber Hotel",
+    "tourism": "hotel",
+    "website": "https://www.surfcomber.com/",
+    "wikidata": "Q14686425"
+  }
+},
+{
+  "type": "way",
+  "id": 263592316,
+  "center": {
+    "lat": 25.7937102,
+    "lon": -80.1289703
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1775",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "The Raleigh",
+    "phone": "+1 305-534-6300",
+    "tourism": "hotel",
+    "website": "https://raleighhotel.com/",
+    "wikidata": "Q16900941"
+  }
+},
+{
+  "type": "way",
+  "id": 263592317,
+  "center": {
+    "lat": 25.7934908,
+    "lon": -80.1288675
+  },
+  "tags": {
+    "building": "yes",
+    "internet_access": "wlan",
+    "name": "The Richmond",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 263592318,
+  "center": {
+    "lat": 25.7933397,
+    "lon": -80.1288881
+  },
+  "tags": {
+    "building": "yes",
+    "name": "South Seas",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 263592319,
+  "center": {
+    "lat": 25.7925945,
+    "lon": -80.1290959
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1701",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "brand": "SLS Hotels & Residences",
+    "building": "yes",
+    "email": "SLSSouthBeach@slshotels.com",
+    "internet_access": "yes",
+    "internet_access:fee": "yes",
+    "name": "SLS South Beach",
+    "payment:american_express": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:diners_club": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+1-305-674-1701",
+    "rooms": "140",
+    "smoking": "no",
+    "tourism": "hotel",
+    "website": "https://slshotels.com/south-beach/",
+    "wheelchair": "limited",
+    "wikidata": "Q7336919"
+  }
+},
+{
+  "type": "way",
+  "id": 263592326,
+  "center": {
+    "lat": 25.7921188,
+    "lon": -80.1292325
+  },
+  "tags": {
+    "access": "no",
+    "addr:city": "Miami Beach",
+    "addr:country": "US",
+    "addr:housenumber": "1685",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "alt_name": "Delano Hotel",
+    "architect": "Robert Swartburg",
+    "beach_access": "yes",
+    "building": "construction",
+    "building:architecture": "art_deco",
+    "building:levels": "14",
+    "construction": "hotel",
+    "image": "https://commons.wikimedia.org/wiki/File:Delano_National_MiamiBeach.JPG",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "lgbtq": "welcome",
+    "name": "Delano South Beach",
+    "old_operator": "Morgans Hotel Group",
+    "old_phone": "+1-305-672-2000",
+    "old_website": "https://www.morganshotelgroup.com/delano/delano-south-beach",
+    "opening_hours": "off",
+    "rooms": "194",
+    "source:geometry": "Bing",
+    "spa": "yes",
+    "start_date": "1947",
+    "swimming_pool": "yes",
+    "tourism": "hotel",
+    "wikidata": "Q5253151",
+    "wikimedia_commons": "Category:Delano Hotel (Miami Beach)",
+    "wikipedia": "en:Delano South Beach"
+  }
+},
+{
+  "type": "way",
+  "id": 263592327,
+  "center": {
+    "lat": 25.7918532,
+    "lon": -80.1289618
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1677",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "amenity": "car_rental",
+    "branch": "Hotel",
+    "brand": "National",
+    "brand:wikidata": "Q1424142",
+    "building": "yes",
+    "image": "https://commons.wikimedia.org/wiki/File:Delano_National_MiamiBeach.JPG",
+    "name": "National",
+    "official_name": "National Car Rental",
+    "tourism": "hotel",
+    "website": "https://nationalhotel.com/",
+    "wikidata": "Q56427609"
+  }
+},
+{
+  "type": "way",
+  "id": 263592328,
+  "center": {
+    "lat": 25.7916041,
+    "lon": -80.1289120
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1671",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://commons.wikimedia.org/wiki/File:Delano_National_MiamiBeach.JPG",
+    "name": "Sagamore Hotel South Beach",
+    "phone": "+1-305-535-8088",
+    "tourism": "hotel",
+    "website": "http://www.sagamorehotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 263924617,
+  "center": {
+    "lat": 25.8559352,
+    "lon": -80.1200691
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6985",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "16",
+    "image": "https://www.crystalbeachsuites.com/files/5782/11175361_ImageLargeWidth.jpg",
+    "name": "Crystal Beach Suites Hotel",
+    "phone": "+1-305-865-9555",
+    "tourism": "hotel",
+    "website": "https://www.crystalbeachsuites.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 268373081,
+  "center": {
+    "lat": 25.7952992,
+    "lon": -80.1288839
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "150",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "20th Street",
+    "building": "yes",
+    "name": "Townhouse Hotel Miami",
+    "tourism": "hotel",
+    "website": "https://www.townhousehotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 276999175,
+  "center": {
+    "lat": 25.7910372,
+    "lon": -80.1311154
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Albion Hotel South Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 277037899,
+  "center": {
+    "lat": 25.7921264,
+    "lon": -80.1311021
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "300",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "17th Street",
+    "building": "yes",
+    "name": "Urbanica The Kaskades South Beach",
+    "source": "survey",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 281694152,
+  "center": {
+    "lat": 25.7699194,
+    "lon": -80.1332500
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "112",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Browns Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 288310687,
+  "center": {
+    "lat": 25.7931251,
+    "lon": -80.1299882
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1732",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "The Catalina Hotel & Beach Club",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-674-1160",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://www.catalinahotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 290648245,
+  "center": {
+    "lat": 25.8142098,
+    "lon": -80.1223978
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4299",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "branch": "Miami Beach",
+    "brand": "Red Lion",
+    "brand:wikidata": "Q25047720",
+    "building": "hotel",
+    "check_date": "2024-04-12",
+    "email": "LexFD@cghcorp.com",
+    "fax": "+1-305-538-0727",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "internet_access:ssid": "Lexington Hotel",
+    "name": "Lexington by Hotel RL",
+    "phone": "+1-305-673-1513",
+    "reservation": "yes",
+    "smoking": "no",
+    "tourism": "hotel",
+    "website": "https://www.redlion.com/hotel-rl/fl/miami-beach/lexington-hotel-rl-miami-beach",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 290648246,
+  "center": {
+    "lat": 25.8133071,
+    "lon": -80.1225112
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4101",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "Best Western",
+    "brand:wikidata": "Q830334",
+    "building": "hotel",
+    "internet_access": "wlan",
+    "name": "Best Western Atlantic Beach Resort",
+    "name:de": "Best Western Atlantic Beach Resort",
+    "operator": "Best Western",
+    "phone": "+1-305-673-3337",
+    "tourism": "hotel",
+    "website": "http://www.bestwestern.com"
+  }
+},
+{
+  "type": "way",
+  "id": 290648247,
+  "center": {
+    "lat": 25.8150308,
+    "lon": -80.1222578
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4333",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "Holiday Inn",
+    "brand:wikidata": "Q2717882",
+    "building": "hotel",
+    "name": "Holiday Inn Miami Beach-Oceanfront",
+    "phone": "+13055323311",
+    "tourism": "hotel",
+    "website": "https://www.ihg.com/holidayinn/hotels/us/en/miami-beach/miamb/hoteldetail"
+  }
+},
+{
+  "type": "way",
+  "id": 301712972,
+  "center": {
+    "lat": 25.7823221,
+    "lon": -80.1305366
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1144",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "name": "Hotel Victor",
+    "phone": "+1 305-779-8700",
+    "tourism": "hotel",
+    "website": "https://hotelvictorsouthbeach.com/",
+    "wikidata": "Q116234772",
+    "wikimedia_commons": "File:Hotel_Victor_(Miami_Beach).jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 308931274,
+  "center": {
+    "lat": 25.8452653,
+    "lon": -80.1198545
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housename": "The New Casablanca On The Ocean",
+    "addr:housenumber": "6345",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "building:levels": "8",
+    "height": "27",
+    "image": "https://casablancaguests.com/cdn/shop/files/unnamed_e5463147-be45-4d0a-87e7-475952c0ddb5.jpg",
+    "name": "The Casablanca On The Ocean Hotel",
+    "phone": "+17862167467",
+    "tourism": "hotel",
+    "website": "https://casablancaguests.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 309222591,
+  "center": {
+    "lat": 25.8158832,
+    "lon": -80.1219021
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4385",
+    "addr:postcode": "33140",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://media.fastly.sohohousedigital.com/f_auto,q_auto,fl_progressive:steep,w_1600/t_dc_base/sitecore-prod/images/dotcom-sites/house-pages/miami-beach-house/2025-refresh/december/beach_house_2.png",
+    "name": "Soho Beach House",
+    "operator": "Soho House UK Limited",
+    "phone": "+17865077900",
+    "tourism": "hotel",
+    "website": "https://www.sohohouse.com/en-us/houses/soho-beach-house"
+  }
+},
+{
+  "type": "way",
+  "id": 319676190,
+  "center": {
+    "lat": 25.7756785,
+    "lon": -80.1324574
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "601",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "6th Street",
+    "building": "yes",
+    "name": "Ithaca of South Beach Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 321579397,
+  "center": {
+    "lat": 25.8008118,
+    "lon": -80.1281274
+  },
+  "tags": {
+    "addr:housenumber": "255",
+    "addr:postcode": "33140",
+    "addr:street": "West 24th Street",
+    "building": "yes",
+    "name": "The Mantell Plaza",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 337803266,
+  "center": {
+    "lat": 25.7865045,
+    "lon": -80.1298693
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1440",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "image": "https://www.thebetsyhotel.com/sites/default/files/styles/gallery/public/2024-03/2018-10-22-thebetsy-159-1.jpg",
+    "name": "The Betsy South Beach",
+    "phone": "+18667923879",
+    "tourism": "hotel",
+    "website": "https://www.thebetsyhotel.com/",
+    "wikidata": "Q111393202"
+  }
+},
+{
+  "type": "way",
+  "id": 343691613,
+  "center": {
+    "lat": 25.8842773,
+    "lon": -80.1219859
+  },
+  "tags": {
+    "addr:city": "Surfside",
+    "addr:housenumber": "9418",
+    "addr:postcode": "33154",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "check_date": "2024-08-02",
+    "height": "61",
+    "name": "Grand Beach Hotel Surfside Restaurant",
+    "phone": "+1 305-674-8666",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://www.grandbeachhotel.com/hotels/surfside",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 350186177,
+  "center": {
+    "lat": 25.8493942,
+    "lon": -80.1196739
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6565",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "7",
+    "name": "Sherry Frontenac",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 350186178,
+  "center": {
+    "lat": 25.8506031,
+    "lon": -80.1197481
+  },
+  "tags": {
+    "addr:housenumber": "6701",
+    "addr:street": "Collins Avenue",
+    "demolished:building": "yes",
+    "name": "Deauville Beach Resort",
+    "tourism": "hotel",
+    "usr:booking_id": "55985",
+    "wikidata": "Q48976665",
+    "wikipedia": "en:Hotel Deauville (Miami)"
+  }
+},
+{
+  "type": "way",
+  "id": 375541237,
+  "center": {
+    "lat": 25.8605210,
+    "lon": -80.1201715
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7450",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Ocean Terrace",
+    "brand": "Days Inn",
+    "brand:wikidata": "Q1047239",
+    "building": "yes",
+    "height": "6",
+    "layer": "1",
+    "name": "Days Inn & Suites Miami / North Beach Oceanfront",
+    "official_name": "Days Inn by Wyndham",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 380002543,
+  "center": {
+    "lat": 25.7761270,
+    "lon": -80.1323507
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "635",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Metropole South Beach",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-672-0009",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://metropolesouthbeach.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 380002771,
+  "center": {
+    "lat": 25.7847342,
+    "lon": -80.1344753
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1330",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Pennsylvania Avenue",
+    "building": "yes",
+    "name": "Sunbrite Apartments",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-877-762-3477",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://www.sunbriteapartments.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 380002882,
+  "center": {
+    "lat": 25.7941080,
+    "lon": -80.1311737
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1800",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "James Avenue",
+    "brand": "Lincoln",
+    "brand:wikidata": "Q216796",
+    "building": "yes",
+    "name": "Lincoln Arms Suites",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-786-541-2125",
+    "shop": "car",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://lincolnarmssuites.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 380005155,
+  "center": {
+    "lat": 25.8108905,
+    "lon": -80.1236726
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3720",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Hotel Croydon",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-938-1145",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://www.hotelcroydonmiamibeach.com/",
+    "wikidata": "Q111393162"
+  }
+},
+{
+  "type": "way",
+  "id": 380005399,
+  "center": {
+    "lat": 25.8623890,
+    "lon": -80.1224267
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7710",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Harding Avenue",
+    "building": "yes",
+    "name": "Beachside Apartment Hotel",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-866-7033",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://www.beachsideapartmenthotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 380005809,
+  "center": {
+    "lat": 25.7879500,
+    "lon": -80.1402508
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1524",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Lenox Avenue",
+    "building": "yes",
+    "name": "Sapphire South Beach Hotel",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-877-762-3477",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "http://www.sapphiresouthbeach.com"
+  }
+},
+{
+  "type": "way",
+  "id": 380861898,
+  "center": {
+    "lat": 25.7769544,
+    "lon": -80.1317066
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "700",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "name": "Avalon Hotel",
+    "phone": "+1 305-538-0133",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.avalonhotel.com/default-en.html",
+    "wikidata": "Q116263988",
+    "wikimedia_commons": "File:Avalon_Hotel_(Miami_Beach).jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861901,
+  "center": {
+    "lat": 25.7771597,
+    "lon": -80.1316575
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "720",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "alt_name": "Beacon South Beach Hotel",
+    "building": "hotel",
+    "building:levels": "5",
+    "email": "beaconfd@luxuri.com",
+    "internet_access:fee": "no",
+    "name": "Beacon Hotel",
+    "phone": "+1-305-674-8200",
+    "roof:levels": "0",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.beaconsouthbeach.com/",
+    "wikidata": "Q111393217",
+    "wikimedia_commons": "File:Beacon_Hotel_(Miami_Beach)-1.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861902,
+  "center": {
+    "lat": 25.7776009,
+    "lon": -80.1315617
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "740",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "name": "Boulevard Hotel",
+    "phone": "+1-305-532-0376",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "http://boulevardhotelsouthbeach.com/",
+    "wikidata": "Q118744786",
+    "wikimedia_commons": "File:Boulevard_and_Starlite.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861903,
+  "center": {
+    "lat": 25.7841599,
+    "lon": -80.1302275
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1300",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Cardozo Hotel South Beach",
+    "phone": "+1 305-535-6500",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.cardozohotel.com/",
+    "wikimedia_commons": "File:Cardozo_Hotel_(Miami_Beach).jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861904,
+  "center": {
+    "lat": 25.7787463,
+    "lon": -80.1313115
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "834",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "name": "Casa Grande Suite Hotel",
+    "phone": "+1-305-672-7003",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.casagrandesuitehotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 380861905,
+  "center": {
+    "lat": 25.7858752,
+    "lon": -80.1299604
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1420",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Penguin Hotel",
+    "phone": "+1 305-531-5197",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "http://www.crescentsuites.com/",
+    "wikimedia_commons": "File:Penguin_and_Crescent.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861906,
+  "center": {
+    "lat": 25.7855317,
+    "lon": -80.1300071
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1410",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "brand": "Marriott Vacation Club",
+    "brand:wikidata": "Q6772996",
+    "building": "yes",
+    "name": "Marriott Vacation Club Pulse, South Beach",
+    "phone": "+1-786-517-6200",
+    "source": "Bing",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "http://www.edgewatersouthbeach.com/",
+    "wikimedia_commons": "File:Edgewater_Hotel_South_Beach.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861913,
+  "center": {
+    "lat": 25.7861418,
+    "lon": -80.1299204
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1424",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "brand": "Hilton Grand Vacations",
+    "brand:wikidata": "Q13636126",
+    "building": "yes",
+    "name": "McAlpin Hotel",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "wikimedia_commons": "File:McAlpin_and_Ocean_Plaza.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861916,
+  "center": {
+    "lat": 25.7739866,
+    "lon": -80.1323697
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "436",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "name": "Ocean Five Hotel",
+    "phone": "+1 305 532 7093",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.oceanfive.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 380861917,
+  "center": {
+    "lat": 25.7785468,
+    "lon": -80.1313562
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "826",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "fax": "+1-305-673-3255",
+    "height": "19.7",
+    "name": "Pelican Hotel",
+    "phone": "+13056733373",
+    "ref:miabldg": "70222",
+    "tourism": "hotel",
+    "website": "https://pelicanhotel.com/",
+    "wikimedia_commons": "File:Pelican_Hotel_-_panoramio.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861919,
+  "center": {
+    "lat": 25.7757521,
+    "lon": -80.1319789
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "600",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "image": "https://www.beachparkmiami.com/wp-content/uploads/2019/07/211.jpg",
+    "name": "Beach Park Hotel",
+    "phone": "+1 305-531-0021",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.beachparkmiami.com/",
+    "wikidata": "Q124213896"
+  }
+},
+{
+  "type": "way",
+  "id": 380861927,
+  "center": {
+    "lat": 25.7835573,
+    "lon": -80.1303143
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1244",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Leslie Hotel",
+    "phone": "+1 786-476-2645",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.lesliehotel.com/",
+    "wikidata": "Q111393209"
+  }
+},
+{
+  "type": "way",
+  "id": 380861934,
+  "center": {
+    "lat": 25.7860096,
+    "lon": -80.1299401
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1420",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Crescent Hotel",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "wikimedia_commons": "File:McAlpin_and_Ocean_Plaza.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861935,
+  "center": {
+    "lat": 25.7862789,
+    "lon": -80.1298984
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1430",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Ocean Plaza Hotel",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "wikimedia_commons": "File:Miami_Beach_-_Ocean_Plaza_Hotel.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861937,
+  "center": {
+    "lat": 25.7784085,
+    "lon": -80.1313834
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "820",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "name": "Shore Park Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 380861939,
+  "center": {
+    "lat": 25.7790920,
+    "lon": -80.1312405
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "860",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Waldorf Towers Hotel",
+    "phone": "+1-786-446-8100",
+    "smoking": "no",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.waldorftowersmiami.com/",
+    "wikidata": "Q111393215",
+    "wikimedia_commons": "File:Waldorf_Towers_(Miami_Beach)-1.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861941,
+  "center": {
+    "lat": 25.7777344,
+    "lon": -80.1315338
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "750",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "fax": "+1 305 534 5364",
+    "name": "Starlite Hotel",
+    "phone": "+1 305 534 2161",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.starlitehotel.com/",
+    "wikidata": "Q118592011",
+    "wikimedia_commons": "File:Boulevard_and_Starlite.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380861943,
+  "center": {
+    "lat": 25.7754041,
+    "lon": -80.1320604
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "530",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "name": "The Barbizon",
+    "phone": "+1-786-558-0220",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "http://www.floridasouthbeachrentals.com/",
+    "wikidata": "Q118383575"
+  }
+},
+{
+  "type": "way",
+  "id": 380861944,
+  "center": {
+    "lat": 25.7837875,
+    "lon": -80.1302798
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1250",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "The Carlyle",
+    "phone": "+1 305-531-3238",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.carlyleoceandrive.com/",
+    "wikidata": "Q116250307"
+  }
+},
+{
+  "type": "way",
+  "id": 380861945,
+  "center": {
+    "lat": 25.7704483,
+    "lon": -80.1331379
+  },
+  "tags": {
+    "addr:city": "Miami",
+    "addr:housenumber": "140",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "fax": "+1-305-520-0325",
+    "name": "The Century Hotel",
+    "phone": "+1-305-674-8855",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.centurymiamibeach.com/",
+    "wikidata": "Q118744983"
+  }
+},
+{
+  "type": "way",
+  "id": 380861949,
+  "center": {
+    "lat": 25.7752023,
+    "lon": -80.1321094
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "524",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "image": "http://thefritzhotel.com/wp-content/uploads/2021/05/street-v5676235.jpeg",
+    "name": "The Fritz Hotel",
+    "phone": "+1 305-531-0101",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "http://www.thefritzhotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 380861954,
+  "center": {
+    "lat": 25.7853226,
+    "lon": -80.1300461
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1400",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "brand": "Eurostars",
+    "building": "yes",
+    "name": "Eurostars Winter Haven",
+    "not:brand:wikidata": "Q8846494",
+    "phone": "+1 305-531-5571",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.eurostarshotels.co.uk/eurostars-winter-haven.html",
+    "wikidata": "Q111393204"
+  }
+},
+{
+  "type": "way",
+  "id": 380875533,
+  "center": {
+    "lat": 25.7820232,
+    "lon": -80.1306316
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1116",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "image": "https://en.wikipedia.org/wiki/File:Gianni_versace_miami_home.JPG",
+    "internet_access": "yes",
+    "name": "The Villa Casa Casuarina",
+    "old_name": "Versace Mansion",
+    "opening_hours": "Mo-Fr 11:00-15:30, 17:30-22:00; Sa 11:00-15:30, 17:30-23:00; Su 11:00-15:30, 17:30-22:00",
+    "phone": "+1-786-485-2200",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://vmmiamibeach.com/",
+    "wikidata": "Q17514835",
+    "wikipedia": "en:Casa Casuarina"
+  }
+},
+{
+  "type": "way",
+  "id": 380875534,
+  "center": {
+    "lat": 25.7811107,
+    "lon": -80.1308008
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1036",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Congress Hotel South Beach",
+    "phone": "+1 305-534-6820",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.congresshotelsouthbeach.com/",
+    "wikidata": "Q116671793",
+    "wikimedia_commons": "File:Congress_Hotel_(Miami_Beach)-2.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 380875540,
+  "center": {
+    "lat": 25.7802978,
+    "lon": -80.1309753
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "960",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/9%29_Edison_%281935%29.jpg",
+    "name": "Edison Hotel",
+    "phone": "+13059081462",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "http://edisonhotelsouthbeach.com/",
+    "wikidata": "Q116671830"
+  }
+},
+{
+  "type": "way",
+  "id": 380875541,
+  "center": {
+    "lat": 25.7799703,
+    "lon": -80.1310525
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "940",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Hotel Breakwater South Beach",
+    "phone": "+1-305-532-2362",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "http://breakwaterhotelsouthbeach.com/",
+    "wikidata": "Q67178780",
+    "wikimedia_commons": "File:Miami_Beach_FL_Arch_Dist_Breakwater02.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 381111094,
+  "center": {
+    "lat": 25.7885272,
+    "lon": -80.1308034
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1551",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "fax": "+1-305-673-8109",
+    "internet_access": "wlan",
+    "name": "Tropics Hotel",
+    "phone": "+13054977553",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.atminehospitality.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 381111139,
+  "center": {
+    "lat": 25.7867765,
+    "lon": -80.1302820
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1435",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "14",
+    "image": "https://commons.wikimedia.org/wiki/File:HENROSA_HOTEL,_1435_COLLINS_AVENUE,_SOUTHWEST_ELEVATION_-_Miami_Beach_Art_Deco_Historic_District,_Miami,_Miami-Dade_County,_FL_HABS_FLA,13-MIAM,5-21.tif",
+    "name": "Henrosa Hotel",
+    "phone": "+17865830400",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://www.henrosahotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 381111140,
+  "center": {
+    "lat": 25.7854018,
+    "lon": -80.1304980
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1401",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://static.wixstatic.com/media/32836e_64f1036c60834dc3bae95155bf46da58~mv2.jpg/v1/fill/w_1450,h_700,q_90,enc_avif,quality_auto/32836e_64f1036c60834dc3bae95155bf46da58~mv2.jpg",
+    "name": "Beach Plaza Hotel",
+    "phone": "+13056154649",
+    "tourism": "hotel",
+    "website": "https://www.beachplazahotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 381126191,
+  "center": {
+    "lat": 25.7928435,
+    "lon": -80.1300403
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1720",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Dorset Hotel",
+    "source:geometry": "Bing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 381126194,
+  "center": {
+    "lat": 25.7925653,
+    "lon": -80.1300670
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1700",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Prime Hotel Claremont",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "http://www.relaispatrizi.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 381126195,
+  "center": {
+    "lat": 25.7936693,
+    "lon": -80.1299497
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1776",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "The Redbury South Beach",
+    "phone": "+1-305-604-1776",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://theredbury.com/southbeach/",
+    "wikidata": "Q111393177"
+  }
+},
+{
+  "type": "way",
+  "id": 396483214,
+  "center": {
+    "lat": 25.8712435,
+    "lon": -80.1222757
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "8601",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Harding Avenue",
+    "building": "yes",
+    "image": "https://www.beachplacemiami.com/asset/gallery/311.JPG",
+    "name": "Beach Place Hotel",
+    "phone": "+1-305-866-3313",
+    "tourism": "hotel",
+    "website": "https://www.beachplacemiami.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 411892062,
+  "center": {
+    "lat": 25.7958943,
+    "lon": -80.1286498
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2001",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://symphony.cdn.tambourine.com/the-setai-miami-beach/media/thesetai-eventspace-specialoccasions-6320e961eb87c.jpg",
+    "name": "The Setai Miami Beach",
+    "phone": "+13055206000",
+    "tourism": "hotel",
+    "website": "https://www.thesetaihotel.com/",
+    "wikidata": "Q111516075"
+  }
+},
+{
+  "type": "way",
+  "id": 430800198,
+  "center": {
+    "lat": 25.8587352,
+    "lon": -80.1224848
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7310",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Harding Avenue",
+    "building": "yes",
+    "image": "https://watersidehotelmiamibeach-cdn.zambezimarketing.io/assets/files/11580/img_2114.2000x1499.webp",
+    "name": "Waterside Hotel",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-763-8901",
+    "smoking": "no",
+    "tourism": "hotel",
+    "website": "https://watersidehotelmiamibeach.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 433295469,
+  "center": {
+    "lat": 25.7880433,
+    "lon": -80.1308493
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1520",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Geneva Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 433295494,
+  "center": {
+    "lat": 25.7879056,
+    "lon": -80.1308573
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1510",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "13",
+    "name": "Parisian Hotel",
+    "phone": "+1-305-538-7464",
+    "tourism": "hotel",
+    "wikimedia_commons": "File:Miami Beach - Parisian Hotel.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 433295731,
+  "center": {
+    "lat": 25.7858094,
+    "lon": -80.1304418
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1415",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "Villa Paradiso Apartment Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435234136,
+  "center": {
+    "lat": 25.8063238,
+    "lon": -80.1285146
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2931",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Sheridan Avenue",
+    "building": "yes",
+    "height": "8.8",
+    "name": "Pine Tree Gardens Inn",
+    "ref:miabldg": "269",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435236351,
+  "center": {
+    "lat": 25.7959598,
+    "lon": -80.1309462
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "334",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "20th Street",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "brand": "Iberostar Hotels & Resorts",
+    "brand:wikidata": "Q2035939",
+    "building": "hotel",
+    "contact:facebook": "https://www.facebook.com/iberostarwavesmiamibeach",
+    "contact:instagram": "https://www.instagram.com/iberostar/",
+    "email": "miarc1@iberostar.com",
+    "height": "11.7",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Iberostar Waves",
+    "opening_hours": "24/7",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+1-786-697-1333",
+    "ref:miabldg": "4464",
+    "reservation": "yes",
+    "rooms": "80",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://www.iberostar.com/eu/hotels/miami/iberostar-waves-miami-beach/",
+    "wheelchair": "yes",
+    "wikidata": "Q135525868"
+  }
+},
+{
+  "type": "way",
+  "id": 435236734,
+  "center": {
+    "lat": 25.7794349,
+    "lon": -80.1316273
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "901",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "16.3",
+    "name": "Sherbrooke All Suites Hotel",
+    "ref:miabldg": "2251",
+    "tourism": "hotel",
+    "wikimedia_commons": "File:Miami Beach - Sherbrooke Hotel (2024).jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 435237380,
+  "center": {
+    "lat": 25.7735899,
+    "lon": -80.1328925
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "401",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "9.5",
+    "name": "Harrison Hotel",
+    "ref:miabldg": "1812",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435237864,
+  "center": {
+    "lat": 25.7805040,
+    "lon": -80.1332735
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "956",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "yes",
+    "height": "16.1",
+    "name": "Hotel Astor",
+    "phone": "+18333053535",
+    "ref:miabldg": "1857",
+    "tourism": "hotel",
+    "website": "https://www.roami.com/destinations/miami-beach/68bd45d4846c200042b3f4f0?",
+    "wikidata": "Q124287360"
+  }
+},
+{
+  "type": "way",
+  "id": 435238853,
+  "center": {
+    "lat": 25.8536178,
+    "lon": -80.1197556
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6899",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "97.9",
+    "name": "The Carillon Hotel & Spa",
+    "phone": "+1-833-237-1259",
+    "ref:miabldg": "41",
+    "spa": "yes",
+    "tourism": "hotel",
+    "website": "https://www.carillonhotel.com/en/",
+    "wikidata": "Q5034232"
+  }
+},
+{
+  "type": "way",
+  "id": 435374454,
+  "center": {
+    "lat": 25.8126675,
+    "lon": -80.1233910
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4000",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "alt_name": "Hampton Inn",
+    "brand": "Tapestry Collection by Hilton",
+    "brand:wikidata": "Q5646230",
+    "building": "yes",
+    "email": "MIAUP_hotel@hilton.com",
+    "fax": "+1 305 532 4005",
+    "height": "25.9",
+    "internet_access": "yes",
+    "name": "Hotel Continental Miami Beach, Tapestry Collection by Hilton",
+    "official_name": "Hotel Continental Miami Beach, Tapestry Collection by Hilton",
+    "phone": "+1 305-532-4999",
+    "ref": "MIACAHX",
+    "ref:miabldg": "5000",
+    "rooms": "100",
+    "tourism": "hotel",
+    "website": "https://www.hilton.com/en/hotels/miacahx-hampton-miami-beach-mid-beach/"
+  }
+},
+{
+  "type": "way",
+  "id": 435376300,
+  "center": {
+    "lat": 25.7962801,
+    "lon": -80.1303231
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2000",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Liberty Avenue",
+    "building": "yes",
+    "height": "19.6",
+    "name": "Rivera Hotel Apartments",
+    "ref:miabldg": "8407",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435378913,
+  "center": {
+    "lat": 25.8486119,
+    "lon": -80.1197792
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6525",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "20.5",
+    "name": "The Mimosa Hotel",
+    "ref:miabldg": "5286",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435379565,
+  "center": {
+    "lat": 25.7976844,
+    "lon": -80.1317792
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2115",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "yes",
+    "email": "reservations@bellezahotel.com",
+    "height": "23.7",
+    "image": "https://bellezahotel.com/wp-content/uploads/2024/01/3W1A7666-1.jpg",
+    "name": "Hotel Belleza",
+    "phone": "+13057401430",
+    "ref:miabldg": "5312",
+    "tourism": "hotel",
+    "website": "https://www.bellezahotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 435386869,
+  "center": {
+    "lat": 25.8060894,
+    "lon": -80.1240433
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3025",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "building": "hotel",
+    "building:levels": "2",
+    "contact:facebook": "https://www.facebook.com/thepalmshotel/",
+    "email": "reservations@thepalmshotel.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "The Palms Hotel & Spa",
+    "opening_hours": "24/7",
+    "phone": "+1-305-534-0505",
+    "ref:miabldg": "10994",
+    "reservation": "yes",
+    "tourism": "hotel",
+    "website": "https://www.thepalmshotel.com/",
+    "wheelchair": "yes",
+    "wikidata": "Q111393165"
+  }
+},
+{
+  "type": "way",
+  "id": 435389172,
+  "center": {
+    "lat": 25.7734891,
+    "lon": -80.1346950
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "354",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "yes",
+    "check_date": "2024-07-31",
+    "height": "13.7",
+    "name": "Villa Italia South Beach Miami",
+    "ref:miabldg": "12512",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435519287,
+  "center": {
+    "lat": 25.7733610,
+    "lon": -80.1352134
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "350",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Euclid Avenue",
+    "building": "hotel",
+    "building:levels": "2",
+    "check_date": "2024-07-31",
+    "height": "10.4",
+    "name": "Orange - Hotel Suites",
+    "ref:miabldg": "15421",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435532156,
+  "center": {
+    "lat": 25.7834306,
+    "lon": -80.1314258
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1228",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "brand": "Kasa",
+    "building": "yes",
+    "email": "reservations@kasa.com",
+    "height": "17.7",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Kasa Impala",
+    "phone": "+1-786-933-4889",
+    "ref:miabldg": "21309",
+    "reservation": "required",
+    "tourism": "hotel",
+    "website": "https://kasa.com/properties/kasa-impala-miami-beach"
+  }
+},
+{
+  "type": "way",
+  "id": 435532573,
+  "center": {
+    "lat": 25.8143382,
+    "lon": -80.1233522
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "216",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "West 43rd Street",
+    "building": "yes",
+    "height": "11.6",
+    "image": "https://nebula.wsimg.com/6ec523d74190508eac73bedc689ffbb3?AccessKeyId=86DB37100EC0B989EE4D&disposition=0&alloworigin=1.jpeg",
+    "name": "Notebook Hotel",
+    "phone": "+17867682586",
+    "ref:miabldg": "23958",
+    "tourism": "hotel",
+    "website": "http://www.notebookmiamibeach.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 435536547,
+  "center": {
+    "lat": 25.8045403,
+    "lon": -80.1263598
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2727",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Indian Creek Drive",
+    "building": "yes",
+    "email": "miami@thefreehand.com",
+    "height": "15.8",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Freehand Miami",
+    "phone": "+1-305-531-2727",
+    "ref:miabldg": "25013",
+    "tourism": "hotel",
+    "website": "https://freehandhotels.com/miami/",
+    "wikidata": "Q111121445"
+  }
+},
+{
+  "type": "way",
+  "id": 435539003,
+  "center": {
+    "lat": 25.8069714,
+    "lon": -80.1250460
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3101",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Indian Creek Drive",
+    "building": "yes",
+    "height": "20.1",
+    "name": "Palihouse Miami Beach",
+    "ref:miabldg": "29391",
+    "tourism": "hotel",
+    "wikidata": "Q111887630"
+  }
+},
+{
+  "type": "way",
+  "id": 435540119,
+  "center": {
+    "lat": 25.7965548,
+    "lon": -80.1300946
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "300",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "21st Street",
+    "building": "yes",
+    "height": "20.5",
+    "name": "Abbey Hotel",
+    "ref:miabldg": "27583",
+    "tourism": "hotel",
+    "wikimedia_commons": "File:Abbey Hotel (Miami Beach).jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 435540431,
+  "center": {
+    "lat": 25.8136854,
+    "lon": -80.1234706
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4121",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Indian Creek Drive",
+    "building": "yes",
+    "height": "11.8",
+    "name": "L Hotel Miami Beach",
+    "ref:miabldg": "29736",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435541690,
+  "center": {
+    "lat": 25.7791300,
+    "lon": -80.1323365
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "852",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "12.8",
+    "name": "Jurny suites Miami Beach",
+    "ref:miabldg": "25709",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435567295,
+  "center": {
+    "lat": 25.8092712,
+    "lon": -80.1239123
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3500",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "19.5",
+    "name": "Casa Faena",
+    "ref:miabldg": "33804",
+    "tourism": "hotel",
+    "wikidata": "Q56426582"
+  }
+},
+{
+  "type": "way",
+  "id": 435568127,
+  "center": {
+    "lat": 25.7725893,
+    "lon": -80.1331112
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "321",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "10.7",
+    "name": "Life House, South of Fifth",
+    "phone": "+13054977553",
+    "ref:miabldg": "31014",
+    "tourism": "hotel",
+    "website": "https://www.atminehospitality.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 435568881,
+  "center": {
+    "lat": 25.7753168,
+    "lon": -80.1344933
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "534",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "yes",
+    "height": "12.0",
+    "image": "https://thecovebyrenzzi.com/wp-content/uploads/2024/09/Captura-de-pantalla-2024-09-17-012047.png",
+    "name": "The Cove Hotel by Renzzi",
+    "phone": "+13059243187",
+    "ref:miabldg": "30908",
+    "tourism": "hotel",
+    "website": "https://thecovebyrenzzi.com/book-now/"
+  }
+},
+{
+  "type": "way",
+  "id": 435568987,
+  "center": {
+    "lat": 25.7817594,
+    "lon": -80.1332096
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1050",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "yes",
+    "height": "18.6",
+    "image": "https://image-tc.galaxy.tf/wijpeg-9smyld3ybsev6ve94nmjpujkl/mia-wash1050-b3104-2-opt.jpg",
+    "name": "Kenmore Village Hotel",
+    "phone": "+13052040815",
+    "ref:miabldg": "34234",
+    "tourism": "hotel",
+    "website": "https://www.kenmorevillagehotel.com/",
+    "wikidata": "Q119703950"
+  }
+},
+{
+  "type": "way",
+  "id": 435575285,
+  "center": {
+    "lat": 25.7762963,
+    "lon": -80.1334281
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "601",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "brand": "Marriott",
+    "brand:wikidata": "Q3918608",
+    "building": "yes",
+    "height": "11.6",
+    "image": "https://cache.marriott.com/is/image/marriotts7prod/tx-miasx-goodtime-building-outside-11234:Classic-Hor?wid=1336&fit=constrain.jpeg",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "The Goodtime Hotel",
+    "phone": "+1-786-687-0234",
+    "ref:miabldg": "36374",
+    "rooms": "266",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/miasx-the-goodtime-hotel-miami-beach-a-tribute-portfolio-hotel/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+    "wikidata": "Q111887635"
+  }
+},
+{
+  "type": "way",
+  "id": 435575298,
+  "center": {
+    "lat": 25.7963949,
+    "lon": -80.1296336
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "236",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "21st Street",
+    "building": "yes",
+    "height": "11.8",
+    "image": "https://image-tc.galaxy.tf/wijpeg-1pqumcvsb8qr5o9dwfphnapmn/371a7488-2.jpg",
+    "name": "Liberty Park Hotel - South Beach",
+    "phone": "+13056970300",
+    "ref:miabldg": "36409",
+    "tourism": "hotel",
+    "website": "https://www.libertyparkhotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 435576127,
+  "center": {
+    "lat": 25.7881230,
+    "lon": -80.1379373
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1536",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Jefferson Avenue",
+    "building": "hotel",
+    "building:levels": "2",
+    "email": "occmiamibeachgm@jpassetmanagement.com",
+    "height": "10.3",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Courtyard Apartments Part of the Oasis Casita Collection",
+    "phone": "+1 786 992 7751",
+    "ref:miabldg": "38071",
+    "rooms": "16",
+    "smoking": "separated",
+    "tourism": "hotel",
+    "website": "https://www.oasiscasitacollection.com/resorts/miami-beach/oasis/courtyard-apartments/"
+  }
+},
+{
+  "type": "way",
+  "id": 435577207,
+  "center": {
+    "lat": 25.8442292,
+    "lon": -80.1201095
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6261",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "Hilton",
+    "brand:wikidata": "Q598884",
+    "building": "hotel",
+    "height": "43.1",
+    "internet_access": "yes",
+    "name": "Hilton Cabana Miami Beach",
+    "operator": "Hilton",
+    "phone": "+13058646261",
+    "ref:miabldg": "35349",
+    "tourism": "hotel",
+    "website": "https://www.hilton.com/en/hotels/miambhf-hilton-cabana-miami-beach-resort/",
+    "wikidata": "Q111393137"
+  }
+},
+{
+  "type": "way",
+  "id": 435577870,
+  "center": {
+    "lat": 25.7715563,
+    "lon": -80.1328966
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "226",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "height": "33.3",
+    "name": "Ocean Place",
+    "ref:miabldg": "37837",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435578344,
+  "center": {
+    "lat": 25.7783052,
+    "lon": -80.1318787
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "801",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "email": "info@thetonyhotel.com",
+    "fax": "+1-305-531-3222",
+    "height": "19.1",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "The Tony Hotel South Beach",
+    "phone": "+1-305-531-2222",
+    "ref:miabldg": "35972",
+    "smoking": "no",
+    "tourism": "hotel",
+    "website": "https://www.thetonyhotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 435578688,
+  "center": {
+    "lat": 25.7802638,
+    "lon": -80.1343425
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "942",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Pennsylvania Avenue",
+    "building": "yes",
+    "height": "13.1",
+    "image": "https://renzzionthebeach.com/wp-content/uploads/2025/01/FAVORITA-DSC_3757-scaled.jpg",
+    "name": "Renzzi On The Beach",
+    "phone": "+13052394017",
+    "ref:miabldg": "39646",
+    "tourism": "hotel",
+    "website": "https://renzzionthebeach.com"
+  }
+},
+{
+  "type": "way",
+  "id": 435583521,
+  "center": {
+    "lat": 25.7874698,
+    "lon": -80.1308667
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1500",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "23.5",
+    "name": "Haddon Hall Hotel",
+    "phone": "+1-305-531-1251",
+    "ref:miabldg": "40581",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435585833,
+  "center": {
+    "lat": 25.7812626,
+    "lon": -80.1387556
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1032",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Michigan Avenue",
+    "building": "yes",
+    "email": "occmiamibeachgm@jpassetmanagement.com",
+    "height": "9.5",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Casa Gaby Apartments Part of the Oasis Casita Collection",
+    "phone": "+1 786 992 7751",
+    "ref:miabldg": "44955",
+    "rooms": "5",
+    "tourism": "hotel",
+    "website": "https://www.oasiscasitacollection.com/resorts/miami-beach/oasis/casa-gaby-apartments/"
+  }
+},
+{
+  "type": "way",
+  "id": 435587482,
+  "center": {
+    "lat": 25.7801534,
+    "lon": -80.1320949
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "944",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "19.1",
+    "name": "Blue Moon Hotel",
+    "ref:miabldg": "44613",
+    "tourism": "hotel",
+    "wikidata": "Q111393213"
+  }
+},
+{
+  "type": "way",
+  "id": 435587503,
+  "center": {
+    "lat": 25.8441766,
+    "lon": -80.1212580
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6084",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "name": "Oceanside Hotel",
+    "operator": "South Beach Group Hotels",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435587753,
+  "center": {
+    "lat": 25.7774697,
+    "lon": -80.1315931
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "736",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "hotel",
+    "height": "16.1",
+    "name": "The Colony Hotel",
+    "phone": "+1-305-673-0088",
+    "ref:miabldg": "40797",
+    "source:geometry": "Bing",
+    "tourism": "hotel",
+    "website": "https://colonymiami.com/",
+    "wikidata": "Q116618411",
+    "wikimedia_commons": "File:Colony_Hotel_Miami.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 435730025,
+  "center": {
+    "lat": 25.8070592,
+    "lon": -80.1243661
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3120",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "8",
+    "email": "info@hotelrendalemiami.com",
+    "internet_access": "wlan",
+    "name": "Hotel Rendale Miami Beach",
+    "phone": "+1-786-496-5730",
+    "ref:miabldg": "48119",
+    "tourism": "hotel",
+    "website": "https://www.hotelrendalemiamibeach.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 435731256,
+  "center": {
+    "lat": 25.7870586,
+    "lon": -80.1332359
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "507",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Española Way",
+    "building": "yes",
+    "height": "13.0",
+    "name": "Casa Victoria Orchid Hotel",
+    "ref:miabldg": "46858",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435731596,
+  "center": {
+    "lat": 25.7925625,
+    "lon": -80.1304356
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1701",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "James Avenue",
+    "building": "yes",
+    "height": "10.4",
+    "name": "Cadet Hotel",
+    "ref:miabldg": "45299",
+    "tourism": "hotel",
+    "wikidata": "Q111393181"
+  }
+},
+{
+  "type": "way",
+  "id": 435733155,
+  "center": {
+    "lat": 25.7896434,
+    "lon": -80.1306097
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1610",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "brand": "Iberostar Hotels & Resorts",
+    "brand:wikidata": "Q2035939",
+    "building": "yes",
+    "contact:facebook": "https://www.facebook.com/iberostarwavesberkeleyshore",
+    "contact:instagram": "https://www.instagram.com/iberostar/",
+    "email": "brkrc1@iberostar.com",
+    "height": "14.0",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Iberostar Waves Berkeley Shore",
+    "opening_hours": "24/7",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "payment:visa_debit": "yes",
+    "payment:visa_electron": "yes",
+    "phone": "+1 786-605-0810",
+    "ref:miabldg": "49681",
+    "reservation": "yes",
+    "smoking": "no",
+    "source": "https://www.iberostar.com/eu/hotels/miami/iberostar-waves-berkeley-shore/",
+    "tourism": "hotel",
+    "website": "https://www.iberostar.com/eu/hotels/miami/iberostar-waves-berkeley-shore/",
+    "wheelchair": "yes",
+    "wikidata": "Q111393190"
+  }
+},
+{
+  "type": "way",
+  "id": 435736231,
+  "center": {
+    "lat": 25.8449663,
+    "lon": -80.1207015
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6300",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "9.7",
+    "name": "Lombardy Inn",
+    "phone": "+1-305-866-5424",
+    "ref:miabldg": "50771",
+    "tourism": "hotel",
+    "website": "https://hotelscompany.net/business/lombardy-inn-hotel-04zos3",
+    "wikidata": "Q111121955"
+  }
+},
+{
+  "type": "way",
+  "id": 435736848,
+  "center": {
+    "lat": 25.7865308,
+    "lon": -80.1303070
+  },
+  "tags": {
+    "brand": "Crowne Plaza",
+    "brand:wikidata": "Q2746220",
+    "building": "yes",
+    "height": "18.4",
+    "name": "Crowne Plaza South Beach - Z Ocean Hotel",
+    "ref:miabldg": "51855",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435737396,
+  "center": {
+    "lat": 25.8024906,
+    "lon": -80.1258304
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housename": "Lorraine Hotel",
+    "addr:housenumber": "2601",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "check_date": "2023-04-30",
+    "height": "13.5",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Lorraine Hotel",
+    "ref:miabldg": "52852",
+    "tourism": "hotel",
+    "website": "https://lorrainehotel.con"
+  }
+},
+{
+  "type": "way",
+  "id": 435740177,
+  "center": {
+    "lat": 25.7870346,
+    "lon": -80.1343662
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1440",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Pennsylvania Avenue",
+    "building": "yes",
+    "email": "occmiamibeachgm@jpassetmanagement.com",
+    "height": "9.8",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Hispaniola Apartments Part of the Oasis Casita Collection",
+    "phone": "+1 786 992 7751",
+    "ref:miabldg": "52354",
+    "rooms": "6",
+    "tourism": "hotel",
+    "website": "https://www.oasiscasitacollection.com/resorts/miami-beach/oasis/hispaniola-apartments/"
+  }
+},
+{
+  "type": "way",
+  "id": 435747736,
+  "center": {
+    "lat": 25.7807360,
+    "lon": -80.1313516
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1001",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "16.7",
+    "name": "Essex House Hotel",
+    "ref:miabldg": "59742",
+    "tourism": "hotel",
+    "wikidata": "Q111393212"
+  }
+},
+{
+  "type": "way",
+  "id": 435748023,
+  "center": {
+    "lat": 25.8662292,
+    "lon": -80.1225110
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "8100",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Harding Avenue",
+    "building": "yes",
+    "height": "9.2",
+    "name": "Beachside All Suites Apartments",
+    "ref:miabldg": "59470",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435748190,
+  "center": {
+    "lat": 25.7825215,
+    "lon": -80.1315904
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1130",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "12.1",
+    "name": "Hotel Ocean",
+    "ref:miabldg": "56324",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435805398,
+  "center": {
+    "lat": 25.7948601,
+    "lon": -80.1298253
+  },
+  "tags": {
+    "building": "yes",
+    "height": "15.7",
+    "name": "Dorchester Miami Beach Hotel & Suites",
+    "ref:miabldg": "60040",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435805729,
+  "center": {
+    "lat": 25.7943055,
+    "lon": -80.1304164
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1817",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "James Avenue",
+    "building": "yes",
+    "height": "13.5",
+    "name": "Pestana Miami South Beach",
+    "ref:miabldg": "60699",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435807813,
+  "center": {
+    "lat": 25.7870550,
+    "lon": -80.1300600
+  },
+  "tags": {
+    "brand": "Crowne Plaza",
+    "brand:wikidata": "Q2746220",
+    "building": "hotel",
+    "height": "24.8",
+    "name": "Crowne Plaza South Beach - Z Ocean Hotel",
+    "ref:miabldg": "63397",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435809108,
+  "center": {
+    "lat": 25.8004376,
+    "lon": -80.1261387
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2445",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "39.6",
+    "name": "COMO Metropolitan Miami Beach",
+    "ref:miabldg": "61617",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435809519,
+  "center": {
+    "lat": 25.8591271,
+    "lon": -80.1218897
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7337",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Harding Avenue",
+    "building": "yes",
+    "height": "8.7",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "The New Hotel",
+    "phone": "+1-786-830-7562",
+    "ref:miabldg": "64811",
+    "tourism": "hotel",
+    "website": "https://thenewhotelmiami.com/lander"
+  }
+},
+{
+  "type": "way",
+  "id": 435810651,
+  "center": {
+    "lat": 25.8136828,
+    "lon": -80.1231731
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4130",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "32.5",
+    "name": "Ocean Spray Hotel",
+    "ref:miabldg": "62797",
+    "tourism": "hotel",
+    "wikidata": "Q277064"
+  }
+},
+{
+  "type": "way",
+  "id": 435810756,
+  "center": {
+    "lat": 25.8062011,
+    "lon": -80.1247216
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3010",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "29.5",
+    "name": "Red South Beach Hotel",
+    "ref:miabldg": "61652",
+    "tourism": "hotel",
+    "wikidata": "Q111393164"
+  }
+},
+{
+  "type": "way",
+  "id": 435845136,
+  "center": {
+    "lat": 25.7882532,
+    "lon": -80.1308259
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1530",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "17.5",
+    "image": "https://image-tc.galaxy.tf/wiwebp-by1wjejq8d3o1diox2e20y3qt/miami-beach-1.webp",
+    "name": "Aqua Hotel Miami Beach",
+    "phone": "+13055384361",
+    "ref:miabldg": "66822",
+    "tourism": "hotel",
+    "website": "https://www.aquamiami.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 435845922,
+  "center": {
+    "lat": 25.7941329,
+    "lon": -80.1370217
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1816",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Meridian Avenue",
+    "building": "yes",
+    "height": "8.0",
+    "name": "1818 Meridian House",
+    "ref:miabldg": "68291",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 435848608,
+  "center": {
+    "lat": 25.8512922,
+    "lon": -80.1440066
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2301",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Normandy Drive",
+    "building": "yes",
+    "height": "9.9",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "International Inn on the Bay",
+    "phone": "+1-305-866-7661",
+    "ref:miabldg": "69145",
+    "rooms": "71",
+    "tourism": "hotel",
+    "website": "https://www.internationalinnonthebay.xyz/"
+  }
+},
+{
+  "type": "way",
+  "id": 435879990,
+  "center": {
+    "lat": 25.7737817,
+    "lon": -80.1339775
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "411",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "hotel",
+    "building:levels": "2",
+    "check_date": "2024-08-01",
+    "height": "11.5",
+    "name": "Harrison Hotel",
+    "ref:miabldg": "70333",
+    "tourism": "hotel",
+    "wikidata": "Q124287491"
+  }
+},
+{
+  "type": "way",
+  "id": 435882554,
+  "center": {
+    "lat": 25.8155483,
+    "lon": -80.1220507
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4343",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "Radisson",
+    "brand:wikidata": "Q1751979",
+    "building": "yes",
+    "height": "39.2",
+    "image": "https://www.choicehotels.com/hoteldam/fl/fl518/images/2048/FL518ExteriorT01_1.jpg",
+    "name": "Radisson Hotel Miami Beach",
+    "phone": "+17867445729",
+    "ref:miabldg": "70061",
+    "short_name": "Four Points",
+    "tourism": "hotel",
+    "website": "https://www.choicehotels.com/florida/miami-beach/radisson-hotels/fl518"
+  }
+},
+{
+  "type": "way",
+  "id": 435882584,
+  "center": {
+    "lat": 25.7916917,
+    "lon": -80.1310893
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1676",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "James Avenue",
+    "building": "yes",
+    "height": "11.5",
+    "name": "Beds & Drinks",
+    "ref:miabldg": "71580",
+    "tourism": "hotel",
+    "wikidata": "Q111121443"
+  }
+},
+{
+  "type": "way",
+  "id": 435883103,
+  "center": {
+    "lat": 25.8119996,
+    "lon": -80.1234920
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3900",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "InterContinental",
+    "brand:wikidata": "Q1825730",
+    "building": "yes",
+    "height": "14.0",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Circa 39 Miami Beach by IHG",
+    "phone": "+1-305-538-4900",
+    "ref:miabldg": "73532",
+    "rooms": "97",
+    "tourism": "hotel",
+    "website": "https://www.ihg.com/spnd/hotels/us/en/miami-beach/miavi/hoteldetail"
+  }
+},
+{
+  "type": "way",
+  "id": 435883801,
+  "center": {
+    "lat": 25.8067306,
+    "lon": -80.1237198
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3101",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "branch": "Miami Beach",
+    "brand": "RIU",
+    "brand:wikidata": "Q2005557",
+    "building": "yes",
+    "contact:facebook": "https://www.facebook.com/riuplazamiamibeach",
+    "email": "hotel.plazamiamibeach@riu.com",
+    "height": "40.2",
+    "image": "https://cdn.smartvel.com/ccpictures/riu_plaza_miami.jpg",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "kids_area": "no",
+    "name": "Hotel Riu Plaza Miami Beach",
+    "opening_hours": "24/7",
+    "operator": "RIU Hotels & Resorts",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+1-305-673-5333",
+    "ref:miabldg": "72675",
+    "reservation": "yes",
+    "rooms": "250",
+    "smoking": "no",
+    "source": "survey;local knowledge",
+    "tourism": "hotel",
+    "website": "https://www.riu.com/en/hotel/usa/miami-beach/hotel-riu-plaza-miami-beach/",
+    "wheelchair": "yes",
+    "wikidata": "Q136503767"
+  }
+},
+{
+  "type": "way",
+  "id": 436038165,
+  "center": {
+    "lat": 25.8480785,
+    "lon": -80.1210054
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6495",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Indian Creek Drive",
+    "brand": "Accor",
+    "building": "yes",
+    "check_date": "2024-11-25",
+    "height": "11.3",
+    "name": "Park Royal Miami Beach",
+    "ref:miabldg": "81182",
+    "tourism": "hotel",
+    "website": "https://all.accor.com/hotel/C4P0/index.en.shtml"
+  }
+},
+{
+  "type": "way",
+  "id": 436039254,
+  "center": {
+    "lat": 25.7975375,
+    "lon": -80.1274930
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2201",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "alt_name": "W South Beach",
+    "brand": "Waldorf Astoria",
+    "brand:wikidata": "Q3239392",
+    "building": "yes",
+    "height": "70.4",
+    "layer": "1",
+    "name": "Waldorf Astoria Miami Beach",
+    "ref:miabldg": "82887",
+    "tourism": "hotel",
+    "website": "https://stories.hilton.com/releases/waldorf-astoria-hotels-resorts-to-debut-in-miami-beach",
+    "wikidata": "Q111393174"
+  }
+},
+{
+  "type": "way",
+  "id": 436041344,
+  "center": {
+    "lat": 25.8735197,
+    "lon": -80.1209215
+  },
+  "tags": {
+    "addr:city": "Surfside",
+    "addr:housenumber": "8801",
+    "addr:postcode": "33154",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "brand": "Bluegreen Vacations",
+    "building": "yes",
+    "height": "28.9",
+    "internet_access": "yes",
+    "name": "Solara Surfside",
+    "phone": "+1-305-868-9994",
+    "ref:miabldg": "83825",
+    "tourism": "hotel",
+    "website": "https://www.bluegreenvacations.com/resorts/florida/solara-surfside"
+  }
+},
+{
+  "type": "way",
+  "id": 436041675,
+  "center": {
+    "lat": 25.7799239,
+    "lon": -80.1370739
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "927",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Jefferson Avenue",
+    "building": "yes",
+    "height": "8.7",
+    "name": "Sunflower Villa",
+    "ref:miabldg": "80093",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 436109883,
+  "center": {
+    "lat": 25.8127234,
+    "lon": -80.1224421
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4041",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "ANdAZ",
+    "brand:wikidata": "Q48836304",
+    "building": "yes",
+    "email": "Miaob-reservations@andaz.com",
+    "height": "55.8",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Andaz Miami Beach Resort & Spa",
+    "phone": "+1 844 509 0787",
+    "ref:miabldg": "86633",
+    "tourism": "hotel",
+    "website": "https://www.hyatt.com/andaz/en-US/miaob-andaz-miami-beach"
+  }
+},
+{
+  "type": "way",
+  "id": 436123285,
+  "center": {
+    "lat": 25.8073816,
+    "lon": -80.1234007
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3201",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "email": "reservations-miamibeach@faena.com",
+    "height": "56.3",
+    "name": "Faena Hotel",
+    "phone": "+13055348800",
+    "ref:miabldg": "92606",
+    "tourism": "hotel",
+    "website": "https://www.faena.com/miami-beach",
+    "wikidata": "Q7428863"
+  }
+},
+{
+  "type": "way",
+  "id": 436125635,
+  "center": {
+    "lat": 25.8116353,
+    "lon": -80.1242352
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3865",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Indian Creek Drive",
+    "building": "yes",
+    "height": "13.2",
+    "name": "Venezia Hotel Miami",
+    "ref:miabldg": "93078",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 436125995,
+  "center": {
+    "lat": 25.8120548,
+    "lon": -80.1228547
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3921",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "hotel",
+    "height": "56.1",
+    "name": "Cadillac Hotel & Beach Club",
+    "phone": "+1 305-538-3373",
+    "ref:miabldg": "92755",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/miakc-cadillac-hotel-and-beach-club-autograph-collection/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+    "wikidata": "Q2928530",
+    "wikipedia": "en:Cadillac Hotel & Beach Club"
+  }
+},
+{
+  "type": "way",
+  "id": 436126942,
+  "center": {
+    "lat": 25.7697723,
+    "lon": -80.1332867
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "100",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "height": "17.4",
+    "name": "Prime Hotel",
+    "ref:miabldg": "93302",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 441800751,
+  "center": {
+    "lat": 25.8098379,
+    "lon": -80.1230104
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3611",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "3",
+    "name": "Westgate South Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 446997698,
+  "center": {
+    "lat": 25.8488707,
+    "lon": -80.1198322
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6551",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "ele": "58",
+    "name": "Churchill Suites Monte Carlo Miami Beach",
+    "phone": "+13056613775",
+    "tourism": "hotel",
+    "website": "https://miamivacations.com/monte-carlo-miami-beach/",
+    "wikidata": "Q111393136"
+  }
+},
+{
+  "type": "way",
+  "id": 447042031,
+  "center": {
+    "lat": 25.8180725,
+    "lon": -80.1220435
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "4441",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "alt_name": "Fontainebleau Hotel",
+    "architect": "Morris Lapidus",
+    "bar": "yes",
+    "beach_access": "yes",
+    "breakfast": "yes",
+    "breakfast:fee": "yes",
+    "building": "hotel",
+    "building:architecture": "international_style",
+    "business_centre": "yes",
+    "check_in": "16:00",
+    "check_out": "11:00",
+    "fitness_centre": "yes",
+    "heritage": "2",
+    "heritage:operator": "nrhp",
+    "historic": "heritage",
+    "hot_tub": "yes",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "laundry": "yes",
+    "lgbtq": "welcome",
+    "minibar": "yes",
+    "name": "Fontainebleau",
+    "nrhp:inscription_date": "2008-12-22",
+    "operator": "Fontainebleau Resorts",
+    "operator:wikidata": "Q4261856",
+    "operator:wikipedia": "en:Fontainebleau Resorts",
+    "parking": "yes",
+    "parking:fee": "yes",
+    "pets": "yes",
+    "phone": "+1-800-548-8886",
+    "ref:nrhp": "08001318",
+    "restaurant": "yes",
+    "room_service": "yes",
+    "smoking": "no",
+    "spa": "yes",
+    "start_date": "1954",
+    "swimming_pool": "yes",
+    "tourism": "hotel",
+    "website": "https://www.fontainebleau.com/miamibeach/wellness/lapis-spa/",
+    "wheelchair": "yes",
+    "wikidata": "Q1435790",
+    "wikimedia_commons": "Category:Fontainebleau Miami Beach",
+    "wikipedia": "en:Fontainebleau Miami Beach"
+  }
+},
+{
+  "type": "way",
+  "id": 481296589,
+  "center": {
+    "lat": 25.7803605,
+    "lon": -80.1320491
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "952",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "7.8",
+    "name": "The Loft Hotel",
+    "ref:miaaddr": "519033",
+    "ref:miabldg": "14967",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 481296590,
+  "center": {
+    "lat": 25.7805020,
+    "lon": -80.1320298
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "960",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "12.4",
+    "image": "https://www.viscay.com/i/home.jpg",
+    "name": "Viscay Hotel",
+    "phone": "+13055349678",
+    "ref:miaaddr": "226645;235873",
+    "ref:miabldg": "25710",
+    "tourism": "hotel",
+    "website": "https://www.viscay.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 481296592,
+  "center": {
+    "lat": 25.7796845,
+    "lon": -80.1322057
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "910",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "14.5",
+    "name": "Stardust Hotel",
+    "phone": "+17868993669",
+    "ref:miaaddr": "36339",
+    "ref:miabldg": "42718",
+    "tourism": "hotel",
+    "wikidata": "Q7601602"
+  }
+},
+{
+  "type": "way",
+  "id": 481296594,
+  "center": {
+    "lat": 25.7798180,
+    "lon": -80.1321721
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "920",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "15.0",
+    "image": "https://lowkl.com/wp-content/uploads/2024/12/1-16.webp",
+    "name": "Nine20 Collins Apartments By Lowkl",
+    "phone": "+17863457068",
+    "ref:miaaddr": "68950",
+    "ref:miabldg": "12244",
+    "tourism": "hotel",
+    "website": "https://lowkl.com/property/nine20-apartments-miami-beach/"
+  }
+},
+{
+  "type": "way",
+  "id": 481296596,
+  "center": {
+    "lat": 25.7802976,
+    "lon": -80.1333117
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "944",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "building": "yes",
+    "height": "15.1",
+    "image": "https://thehotelchelsea.com/assets/images/IMG_3601.jpeg",
+    "name": "Hotel Chelsea",
+    "phone": "+13055344069",
+    "ref:miaaddr": "281331",
+    "ref:miabldg": "58834",
+    "tourism": "hotel",
+    "website": "https://thehotelchelsea.com/",
+    "wikidata": "Q132797284"
+  }
+},
+{
+  "type": "way",
+  "id": 483323074,
+  "center": {
+    "lat": 25.7987003,
+    "lon": -80.1304890
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2216",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Park Avenue",
+    "building": "yes",
+    "height": "15.6",
+    "name": "KAYAK Miami Beach",
+    "ref:miaaddr": "451413",
+    "ref:miabldg": "65696",
+    "tourism": "hotel",
+    "wikidata": "Q111887632"
+  }
+},
+{
+  "type": "way",
+  "id": 483323075,
+  "center": {
+    "lat": 25.7966301,
+    "lon": -80.1302964
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "318",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "21st Street",
+    "building": "yes",
+    "height": "10.0",
+    "name": "Ansonia Hotel South Beach",
+    "ref:miaaddr": "63837",
+    "ref:miabldg": "7428",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 564984247,
+  "center": {
+    "lat": 25.7894273,
+    "lon": -80.1307215
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1685",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "brand": "Hyatt Centric",
+    "brand:wikidata": "Q109277705",
+    "building": "yes",
+    "name": "Hyatt Centric South Beach Miami",
+    "tourism": "hotel",
+    "website": "https://www.hyatt.com/thompson-hotels/en-us/miath-thompson-south-beach",
+    "wikidata": "Q111393194"
+  }
+},
+{
+  "type": "way",
+  "id": 567457236,
+  "center": {
+    "lat": 25.8058190,
+    "lon": -80.1249367
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2940",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "branch": "Miami South Beach",
+    "brand": "Hilton Garden Inn",
+    "brand:wikidata": "Q1162859",
+    "building": "yes",
+    "building:levels": "6",
+    "name": "Hilton Garden Inn Miami South Beach",
+    "ref": "MIASBGI",
+    "tourism": "hotel",
+    "website": "https://www.hilton.com/en/hotels/miasbgi-hilton-garden-inn-miami-south-beach/"
+  }
+},
+{
+  "type": "way",
+  "id": 567675306,
+  "center": {
+    "lat": 25.7749366,
+    "lon": -80.1321605
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "510",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "image": "https://thebentleyhotel.com/old/wp-content/uploads/2024/11/Exterior-scaled-1.jpg",
+    "name": "Bentley South Beach",
+    "tourism": "hotel",
+    "website": "https://thebentleyhotel.com/",
+    "wikidata": "Q111887649"
+  }
+},
+{
+  "type": "way",
+  "id": 586107955,
+  "center": {
+    "lat": 25.7923845,
+    "lon": -80.1422054
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1231",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "17th Street",
+    "branch": "Miami Beach South Beach",
+    "brand": "Residence Inn",
+    "brand:wikidata": "Q7315394",
+    "building": "hotel",
+    "building:levels": "5",
+    "name": "Residence Inn Miami Beach South Beach",
+    "official_name": "Residence Inn by Marriott",
+    "phone": "+1 305-604-6070",
+    "ref": "MIACH",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/hotel-info/miach-residence-inn-miami-beach-south-beach/experience-miami/ssunhb3/home-page.mi"
+  }
+},
+{
+  "type": "way",
+  "id": 590909927,
+  "center": {
+    "lat": 25.7944439,
+    "lon": -80.1288032
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1825",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "brand": "Sonesta Hotels And Resorts",
+    "building": "yes",
+    "email": "reservations@sonesta.com",
+    "image": "https://symphony.cdn.tambourine.com/the-nautilus-sonesta-miami-bea/media/40-nautilussonestamiamibeach-650c7f182325d.webp",
+    "internet_access": "yes",
+    "name": "Nautilus Sonesta Miami Beach",
+    "opening_hours": "24/7",
+    "phone": "+1 305 503 5700",
+    "rooms": "250",
+    "smoking": "no",
+    "tourism": "hotel",
+    "website": "https://www.sonesta.com/nautilus-sonesta-miami-beach"
+  }
+},
+{
+  "type": "way",
+  "id": 640170845,
+  "center": {
+    "lat": 25.7881968,
+    "lon": -80.1356471
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1534",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Euclid Avenue",
+    "building": "hotel",
+    "email": "occmiamibeachgm@jpassetmanagement.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "L’Etoile Apartments Part of the Oasis Casita Collection",
+    "phone": "+1 786 992 7751",
+    "roof:shape": "hipped",
+    "rooms": "4",
+    "tourism": "hotel",
+    "website": "https://www.oasiscasitacollection.com/resorts/miami-beach/oasis/letoile-apartments/"
+  }
+},
+{
+  "type": "way",
+  "id": 640953799,
+  "center": {
+    "lat": 25.7823884,
+    "lon": -80.1309831
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1131",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "14.3",
+    "name": "The Kent Hotel",
+    "tourism": "hotel",
+    "wikidata": "Q124102123"
+  }
+},
+{
+  "type": "way",
+  "id": 640953833,
+  "center": {
+    "lat": 25.7870860,
+    "lon": -80.1320351
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "405",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Española Way",
+    "building": "yes",
+    "height": "12.4",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "El Paseo Hotel",
+    "phone": "+17867555032",
+    "tourism": "hotel",
+    "website": "https://kasa.com/properties/kasa-el-paseo-miami-beach?propertyType=&petsAllowed=&parking&bedCount=1&bedroomCount=0&bathroomCount=1&amenities=&adultGuestCount=1&childGuestCount=0&infantGuestCount=0&travelingForBusiness=false",
+    "wikidata": "Q111393198"
+  }
+},
+{
+  "type": "way",
+  "id": 640954025,
+  "center": {
+    "lat": 25.7777665,
+    "lon": -80.1336532
+  },
+  "tags": {
+    "building": "yes",
+    "height": "16.9",
+    "name": "Royal Hotel South Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 646126751,
+  "center": {
+    "lat": 25.7829579,
+    "lon": -80.1418581
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1215",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "West Avenue",
+    "building": "hotel",
+    "building:levels": "6",
+    "name": "Abae Hotel",
+    "phone": "+13054000780",
+    "tourism": "hotel",
+    "website": "https://www.abaehotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 647080094,
+  "center": {
+    "lat": 25.8620762,
+    "lon": -80.1219057
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7643",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Harding Avenue",
+    "building": "yes",
+    "height": "7.4",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "Baltic Hotel",
+    "phone": "+1-305-861-8845",
+    "tourism": "hotel",
+    "website": "https://baltic-hotel.miamibeachfl-hotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 672180622,
+  "center": {
+    "lat": 25.8053833,
+    "lon": -80.1253157
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2912",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "AC Hotel",
+    "brand:wikidata": "Q5653536",
+    "building": "yes",
+    "building:levels": "7",
+    "name": "AC Hotel by Marriott Miami Beach",
+    "tourism": "hotel",
+    "wikidata": "Q111393167"
+  }
+},
+{
+  "type": "way",
+  "id": 672180628,
+  "center": {
+    "lat": 25.8053890,
+    "lon": -80.1242030
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "2901",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "building:levels": "3",
+    "name": "The Miami Beach EDITION",
+    "tourism": "hotel",
+    "wikidata": "Q111393168"
+  }
+},
+{
+  "type": "way",
+  "id": 688392280,
+  "center": {
+    "lat": 25.7807309,
+    "lon": -80.1308833
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1020",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "name": "Clevelander South Beach Hotel and Bar",
+    "phone": "+1-305-532-4006",
+    "tourism": "hotel",
+    "website": "https://www.clevelander.com/",
+    "wikidata": "Q111393214",
+    "wikimedia_commons": "File:Miami_Beach_-_Clevelander_Hotel.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 827412347,
+  "center": {
+    "lat": 25.7861803,
+    "lon": -80.1303762
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1425",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://www.presidentvillamiami.com/site/assets/files/11671/all-inclusive_hotels_miami_beach.1200x900.webp",
+    "name": "President Villa Miami Beach",
+    "phone": "+13055349334",
+    "tourism": "hotel",
+    "website": "https://www.presidentvillamiami.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 827412350,
+  "center": {
+    "lat": 25.7867775,
+    "lon": -80.1321037
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Esmé Miami Beach",
+    "tourism": "hotel",
+    "wikidata": "Q112026580"
+  }
+},
+{
+  "type": "way",
+  "id": 827740924,
+  "center": {
+    "lat": 25.7927405,
+    "lon": -80.1416780
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1750",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Alton Road",
+    "brand": "Kimpton",
+    "brand:wikidata": "Q6410248",
+    "building": "yes",
+    "name": "Kimpton Hotel Palomar South Beach",
+    "tourism": "hotel",
+    "wikidata": "Q111887629"
+  }
+},
+{
+  "type": "way",
+  "id": 828252897,
+  "center": {
+    "lat": 25.7741861,
+    "lon": -80.1352265
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "426",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Euclid Avenue",
+    "building": "hotel",
+    "building:levels": "4",
+    "name": "Urbanica Euclid",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 828252912,
+  "center": {
+    "lat": 25.7634133,
+    "lon": -80.1388739
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1",
+    "addr:postcode": "33109",
+    "addr:state": "FL",
+    "addr:street": "Fisher Island Drive",
+    "building": "yes",
+    "name": "Fisher Island Club",
+    "tourism": "hotel",
+    "website": "https://www.fisherislandclub.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 917283053,
+  "center": {
+    "lat": 25.7884027,
+    "lon": -80.1293817
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1545",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "Tribute Portfolio",
+    "building": "yes",
+    "email": "info@royalpalmsouthbeach.com",
+    "fax": "+1 786 276 0181",
+    "internet_access": "yes",
+    "name": "Royal Palm South Beach Miami, a Tribute Portfolio Resort",
+    "phone": "+1 305 604 5700",
+    "rooms": "404",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/miatx-royal-palm-south-beach-miami-a-tribute-portfolio-resort/overview/"
+  }
+},
+{
+  "type": "way",
+  "id": 917311823,
+  "center": {
+    "lat": 25.7941661,
+    "lon": -80.1288575
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1801",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://shelborne.com/wp-content/uploads/2025/12/gallery_10-min.jpg",
+    "name": "Shelborne South Beach",
+    "phone": "+13053411400",
+    "tourism": "hotel",
+    "website": "https://www.shelborne.com/",
+    "wikidata": "Q111393179"
+  }
+},
+{
+  "type": "way",
+  "id": 917742178,
+  "center": {
+    "lat": 25.7880795,
+    "lon": -80.1321784
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1530",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "branch": "Miami Beach South Beach",
+    "brand": "Courtyard",
+    "brand:wikidata": "Q1053170",
+    "building": "yes",
+    "name": "Courtyard Miami Beach South Beach",
+    "official_name": "Courtyard by Marriott",
+    "phone": "+1 305-604-8887",
+    "ref": "MIACB",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/miacb"
+  }
+},
+{
+  "type": "way",
+  "id": 917757542,
+  "center": {
+    "lat": 25.7821600,
+    "lon": -80.1310361
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Dream South Beach",
+    "tourism": "hotel",
+    "wikidata": "Q111393210"
+  }
+},
+{
+  "type": "way",
+  "id": 919072632,
+  "center": {
+    "lat": 25.7797946,
+    "lon": -80.1327249
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "915",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "brand": "Moxy",
+    "brand:wikidata": "Q70287020",
+    "building": "yes",
+    "image": "https://cache.marriott.com/content/dam/marriott-renditions/MIAOX/miaox-exterior-4588-hor-clsc.jpg",
+    "name": "Moxy Miami South Beach",
+    "phone": "+13056004292",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/miaox-moxy-miami-south-beach/overview/",
+    "wikidata": "Q111887634"
+  }
+},
+{
+  "type": "way",
+  "id": 936263201,
+  "center": {
+    "lat": 25.8494991,
+    "lon": -80.1208465
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "6600",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "name": "Collins Hotel",
+    "tourism": "hotel",
+    "wikidata": "Q111121455"
+  }
+},
+{
+  "type": "way",
+  "id": 936264331,
+  "center": {
+    "lat": 25.7850454,
+    "lon": -80.1310985
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1350",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "14.3",
+    "name": "Orchid House",
+    "ref:miabldg": "41040",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1000738180,
+  "center": {
+    "lat": 25.7787749,
+    "lon": -80.1328781
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:country": "US",
+    "addr:housenumber": "825",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Washington Avenue",
+    "name": "Clinton Hotel South Beach",
+    "tourism": "hotel",
+    "website": "https://clintonsouthbeach.com/",
+    "wikidata": "Q5134155"
+  }
+},
+{
+  "type": "way",
+  "id": 1005571852,
+  "center": {
+    "lat": 25.8839652,
+    "lon": -80.1227105
+  },
+  "tags": {
+    "addr:city": "Surfside",
+    "addr:housenumber": "9418",
+    "addr:postcode": "33154",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "check_date": "2024-08-02",
+    "name": "Grand Beach Hotel Surfside West",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1082937152,
+  "center": {
+    "lat": 25.8532068,
+    "lon": -80.1197985
+  },
+  "tags": {
+    "name": "Carrilon",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1306263223,
+  "center": {
+    "lat": 25.8774504,
+    "lon": -80.1211810
+  },
+  "tags": {
+    "addr:city": "Surfside",
+    "addr:housenumber": "9011",
+    "addr:postcode": "33154",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "Four Seasons",
+    "brand:wikidata": "Q1424786",
+    "landuse": "commercial",
+    "name": "Four Seasons Hotel at The Surf Club",
+    "phone": "+13053813333",
+    "tourism": "hotel",
+    "website": "https://www.fourseasons.com/surfside/"
+  }
+},
+{
+  "type": "way",
+  "id": 1363676767,
+  "center": {
+    "lat": 25.8789368,
+    "lon": -80.1214548
+  },
+  "tags": {
+    "addr:city": "Surfside",
+    "addr:housenumber": "9149",
+    "addr:postcode": "33154",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "brand": "Four Seasons",
+    "brand:wikidata": "Q1424786",
+    "building": "yes",
+    "building:levels": "3",
+    "image": "https://www.fourseasons.com/alt/img-opt/~80.1530.0,4444-0,0000-2999,1111-1687,0000/publish/content/dam/fourseasons/images/web/SXP/SXP_002_original.jpg",
+    "name": "Seaway at The Surf Club - Four Seasons Private Residences",
+    "tourism": "hotel",
+    "website": "https://www.fourseasons.com/residences/private_residences/seaway/"
+  }
+},
+{
+  "type": "way",
+  "id": 1558863566,
+  "center": {
+    "lat": 25.8108241,
+    "lon": -80.1228083
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "3739",
+    "addr:postcode": "33140",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "layer": "1",
+    "name": "Caribbean",
+    "tourism": "hotel",
+    "website": "https://3737collinsave.com/"
+  }
+},
+{
+  "type": "relation",
+  "id": 6163075,
+  "center": {
+    "lat": 25.7914351,
+    "lon": -80.1310886
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Crest Hotel Suites",
+    "source": "Bing;survey",
+    "tourism": "hotel",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 10264350,
+  "center": {
+    "lat": 25.8609797,
+    "lon": -80.1216192
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7500",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "image": "https://seasidehotelmiamibeach-cdn.zambezimarketing.io/assets/files/11573/bq6a7616jpg.650x500.webp",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Seaside Apartment Hotel",
+    "operator": "South Beach Group Hotels",
+    "phone": "+1-305-866-7033",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "type": "multipolygon",
+    "website": "https://www.seasidehotelmiamibeach.com/"
+  }
+},
+{
+  "type": "relation",
+  "id": 12905902,
+  "center": {
+    "lat": 25.8803249,
+    "lon": -80.1224209
+  },
+  "tags": {
+    "addr:city": "Surfside",
+    "addr:housenumber": "9200",
+    "addr:postcode": "33154",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "branch": "Miami Beach Surfside",
+    "brand": "Residence Inn",
+    "brand:wikidata": "Q7315394",
+    "building": "yes",
+    "email": "Carlos.Santana@Marriott.com",
+    "fax": "+1 305 514 3102",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Residence Inn by Marriott Miami Beach Surfside",
+    "official_name": "Residence Inn by Marriott",
+    "phone": "+1 305-514-3101",
+    "ref": "MIAXB",
+    "rooms": "175",
+    "tourism": "hotel",
+    "type": "multipolygon",
+    "website": "https://www.marriott.com/miaxb"
+  }
+},
+{
+  "type": "relation",
+  "id": 13417477,
+  "center": {
+    "lat": 25.7833496,
+    "lon": -80.1303636
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1230",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Ocean Drive",
+    "building": "yes",
+    "image": "https://hotelocean.com/wp-content/uploads/2024/11/Hotel-Ocean-Fall-2024-19.jpg",
+    "name": "Hotel Ocean South Beach",
+    "phone": "+13056722579",
+    "ref:miabldg": "32070",
+    "tourism": "hotel",
+    "type": "multipolygon",
+    "website": "https://hotelocean.com/"
+  }
+},
+{
+  "type": "relation",
+  "id": 13421207,
+  "center": {
+    "lat": 25.7952660,
+    "lon": -80.1297852
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "1900",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "height": "9.5;13.5",
+    "name": "Lennox Miami Beach",
+    "ref:miabldg": "53330;58779",
+    "tourism": "hotel",
+    "type": "multipolygon",
+    "wikidata": "Q111393175"
+  }
+},
+{
+  "type": "relation",
+  "id": 13421427,
+  "center": {
+    "lat": 25.7741007,
+    "lon": -80.1363499
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "418",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Meridian Avenue",
+    "building": "yes",
+    "email": "INFO@ATMINEHOSPITALITY.COM",
+    "height": "14.1",
+    "name": "Urbanica The Meridian Hotel",
+    "phone": "+13054977553",
+    "ref:miabldg": "36568;65606",
+    "tourism": "hotel",
+    "type": "multipolygon",
+    "website": "https://www.meridianhotelmiami.com/",
+    "wikidata": "Q111393216"
+  }
+},
+{
+  "type": "relation",
+  "id": 13471553,
+  "center": {
+    "lat": 25.8665509,
+    "lon": -80.1225091
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "8118",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Harding Avenue",
+    "building": "yes",
+    "height": "9.2;8.3",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "The Donovan at Miami Beach",
+    "phone": "+1-305-440-0737",
+    "ref:miabldg": "41334",
+    "tourism": "hotel",
+    "type": "multipolygon",
+    "website": "http://thedonovanhotelmb.com/"
+  }
+},
+{
+  "type": "relation",
+  "id": 13471635,
+  "center": {
+    "lat": 25.8587865,
+    "lon": -80.1236672
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "7320",
+    "addr:postcode": "33141",
+    "addr:state": "FL",
+    "addr:street": "Byron Avenue",
+    "name": "Villa Byron Suites",
+    "phone": "+1-305-763-8510",
+    "tourism": "hotel",
+    "type": "multipolygon",
+    "website": "https://villabyronsuites.us/"
+  }
+},
+{
+  "type": "relation",
+  "id": 15969518,
+  "center": {
+    "lat": 25.7700599,
+    "lon": -80.1343208
+  },
+  "tags": {
+    "addr:city": "Miami Beach",
+    "addr:housenumber": "100",
+    "addr:postcode": "33139",
+    "addr:state": "FL",
+    "addr:street": "Collins Avenue",
+    "building": "yes",
+    "name": "The Mercury Hotel",
+    "tourism": "hotel",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

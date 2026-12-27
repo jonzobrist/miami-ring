@@ -1,0 +1,3 @@
+# throwaway Chrome profiles the test runner makes
+prof-*/
+.DS_Store

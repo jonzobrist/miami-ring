@@ -1,0 +1,1 @@
+[{"js": "document.body.classList.add('bare');", "wait": 300, "size": [1500, 844]}, {"js": "return [T.gl.getError(),HDR,REV].map(String).join() ", "out": "x1.jpg", "wait": 1200, "size": [1500, 844], "mobile": false}]

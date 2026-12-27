@@ -1,0 +1,2 @@
+eval {"cruise":{"gap":1.38,"vmin":0,"vmax":9,"passedAt":32,"endV":9},"floorIt":{"gap":3.03,"vmin":7.5,"vmax":17.8,"passedAt":18,"endV":7.9},"footPush":0.23,"turnsUpAfter":0.5,"corner":2899}
+no console output

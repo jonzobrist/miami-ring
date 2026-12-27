@@ -1,0 +1,1 @@
+[{"js": "0", "wait": 300, "size": [720, 800]}, {"js": "return [document.documentElement.scrollWidth,innerWidth] ", "out": "nar1.jpg", "wait": 500, "size": [720, 800], "mobile": false}]

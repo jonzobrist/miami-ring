@@ -1,0 +1,2 @@
+eval {"a":{"tt":32,"gap":0.47,"vAtGap":-0.02,"vmax":20.8,"maxS":-24.2},"b":{"tt":37,"gap":6.86,"vAtGap":5.79,"vmax":13.1,"maxS":-31.6},"c":{"tt":21,"gap":0.38,"vAtGap":-0.17,"vmax":21,"maxS":-23.4},"push":[[0.11,0.21,0.41,0.62,0.62,0.77],[0.06,0.07,0.07,0.61,0.63,0.77],[0.61,0.61,0.61,0.61,0.62,0.66]],"r":[null,null,null,null,null,null,null,null,null,null,null,null,null]}
+no console output

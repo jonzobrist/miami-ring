@@ -1,0 +1,4 @@
+window.AIM=.4;window.AY=.2;cam(20,1.0,-1.7,.8) || 1200
+window.AIM=.2;window.AY=.15;cam(42,-1.2,2.0,1.0) || 1200
+window.AIM=1.42;window.AY=.42;cam(12,2.4,-.5,.5) || 1200
+window.AIM=1.45;window.AY=.44;cam(8,1.9,-.9,.55,'night') || 1200

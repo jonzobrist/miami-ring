@@ -1,0 +1,3 @@
+eval {"grow14":[6.2,1.1,1,2],"grow26":[6.6,1.2,1,2],"cruise30":[7.7,1,1,2],"float8":[6,0.9,1,2],"orbit20":[5.8,1.1,1,2],"run10":[5.5,0.8,1,2],"arch10":[4.9,1.1,1,2],"gator12":[6,1.3,1,2],"gator20":[5.4,1.3,1,2],"gator42":[4.7,1.2,1,2],"err":0}
+no console output
+timeout 90 node shot.mjs costg.json  1.37s user 0.99s system 25% cpu 9.448 total

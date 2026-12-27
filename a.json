@@ -1,0 +1,2 @@
+[{"out":"s1.jpg","size":[1280,800],"wait":2500,"js":"return {gl:T.gl.getError(),b:document.getElementById('boot').textContent,h:document.getElementById('boot').hidden,f:ring.facts}"},
+{"out":"s2.jpg","js":"ring.setMood('day')","wait":2500},{"out":"s3.jpg","js":"ring.setMood('night')","wait":2500},{"out":"s4.jpg","js":"ring.setMood('sunset');ring.setView('out')","wait":2500}]

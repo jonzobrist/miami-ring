@@ -1,0 +1,1 @@
+[{"js": "0", "wait": 300, "size": [390, 844]}, {"js": "document.getElementById('more').click();return [document.documentElement.scrollWidth,innerWidth] ", "out": "mob2.jpg", "wait": 400, "size": [390, 844], "mobile": true}]

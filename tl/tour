@@ -1,0 +1,40 @@
+cruise {'end': ['live', 114, 114], 'maxFrameMs': 0.2, 'rewound': ['pause', 0], 'seekDiff': 0, 'jumpMs': 2, 'freshDiff': 0, 'pauseHolds': True}
+     0.0s 1.02g h0.0 v1 m2640 D1800 | Ocean Drive at 6th Street | North on Ocean Drive from 6th Street, at about 20 mph.
+     9.0s 1.20g h0.0 v9 m2712 D1800 | Ocean Drive at 7th Street | Driving with the spin adds to it, so you weigh 1.2 g in here
+     20.8s 1.20g h0.0 v9 m2819 D1800 | Ocean Drive at 7th Street | The Colony, on the left.
+     33.0s 1.20g h0.0 v9 m2928 D1800 | Ocean Drive at 8th Street | The road climbs ahead because the ring is 1.8 km across. Dri
+     52.2s 1.20g h0.0 v9 m3101 D1800 | Ocean Drive at 9th Street | The Breakwater, between 9th and 10th Streets.
+     61.7s 1.20g h0.0 v9 m3187 D1800 | Ocean Drive at 10th Street | The Clevelander, just past 10th Street.
+     77.9s 1.20g h0.0 v9 m3332 D1800 | Ocean Drive at 11th Street | Villa Casa Casuarina, just past 11th Street.
+     88.0s 1.20g h0.0 v9 m3423 D1800 | Ocean Drive at 12th Street | That sunset is painted on the roof glass.
+     100.0s 1.20g h0.0 v9 m3531 D1800 | Ocean Drive at 13th Street | The Carlyle, just before 13th Street.
+     104.8s 1.20g h0.0 v9 m3574 D1800 | Ocean Drive at 13th Street | And the Cardozo, just after it.
+float {'end': ['live', 36, 36], 'maxFrameMs': 0.6, 'rewound': ['pause', 0], 'seekDiff': 0, 'jumpMs': 2, 'freshDiff': 0, 'pauseHolds': True}
+     0.0s 0.87g h0.0 v2 m2942 D120 | Ocean Drive at 8th Street | Driving against the spin. At 54 mph the car will cancel it c
+     4.5s 0.00g h0.2 v24 m2879 D120 | Ocean Drive at 8th Street | Weightless. The car is standing still in space, and the road
+     13.0s 0.00g h4.9 v24 m3050 D120 | Ocean Drive at 9th Street | Everyone on the street is being carried round. You have stop
+     18.0s 0.40g h0.8 v9 m2937 D120 | Ocean Drive at 8th Street | Back on the road, the car slows down and its weight returns.
+orbit {'end': ['live', 46, 46], 'maxFrameMs': 0.1, 'rewound': ['pause', 0], 'seekDiff': 0, 'jumpMs': 2, 'freshDiff': 0, 'pauseHolds': True}
+     0.0s 0.17g h0.0 v9 m2912 D120 | Ocean Drive at 8th Street | A ball thrown against the spin, at exactly the floor’s speed
+     6.0s 0.17g h0.0 v9 m2912 D120 | Ocean Drive at 8th Street | It is standing still in space while the ring turns under it,
+     16.0s 0.17g h0.0 v9 m2912 D120 | Ocean Drive at 8th Street | Step aside, and turn round.
+     26.0s 0.17g h0.0 v9 m2912 D120 | Ocean Drive at 8th Street | Here it comes from the other way, still at the height it was
+     37.6s 0.17g h0.0 v9 m2912 D120 | Ocean Drive at 8th Street | One full lap of the ring in 38 seconds.
+run {'end': ['live', 27, 27], 'maxFrameMs': 0.5, 'rewound': ['pause', 0], 'seekDiff': 0, 'jumpMs': 1, 'freshDiff': 0, 'pauseHolds': True}
+     0.0s 0.05g h0.0 v9 m2912 D120 | Ocean Drive at 8th Street | Running against the spin, on a ring with a twentieth of Eart
+     4.2s 0.02g h0.0 v9 m2907 D120 | Ocean Drive at 8th Street | Every stride cancels a little more of the spin, so you keep 
+     8.4s 0.00g h0.0 v9 m2893 D120 | Ocean Drive at 8th Street | Weightless. The last step sends you drifting off the street.
+     17.0s 0.00g h7.7 v9 m2846 D120 | Ocean Drive at 8th Street | The city slides past below at 12 mph, and nothing pulls you 
+grow {'end': ['live', 41, 41], 'maxFrameMs': 0.6, 'rewound': ['pause', 0], 'seekDiff': 0, 'jumpMs': 0, 'freshDiff': 0, 'pauseHolds': True}
+     0.0s 1.00g h0.0 v9 m2920 D120 | Ocean Drive at 8th Street | Three blocks of Ocean Drive, wrapped round a ring 120 m acro
+     11.4s 1.00g h0.0 v9 m2920 D490 | Ocean Drive at 8th Street | 450 m across, and ten blocks aboard.
+     15.8s 1.00g h0.0 v9 m2920 D1993 | Ocean Drive at 8th Street | 1.8 km. The size of the Stanford torus, from a 1975 NASA des
+     18.4s 1.00g h0.0 v9 m2920 D4880 | Ocean Drive at 8th Street | 4.4 km. The whole mapped coast now fits once round.
+     20.5s 1.00g h0.0 v9 m2920 D9950 | Ocean Drive at 8th Street | 9 km, a little wider than an O’Neill cylinder.
+     26.3s 1.00g h0.0 v9 m2920 D53657 | Ocean Drive at 8th Street | Now the bay and downtown are coming aboard.
+     33.4s 1.00g h0.0 v9 m2920 D120000 | Ocean Drive at 8th Street | 120 km. You weighed 1 g all the way, while the spin fell fro
+arch {'end': ['live', 34, 34], 'maxFrameMs': 0.1, 'rewound': ['pause', 0], 'seekDiff': 0, 'jumpMs': 0, 'freshDiff': 0, 'pauseHolds': True}
+     0.0s 1.00g h0.0 v9 m3110 D120000 | The beach at 10th Street | Night on the beach, on a ring 120 km across.
+     6.5s 1.00g h0.0 v9 m3110 D120000 | The beach at 10th Street | Follow the lights north. The city climbs into the sky.
+     23.0s 1.00g h0.0 v9 m3110 D120000 | The beach at 10th Street | Straight overhead, the far side of Miami hangs 120 km up.
+no console output

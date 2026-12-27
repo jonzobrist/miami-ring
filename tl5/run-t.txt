@@ -1,0 +1,29 @@
+perl -e "alarm 170; exec @ARGV" node shot.mjs lp/tj1a.json >| tl5/ta.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs lp/tj1b.json >| tl5/tb.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs bt/tj1c.json >| tl5/tc.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs gk1.json >| tl5/gk1.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs gk2.json >| tl5/gk2.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs gk3.json >| tl5/gk3.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs gk4.json >| tl5/gk4.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs gk5.json >| tl5/gk5.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node play.mjs direct >| tl5/direct.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node play.mjs locked >| tl5/locked.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node play.mjs refused >| tl5/refused.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs mobj.json >| tl5/mob.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs lp/ph.json >| tl5/ph.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs fj2.json dist/index.html >| tl5/fj2.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs nat.json >| tl5/nat.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node test.mjs v3/phys.js >| tl5/phys.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs lp/fb-none.json dist/none.html >| tl5/fb-none.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs bt/fb-none.json dist/none.html >| tl5/fbb-none.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs lp/fb-nohdr.json dist/nohdr.html >| tl5/fb-nohdr.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs bt/fb-nohdr.json dist/nohdr.html >| tl5/fbb-nohdr.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs lp/fb-noclip.json dist/noclip.html >| tl5/fb-noclip.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs bt/fb-noclip.json dist/noclip.html >| tl5/fbb-noclip.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs dy/tj1d.json >| tl5/td.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs dy/take2.json >| tl5/take.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs dy/phone.json >| tl5/phday.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs dy/fnoclip.json dist/noclip.html >| tl5/day-noclip.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs dy/fnohdr.json dist/nohdr.html >| tl5/day-nohdr.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs dy/fnone.json dist/none.html >| tl5/day-none.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs dy/fcalm.json dist/calm.html >| tl5/day-calm.txt 2>&1

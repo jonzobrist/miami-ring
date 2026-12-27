@@ -1,0 +1,8 @@
+log [{"takeOver":5,"skyDrift":0,"moved":0,"view":"fly","held":true,"mood":"day"},
+{"picked":"night","held":false,"lk":[0,0,1]},
+{"takeOver":16,"skyDrift":0,"moved":0,"view":"fly","held":true,"mood":"day"},
+{"picked":"night","held":false,"lk":[0,0,1]},
+{"takeOver":41,"skyDrift":0,"moved":0,"view":"fly","held":true,"mood":"sunset"},
+{"picked":"night","held":false,"lk":[0,0,1]},
+{"endVsNormalNight":0},
+{

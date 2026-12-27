@@ -1,0 +1,1 @@
+[{"js": "document.body.classList.add('bare');ring.TRY.dock();T.mode('pause');T.seek(3)", "wait": 1800, "size": [1500, 844]}, {"js": "T.seek(3.0)", "wait": 800, "size": [1500, 844], "out": "dk/c1.jpg"}, {"js": "T.seek(11.0)", "wait": 800, "size": [1500, 844], "out": "dk/c2.jpg"}, {"js": "T.seek(22.0)", "wait": 800, "size": [1500, 844], "out": "dk/c3.jpg"}]

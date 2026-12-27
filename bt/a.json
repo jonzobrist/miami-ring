@@ -1,0 +1,2 @@
+[{"js":"document.body.classList.add('bare');ring.TRY.boat();T.mode('pause');T.seek(4);await new Promise(r=>setTimeout(r,1500));return {n:BOAT.n(),len:BOAT.LEN,s0:BOAT.S0,run0:BOAT.run(0),run60:BOAT.run(60),end:BOAT.run(110.7),f:ring.CROWD?1:0}","wait":600,"size":[1500,844],"out":"bt/a1.jpg"},
+{"js":"T.seek(13);","wait":900,"size":[1500,844],"out":"bt/a2.jpg"},{"js":"T.seek(24);","wait":900,"size":[1500,844],"out":"bt/a3.jpg"},{"js":"T.seek(33);","wait":900,"size":[1500,844],"out":"bt/a4.jpg"}]

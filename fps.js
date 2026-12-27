@@ -1,0 +1,4 @@
+const go=(D,m,v,f)=>{ring.resize(D);ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m));ring.setView(v);if(f)f()};
+const run=async(...a)=>{go(...a);await new Promise(r=>setTimeout(r,900));const t=[];let p=performance.now();await new Promise(r=>{const f=n=>{t.push(n-p);p=n;t.length<150?requestAnimationFrame(f):r()};requestAnimationFrame(f)});t.shift();t.sort((x,y)=>x-y);return [+(1000*t.length/t.reduce((x,y)=>x+y)).toFixed(0),+t[t.length*.95|0].toFixed(0),+ring.facts.scale.toFixed(2)]};
+const o={dpr:devicePixelRatio};if(window.T&&T.PV)o.models=Object.entries(T.PV).map(([k,v])=>k+' '+v.n+'x'+v.c).join(', ');
+for(const [n,...a] of [['1800day',1800,'day','foot'],['1800night',1800,'night','foot'],['8ksun',8000,'sunset','foot'],['drive',1800,'sunset','drive'],['120k',120000,'day','foot'],['out',8000,'day','out']])o[n]=await run(...a);return o

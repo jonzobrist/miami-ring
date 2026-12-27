@@ -1,0 +1,5 @@
+noclip-1.jpg "0,2"
+noclip-2.jpg 0
+eval [0,{"R":60000,"w":0.012784528410022275,"C":376991.1184307752,"P":13463.968515384828,"N":28,"M0":0,"scale":1,"felt":0.9976666666666667,"level":2}]
+no console output
+timeout 40 node shot.mjs fb-$f.json dist/$f.html  1.42s user 1.03s system 35% cpu 6.937 total

@@ -1,0 +1,1 @@
+[{"js": "document.body.classList.add('bare');", "wait": 300, "size": [1500, 844]}, {"js": "ring.setView('drive') ", "out": "w4.jpg", "wait": 3000, "size": [1500, 844], "mobile": false}]

@@ -1,0 +1,1 @@
+[{"js":"while(!window.__t)await new Promise(r=>setTimeout(r,50));return Math.round(window.__t)","wait":10,"size":[1500,844]}]

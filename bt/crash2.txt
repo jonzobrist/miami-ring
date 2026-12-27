@@ -1,0 +1,2 @@
+bt/cr.jpg {"causeway bridge":[-32,-8.4,"The bridges here sit right on the water, so a boat cannot get past.",true],"port bridge":[-32,-12.8,"",true],"m":["false","true","false"]}
+no console output

@@ -1,0 +1,1 @@
+log [{"endVsNormalNight":0},{"button":"day","t":21.3,"clock":"12:25 pm","pressed":"day"},{"button":"sunset","t":37.2,"clock":"5:10 pm","pressed":"sunset"},{"button":"night","t":47.3,"clock":"8:10 pm","pressed":"night"},{"otherTour":false,"lk":[0,1,0]}]

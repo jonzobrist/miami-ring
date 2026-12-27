@@ -1,0 +1,3 @@
+headf3_hi 5620
+headf3_mid 680
+headf3_lo 120

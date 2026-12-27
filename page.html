@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ring station explorer</title>
+<meta name="claude:search" content="An explorable 3D ring space station with true spin gravity. Walk, run, jump, throw balls, fly, ride a lift to the weightless hub or look from outside, while changing the ring from 120 m to 2,000 km across and setting its spin. Shows curved landscape overhead, day and night, and what the spin does to weight, falling objects and comfort. Also called a rotating space habitat, Stanford torus, O'Neill cylinder or Bishop ring simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141517);--ink:light-dark(#141517,#f4f4f2);--soft:light-dark(#5a5e64,#a9adb2);--rule:light-dark(#dcdddc,#33363a);--fill:light-dark(#f0f0ee,#212327);--red:light-dark(#cf1126,#ff4b58)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Jost,Futura,"Century Gothic",sans-serif;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;overflow:hidden}
+h1,h2,p,dl,dd{margin:0}
+#view{position:relative;background:#050608;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+#c:active{cursor:grabbing}
+.cut{animation:cut .5s ease-out}@keyframes cut{from{opacity:0}}
+#head{position:absolute;inset:14px 16px auto;display:flex;justify-content:space-between;align-items:start;gap:16px;color:#fff;text-shadow:0 1px 3px #000a,0 0 14px #0008;pointer-events:none}
+h1{font-size:clamp(22px,2.6vw,32px);font-weight:500;line-height:1.05}
+#head dl{display:flex;gap:clamp(12px,2vw,28px);text-align:right;flex-wrap:wrap;justify-content:end}
+#head dt{font-size:14px;line-height:1.2}#head dd{font-size:clamp(19px,2.2vw,28px);font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums}
+#say{position:absolute;left:50%;bottom:52px;translate:-50% 0;width:max-content;max-width:min(560px,calc(100% - 32px));background:#fff;color:#141517;padding:9px 16px;border-radius:22px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;text-wrap:balance}
+#say.on{opacity:1}
+#help{position:absolute;left:16px;right:16px;bottom:12px;color:#fff;font-size:15px;text-align:center;text-shadow:0 1px 3px #000,0 0 10px #000a;pointer-events:none}
+#scale{position:absolute;left:16px;bottom:44px;color:#fff;text-shadow:0 1px 3px #000}#bar{height:8px;border:2px solid #fff;border-top:0;max-width:60vw}
+#pad{position:absolute;left:18px;bottom:46px;width:112px;height:112px;border-radius:50%;background:#fff3;border:2px solid #fff9;touch-action:none}#nub{position:absolute;inset:32px;border-radius:50%;background:#fffd}
+button{font:inherit;color:inherit;background:var(--fill);border:0;border-radius:8px;min-height:44px;padding:4px 14px;cursor:pointer;line-height:1.15}
+button:hover{background:var(--rule)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#throw{background:var(--red);color:light-dark(#fff,#141517)}
+#deck{grid-column:1/-1;grid-auto-rows:max-content;border-top:1px solid var(--rule);padding:12px 16px 14px;display:grid;gap:12px;max-height:56vh;overflow-y:auto}
+#deck>div{width:100%;max-width:1240px;margin-inline:auto}
+#opts{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}#top{justify-content:space-between}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gap{flex:1}
+#views{display:flex;gap:2px}#views button{border-radius:0;white-space:nowrap}#views button:first-child{border-radius:8px 0 0 8px}#views button:last-child{border-radius:0 8px 8px 0}
+#dials{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px 32px}
+.dial label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dial output{font-size:24px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}.dial label span,.note{color:var(--soft);font-size:15px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink);border-radius:2px}input[type=range]::-moz-range-track{height:4px;background:var(--ink);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--red);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--red)}
+input[type=range]::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:var(--red);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--red)}
+.ticks{position:relative;height:19px;margin:-5px 13px 0;font-size:14px;color:var(--soft)}.ticks span{position:absolute;translate:-50%;white-space:nowrap}.ticks span:first-child{translate:-13px}.ticks .end{translate:calc(-100% + 13px)}
+#sizes{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}#sizes button{flex:none;text-align:left}#sizes small{display:block;font-size:14px;opacity:.75}
+#hold{width:20px;height:20px;accent-color:var(--red);margin:0 8px 0 0;vertical-align:-4px}.chk{min-height:30px;display:inline-block;padding-top:4px;font-size:15px}
+#side{grid-row:1;grid-column:2;width:348px;overflow-y:auto;border-left:1px solid var(--rule);padding:16px 18px 20px;display:none}
+.open #side{display:block}
+h2{font-size:20px;font-weight:500;line-height:1.15;margin:20px 0 8px}h2:first-child{margin-top:0}
+#tries{display:grid;gap:6px}#tries button{text-align:left;padding-block:8px}
+#side dl>div{border-top:1px solid var(--rule);padding:8px 0}#side dt{color:var(--soft);font-size:15px}#side dd{font-size:19px;font-weight:500;line-height:1.2}#side dd+dd{font-size:15px;font-weight:400}
+.gauge{position:relative;height:10px;margin:10px 0 4px;border-radius:5px;background:linear-gradient(90deg,var(--fill),var(--soft))}.gauge::after{content:"";position:absolute;left:var(--p,0%);top:-5px;width:4px;height:20px;margin-left:-2px;background:var(--red);border-radius:2px;box-shadow:0 0 0 2px var(--bg)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+#nogl{position:absolute;inset:0;display:grid;place-content:center;padding:24px;color:#fff;text-align:center}
+#spdw{display:flex;align-items:center;gap:10px;font-size:15px}#spdw input{width:110px}#spdO{min-width:52px;font-variant-numeric:tabular-nums}
+.bare #deck,.bare #side,.bare #help{display:none}
+@media(max-width:899px){#side{grid-column:1;width:auto;z-index:2;background:var(--bg);border:0}}
+@media(max-width:640px){#deck{padding:10px 12px 12px;gap:9px;max-height:52vh}#dials{grid-template-columns:minmax(0,1fr)}#views{width:100%}#views button{flex:1;padding:4px 6px;white-space:normal;font-size:15px}.gap{display:none}#head{display:block}#head dl{justify-content:start;text-align:left;margin-top:6px}#top{display:contents}#dials{order:1}#sizes{order:2}#acts{order:3}#opts{order:4;margin:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#opts button{flex:none}#more{order:-1}#acts button{flex:1}#spdw{width:100%}#spdw input{flex:1;width:auto}#help{font-size:14px}#say{bottom:auto;top:92px}}
+@media(max-height:640px){#deck{max-height:44vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="view">
+<canvas id="c" tabindex="0" aria-label="3D view of the ring station. Drag to look around."></canvas>
+<div id="head"><h1>Ring station explorer</h1><dl><div id="mHw" hidden><dt>Height</dt><dd id="mH"></dd></div><div><dt id="mGl">Gravity you feel</dt><dd id="mG">1 g</dd></div><div><dt>Spin</dt><dd id="mSpin"></dd></div><div><dt>Floor speed</dt><dd id="mRim"></dd></div></dl></div>
+<div id="scale" hidden><div id="barT"></div><div id="bar"></div></div>
+<div id="pad" hidden><div id="nub"></div></div>
+<p id="say" role="status"></p><p id="help"></p>
+<div id="nogl" hidden>This page draws its station with WebGL2, which this browser has turned off or does not support. Try a current version of Chrome, Edge, Firefox or Safari.</div>
+</main>
+<aside id="side" aria-label="Things to try and facts about this ring">
+<h2>Things to try</h2>
+<div id="tries"><button type="button" data-t="orbit">Throw a ball that never lands</button><button type="button" data-t="run">Run until you weigh nothing</button><button type="button" data-t="grow">Grow the ring from 120 m to 120 km</button><button type="button" data-t="arch">See the arch lit up at night</button></div>
+<h2>What you would notice here</h2>
+<dl>
+<div><dt>A dropped ball lands</dt><dd id="fDrop"></dd><dd id="fDropN"></dd></div>
+<div><dt>Running at 5 m/s with the spin, or against it</dt><dd id="fRun"></dd></div>
+<div><dt>Your head is lighter than your feet by</dt><dd id="fHead"></dd></div>
+<div><dt>The floor climbs to eye level</dt><dd><span id="fRise"></span> away</dd></div>
+<div><dt>One full turn takes</dt><dd id="fTurn"></dd></div>
+<div><dt>A walk all the way round takes</dt><dd id="fWalk"></dd></div>
+<div><dt>Floor to roof</dt><dd id="fRoof"></dd><dd id="fRoofN"></dd></div>
+</dl>
+<h2>How the spin feels</h2>
+<div class="gauge" id="spinBar"></div><div class="ends"><span>0 rpm</span><span>2</span><span>4</span><span>6 rpm</span></div><p id="spinTxt"></p>
+<h2>What holds it together</h2>
+<div class="gauge" id="matBar"></div><div class="ends"><span>10 m/s</span><span>100</span><span>1 km/s</span><span>10 km/s</span></div><p id="matTxt"></p>
+<p class="note">Judged by floor speed, for a rim carrying only its own weight with no safety margin. Limits are about 500 m/s for strong steel, 2 km/s for carbon fibre and 7 km/s for nanotube. That is why the slider stops at 2,000 km.</p>
+<h2>What is real here</h2>
+<p class="note">Falling, throwing, jumping, running weight and the fountain follow the true physics of a spinning ring, without air drag. The landscape, ring width and roof height are invented, and widen as the ring grows. Comfort limits are rough guides from rotating-room studies.</p>
+</aside>
+<div id="deck">
+<div class="row" id="top"><div id="views" role="group" aria-label="Where you are"><button type="button" data-v="foot">On foot</button><button type="button" data-v="lift" id="liftL">Ride to the hub</button><button type="button" data-v="fly">Fly</button><button type="button" data-v="out">Outside</button></div>
+<div id="opts"><button type="button" id="night" aria-pressed="false">Night</button><button type="button" id="ear" aria-pressed="false">Inner-ear illusion</button><button type="button" id="still" aria-pressed="false">Hold the stars still</button><button type="button" id="full">Full screen</button><button type="button" id="more" aria-expanded="false" aria-controls="side">Facts and things to try</button></div></div>
+<div id="dials"><div class="dial"><label for="dia"><b style="font-weight:500">Diameter</b><output id="dOut" for="dia"></output><span id="dLike"></span></label><input id="dia" type="range" min="0" max="1" step="0.001"><div class="ticks" id="dT"></div></div>
+<div class="dial"><label for="spn"><b style="font-weight:500">Spin</b><output id="sOut" for="spn"></output><span id="sG"></span></label><input id="spn" type="range" min="0" max="1.5" step="0.005"><div class="ticks" id="sT"></div></div></div>
+<div id="sizes" role="group" aria-label="Known station sizes"></div>
+<div class="row" id="acts"><button type="button" id="throw">Throw a ball</button><button type="button" id="drop">Drop a ball</button><button type="button" id="jump">Jump</button><label id="spdw" for="spd">Throw speed <input id="spd" type="range" min="2" max="40" step="1" value="12"><output id="spdO">12 m/s</output></label><span class="gap"></span><label class="chk" for="hold"><input id="hold" type="checkbox" checked>Keep gravity when resizing</label></div>
+</div>
+<script>
+{
+//@PHYS
+//@SHADERS
+//@ENGINE
+$('dT').innerHTML = [[120, '120 m'], [1e3, '1 km'], [1e4, '10 km'], [1.2e5, '120 km'], [2e6, '2,000 km']].map(([d, t], i) => `<span ${i === 4 ? 'class="end"' : ''} style="left:${Math.log(d / 120) / Math.log(2e6 / 120) * 100}%">${t}</span>`).join('');
+$('sT').innerHTML = [[0, 'None'], [.1654, 'Moon'], [.3794, 'Mars'], [1, 'Earth'], [2.25, '2.25 g']].map(([g, t], i) => `<span ${i === 4 ? 'class="end"' : ''} style="left:${Math.sqrt(g) / 1.5 * 100}%">${t}</span>`).join('');
+//@MAIN
+}
+</script>
+</body></html>

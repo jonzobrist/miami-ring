@@ -1,0 +1,7 @@
+[{"js":"document.body.classList.add('bare');ring.setMood('night');ring.resize(300);ring.setView('out',true);const o=T.orb;console.log(JSON.stringify(o))","wait":1500,"size":[1200,750]},
+{"js":"T.orb.d=1.5;T.orb.az=.4;T.orb.el=.75;","wait":900,"size":[1200,750],"out":"dk/o1.jpg"},
+{"js":"ring.resize(120)","wait":1800,"size":[1200,750],"out":"dk/o2.jpg"},
+{"js":"ring.resize(1800);","wait":1800,"size":[1200,750],"out":"dk/o3.jpg"},
+{"js":"ring.resize(120000);","wait":2000,"size":[1200,750],"out":"dk/o4.jpg"},
+{"js":"ring.resize(300);ring.setView('foot',true);ring.setMood('day');ring.me.pitch=1.2;ring.me.yaw=.9","wait":1800,"size":[1200,750],"out":"dk/o5.jpg"},
+{"js":"ring.setView('fly',true);ring.me.h=140;ring.me.z=20;ring.me.yaw=1.57;ring.me.pitch=0;","wait":1200,"size":[1200,750],"out":"dk/o6.jpg"}]

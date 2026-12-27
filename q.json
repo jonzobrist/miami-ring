@@ -1,0 +1,1 @@
+[{"js": "const r=[];ring.setView('drive');ring.TRY.float();await new Promise(r=>setTimeout(r,7000));const l=()=>document.getElementById('mGl').textContent;r.push(l());ring.setView('fly');await new Promise(r=>setTimeout(r,300));r.push(l());ring.setView('foot');await new Promise(r=>setTimeout(r,300));r.push(l(),ring.me.h);return r", "wait": 10, "size": [1280, 800]}]

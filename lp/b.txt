@@ -1,0 +1,12 @@
+go(0.5,'sunset') || 1500
+go(14,'sunset') || 1500
+go(34,'sunset') || 1500
+go(53,'sunset') || 1500
+go(0.5,'day') || 1500
+go(14,'day') || 1500
+go(34,'day') || 1500
+go(53,'day') || 1500
+go(0.5,'night') || 1500
+go(14,'night') || 1500
+go(34,'night') || 1500
+go(53,'night') || 1500

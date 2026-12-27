@@ -1,0 +1,1 @@
+[{"js": "document.body.classList.add('bare');", "wait": 300, "size": [1500, 844]}, {"js": "const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};ring.resize(8000);o('day');ring.me.S=0;ring.me.z=T.zOf(-30);ring.me.yaw=.9;ring.me.pitch=.02 ", "out": "h4.jpg", "wait": 1500, "size": [1500, 844], "mobile": false}]

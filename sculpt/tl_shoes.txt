@@ -1,0 +1,12 @@
+loafer_hi 1520
+loafer_mid 240
+loafer_lo 56
+sneaker_hi 1520
+sneaker_mid 240
+sneaker_lo 56
+flat_hi 1520
+flat_mid 240
+flat_lo 56
+fsneaker_hi 1520
+fsneaker_mid 240
+fsneaker_lo 56

@@ -1,0 +1,1 @@
+ring.TRY.leap();T.mode('pause');const go=(t,y,p)=>{T.seek(t);T.mode('pause');ring.tour.ly=y-ring.me.yaw;ring.tour.lp=p-ring.me.pitch};

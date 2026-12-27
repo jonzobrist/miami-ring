@@ -1,0 +1,1 @@
+[{"out": "q1.jpg", "size": [390, 844], "mobile": true, "touch": true, "theme": "light", "wait": 900}, {"out": "q2.jpg", "size": [390, 844], "mobile": true, "js": "document.getElementById('deck').scrollTop=999", "wait": 200}, {"out": "q3.jpg", "size": [390, 844], "mobile": true, "js": "document.getElementById('more').click()", "wait": 300}]

@@ -1,0 +1,16 @@
+node shot.mjs lp/tj1a.json >| tl4/ta.txt 2>&1
+node shot.mjs lp/tj1b.json >| tl4/tb.txt 2>&1
+node shot.mjs bt/tj1c.json >| tl4/tc.txt 2>&1
+node shot.mjs gk1.json >| tl4/gk1.txt 2>&1
+node shot.mjs gk2.json >| tl4/gk2.txt 2>&1
+node shot.mjs gk3.json >| tl4/gk3.txt 2>&1
+node shot.mjs gk4.json >| tl4/gk4.txt 2>&1
+node shot.mjs gk5.json >| tl4/gk5.txt 2>&1
+node play.mjs direct >| tl4/direct.txt 2>&1
+node play.mjs locked >| tl4/locked.txt 2>&1
+node play.mjs refused >| tl4/refused.txt 2>&1
+node shot.mjs mobj.json >| tl4/mob.txt 2>&1
+node shot.mjs lp/ph.json >| tl4/ph.txt 2>&1
+node shot.mjs fj2.json dist/index.html >| tl4/fj2.txt 2>&1
+node shot.mjs nat.json >| tl4/nat.txt 2>&1
+node test.mjs v3/phys.js >| tl4/phys.txt 2>&1

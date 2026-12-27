@@ -1,0 +1,1 @@
+[{"js": "document.body.classList.add('bare');ring.TRY.boat();T.mode('pause');T.seek(14);await new Promise(r=>setTimeout(r,1200));return T.gl.getError()", "wait": 500, "size": [1200, 700], "out": "bt/f-nohdr1.jpg"}, {"js": "T.seek(100);await new Promise(r=>setTimeout(r,500));return T.gl.getError()", "wait": 500, "size": [1200, 700], "out": "bt/f-nohdr2.jpg"}]

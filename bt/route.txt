@@ -1,0 +1,2 @@
+eval {"bad":[],"n":0,"minS":32,"minR":99,"shipGap":67.1,"near":[{"gap":46,"shore":32,"road":99,"at":54.2},{"gap":44,"shore":32,"road":99,"at":20.8},{"gap":40,"shore":32,"road":55.5,"at":39.2},{"gap":52,"shore":32,"road":99,"at":80.7}],"camBad":[],"top":44.7,"end":"2591.836385020654 5374.292674467049"}
+no console output

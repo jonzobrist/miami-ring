@@ -1,0 +1,1 @@
+ring.TRY.leap();T.mode('pause');T.seek(30);document.querySelector('#tEnd').click() || 1500

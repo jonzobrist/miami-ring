@@ -1,0 +1,8 @@
+node shot.mjs lp/n.json >| tl3/n.txt 2>&1
+node shot.mjs nat.json >| tl3/nat.txt 2>&1
+node shot.mjs gk3.json >| tl3/gk3.txt 2>&1
+node shot.mjs gk5.json >| tl3/gk5.txt 2>&1
+node shot.mjs gk4.json >| tl3/gk4.txt 2>&1
+node shot.mjs lp/fb-none.json dist/none.html >| tl3/fb-none.txt 2>&1
+node shot.mjs lp/fb-nohdr.json dist/nohdr.html >| tl3/fb-nohdr.txt 2>&1
+node shot.mjs lp/fb-noclip.json dist/noclip.html >| tl3/fb-noclip.txt 2>&1

@@ -1,0 +1,4 @@
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(1800);o('day');const c=T.PV.auto;const g=T.gen().pa.slice().sort((a,b)=>Math.hypot(a[0],a[2]-ring.me.z)-Math.hypot(b[0],b[2]-ring.me.z))[0];const S=g[0]+T.gen().S;ring.me.S=S+4.6;ring.me.z=g[2]+(g[2]>T.zOf(0)?-2.6:2.6);ring.me.yaw=Math.atan2(g[2]-ring.me.z,S-ring.me.S);ring.me.pitch=-.18;ring.st.still=1 || 1500
+o('sunset');const g=T.gen().pa.slice().sort((a,b)=>Math.hypot(a[0],a[2]-ring.me.z)-Math.hypot(b[0],b[2]-ring.me.z))[0];const S=g[0]+T.gen().S;ring.me.S=S-4.4;ring.me.yaw=Math.atan2(g[2]-ring.me.z,S-ring.me.S);ring.me.pitch=-.2 || 1500
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(1800);o('day');ring.me.S=2;ring.me.z=T.zOf(-6.5);ring.me.yaw=.05;ring.me.pitch=-.05 || 2500
+ring.setView('drive') || 3000

@@ -1,0 +1,84 @@
+// ---------- tours ----------
+// A tour runs on its own clock. Walking, driving and balls are simulated in fixed steps and every step is kept,
+// so the tour can be paused, wound back, wound on or scrubbed and always shows the same moment at the same time.
+const TDT = 1 / 60; let tour = null; // tour.mode: play, pause, wind (tour.k times speed, negative for back), live (over, and the world runs on)
+const touring = () => !!tour && tour.mode !== 'live', winding = () => !calm && !!tour && tour.mode === 'wind'; // a tape on fast wind
+const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function sizeTo(D, g) { const x = Math.sqrt(g); if (st.D === D && st.x === x) return; st.D = D; st.x = x; setRing(); $('dia').value = d2t(D); $('spn').value = x; labels(); }
+const growD = t => Math.exp(mix(Math.log(120), Math.log(120000), ss(3, 33, t))), growT = D => { let a = 3, b = 33; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; growD(m) < D ? a = m : b = m; } return a; };
+const CRUISE0 = 2640, passing = name => (MAP.h.find(h => h[0].includes(name))[1] - CRUISE0) / VC - 1.2; // a moment before the car draws level
+const ease = (a, b, t0, t1, t) => mix(a, b, ss(t0, t1, t));
+const TOURS = {
+  cruise: { D: 1800, g: 1, mood: 'sunset', dur: 114, end: 'End of the tour. The car is still cruising, and the wheel is yours.',
+    init() { me.S = CRUISE0 - HEART; me.yaw = 0; setView('drive', true); },
+    caps: () => [[0, 'North on Ocean Drive from 6th Street, at about 20 mph.'], [9, 'Driving with the spin adds to it, so you weigh 1.2 g in here.'], [passing('The Colony'), 'The Colony, on the left.'], [33, 'The road climbs ahead because the ring is 1.8 km across. Drive 5.7 km and you are back where you started.', 10], [passing('Breakwater'), 'The Breakwater, between 9th and 10th Streets.'], [passing('Clevelander'), 'The Clevelander, just past 10th Street.'], [passing('Casuarina'), 'Villa Casa Casuarina, just past 11th Street.'], [88, 'That sunset is painted on the roof glass.'], [passing('Carlyle'), 'The Carlyle, just before 13th Street.', 4.4], [passing('Cardozo') + .2, 'And the Cardozo, just after it.']] },
+  float: { D: 120, g: 1, dur: 36, end: 'End of the tour. The car is yours.',
+    init() { me.S = 0; me.yaw = Math.PI; setView('drive', true); car.cruise = false; car.demo = true; },
+    caps: () => [[0, 'Driving against the spin. At 54 mph the car will cancel it completely.', 4.2], [4.5, 'Weightless. The car is standing still in space, and the road is sliding past beneath it.', 8], [13, 'Everyone on the street is being carried round. You have stopped going round.', 4.4], [18, 'Back on the road, the car slows down and its weight returns.', 8]] },
+  orbit: { D: 120, g: .168, dur: 46, end: 'End of the tour. The ball will keep going round. Throw another.',
+    init() { me.S = -8; me.z = zOf(PATH); me.yaw = Math.PI; me.pitch = .02; launch(-w * (R - 1.55), 0, 0); balls[balls.length - 1].gh = []; },
+    go(t) { me.yaw = t < 30 ? ease(Math.PI, 0, 21, 26, t) : ease(0, -Math.PI, 37, 38.8, t); me.pitch = ease(.02, .12, 2, 9, t) - ease(0, .10, 21, 26, t); me.z = zOf(PATH) + ease(0, 1.5, 16, 19, t); },
+    caps: () => [[0, 'A ball thrown against the spin, at exactly the floor’s speed.', 5], [6, 'It is standing still in space while the ring turns under it, so it never lands.', 8], [16, 'Step aside, and turn round.', 5], [26, 'Here it comes from the other way, still at the height it was thrown.', 8], [37.6, 'One full lap of the ring in 38 seconds.']] },
+  run: { D: 120, g: .05, dur: 27, end: 'End of the tour. You will drift until the roof or the street meets you.',
+    init() { me.S = -8; me.z = zOf(PATH); me.yaw = Math.PI; me.pitch = .05; auto = { t: 60 }; },
+    go(t) { if (!me.air && t > 2 && felt < .002) { auto = null; me.air = true; me.vs = -w * R; me.vz = 0; me.vh = .9; me.h = 1e-3; } me.pitch = ease(.05, -.5, 11, 17, t); },
+    caps: () => [[0, 'Running against the spin, on a ring with a twentieth of Earth’s gravity.', 4], [4.2, 'Every stride cancels a little more of the spin, so you keep getting lighter.', 3.8], [8.4, 'Weightless. The last step sends you drifting off the street.', 7], [17, 'The city slides past below at 12 mph, and nothing pulls you back down to it.', 8]] },
+  grow: { D: 120, g: 1, dur: 41, end: 'End of the tour. The whole city is yours to explore.',
+    init() { me.S = 0; me.z = zOf(PATH); },
+    at(t) { let D = growD(t); if (calm) D = SIZES.filter(s => s.g === 1 && s.D <= D * 1.001).pop().D; sizeTo(t >= 33 ? 120000 : D, 1); me.S = 0; me.z = zOf(PATH); me.h = 0; me.yaw = -.12; me.pitch = ease(.40, .26, 22, 33, t); felt = 1; },
+    caps: () => [[0, 'Three blocks of Ocean Drive, wrapped round a ring 120 m across.', 5], [growT(450), '450 m across, and ten blocks aboard.', 3.4], [growT(1800), '1.8 km. The size of the Stanford torus, from a 1975 NASA design study.', 4], [growT(4400), '4.4 km. The whole mapped coast now fits once round.', 3], [growT(9000), '9 km, a little wider than an O’Neill cylinder.', 4], [growT(50000), 'Now the bay and downtown are coming aboard.', 4], [33.4, '120 km. You weighed 1 g all the way, while the spin fell from 3.9 rpm to 0.12.', 7.6]] },
+  arch: { D: 120000, g: 1, mood: 'night', dur: 34, end: 'End of the tour. Fly up for a closer look.',
+    init() { },
+    at(t) { me.S = 190; me.z = zOf(-dm.sand * .5); me.h = 0; me.yaw = -.05; me.pitch = ease(.08, 1.40, 5, 27, t); felt = 1; },
+    caps: () => [[0, 'Night on the beach, on a ring 120 km across.', 5], [6.5, 'Follow the lights north. The city climbs into the sky.', 8], [23, 'Straight overhead, the far side of Miami hangs 120 km up.', 9]] }
+};
+const BALLK = ['S', 'h', 'z', 'vs', 'vh', 'vz', 't', 'live', 'n'];
+const snap = () => ({ me: { ...me }, hd: car.hd, v: car.v, steer: car.steer, cruise: car.cruise, demo: car.demo, uturn: car.uturn, chase, felt, floatT, auto: auto && { ...auto }, balls: balls.map(o => { o.all = o.tr; const s = { o, len: o.tr.length }; for (const k of BALLK) s[k] = o[k]; return s; }) });
+function load(s) {
+  Object.assign(me, s.me); for (const k of ['hd', 'v', 'steer', 'cruise', 'demo', 'uturn']) car[k] = s[k]; chase = s.chase; felt = s.felt; floatT = s.floatT; auto = s.auto && { ...s.auto };
+  balls.length = 0; for (const b of s.balls) { for (const k of BALLK) b.o[k] = b[k]; b.o.tr = b.len === b.o.all.length ? b.o.all : b.o.all.slice(0, b.len); balls.push(b.o); }
+}
+function record(n) { // simulate up to step n, picking up from the last step kept
+  const r = tour.rec; if (r.length > n) return; load(r[r.length - 1]); sim = true;
+  try { while (r.length <= n) { tour.def.go?.(r.length * TDT); stepMe(TDT / 2); stepMe(TDT / 2); for (const o of balls) stepBall(o, TDT); if (st.view === 'drive') chase += turnTo(chase, car.hd) * Math.min(1, TDT * 4.5); r.push(snap()); } } finally { sim = false; }
+}
+function show(t) { // put the world where the tour has it at time t
+  const T = tour, d = t - T.t; T.t = t; time = T.T0 + t; if (T.def.at) T.def.at(t);
+  else {
+    const i = Math.floor(t / TDT), u = t / TDT - i; record(i + 1); const a = T.rec[i], b = T.rec[i + 1]; load(a);
+    me.S += wrapTo(b.me.S - a.me.S, C) * u; for (const k of ['z', 'h', 'pitch']) me[k] = mix(a.me[k], b.me[k], u); me.yaw += turnTo(a.me.yaw, b.me.yaw) * u; car.hd += turnTo(a.hd, b.hd) * u; car.v = mix(a.v, b.v, u); chase += turnTo(a.chase, b.chase) * u; felt = mix(a.felt, b.felt, u);
+    a.balls.forEach((p, k) => { const q = b.balls[k]; if (q && q.o === p.o) { p.o.S += wrapTo(q.S - p.S, C) * u; p.o.h = mix(p.h, q.h, u); p.o.z = mix(p.z, q.z, u); } });
+  }
+  if (!st.still) spin = ((spin + w * d) % TAU + TAU) % TAU;
+}
+function stepTour(dt) {
+  const T = tour, k = T.scrub || T.mode === 'pause' ? 0 : T.mode === 'wind' ? T.k : 1; show(clamp(T.t + dt * k, 0, T.dur));
+  if (T.t >= T.dur && k > 0) { mode('live'); me.yaw += T.ly; me.pitch = clamp(me.pitch + T.lp, -1.5, 1.5); T.ly = T.lp = 0; say(T.def.end, 9000); } else if (T.t <= 0 && k < 0) mode('pause');
+}
+function startTour(id) {
+  const def = TOURS[id]; tween = null; tour = null; for (const k in key) key[k] = false; pad.x = pad.y = 0; say0 = 0;
+  setView('foot', true); sizeTo(def.D, def.g); parkRide(); balls.length = 0; me.S = 0; me.h = me.vs = me.vh = me.vz = 0; me.air = false; if (def.mood) { setMood(def.mood); st.lk = MOODS.map(m => m === def.mood ? 1 : 0); }
+  car.steer = 0; def.init(); if (st.view === 'drive') chase = car.hd;
+  tour = { id, def, dur: def.dur, caps: def.caps(), t: 0, T0: time, mode: 'play', k: 1, ly: 0, lp: 0, rec: def.at ? null : [snap()], scrub: false };
+  setText('tName', document.querySelector(`#tries [data-t=${id}]`).textContent); $('tSeek').max = def.dur; mode('play'); show(0); cutIn(); $('tPlay').focus({ preventScroll: true });
+}
+function leaveTour() { // hand over at this very moment
+  if (!tour) return; if (touring() && st.view !== 'drive') { me.yaw += tour.ly; me.pitch = clamp(me.pitch + tour.lp, -1.5, 1.5); } tour = null; auto = null; car.demo = false; say0 = 0; $('cruise').setAttribute('aria-pressed', !!car.cruise); tourUi();
+}
+function mode(m, k = 1) { const T = tour; if (!T) return; if (T.mode === 'live' && m !== 'live') { say0 = 0; if (m === 'play' && T.t >= T.dur) { T.t = 0; } } T.mode = m; T.k = k; tourUi(); }
+const playPause = () => { if (tour) mode(tour.mode === 'play' ? 'pause' : 'play'); };
+function wind(s) { if (!tour) return; const T = tour, same = T.mode === 'wind' && Math.sign(T.k) === s; if (s > 0 && T.mode === 'live' || s < 0 && T.t <= 0) return; mode('wind', s * (same ? { 2: 4, 4: 8, 8: 2 }[Math.abs(T.k)] : 2)); }
+function seek(t) { if (!tour) return; if (tour.mode === 'live' || tour.mode === 'wind') mode('play'); show(clamp(t, 0, tour.dur - .01)); tourHud(); }
+const ICON = { play: 'M7 4l13 8-13 8z', pause: 'M6 4h4v16H6zM14 4h4v16h-4z', again: 'M12 5V1L6 6l6 5V7.4a5.3 5.3 0 1 1-5.3 5.3H4.2A7.8 7.8 0 1 0 12 5z' };
+function tourUi() {
+  const T = tour, on = touring(); $('player').hidden = !T; document.body.classList.toggle('touring', !!T); $('pad').hidden = !touch || on || st.view === 'out' || st.view === 'lift'; setHelp(); if (!T) return;
+  const i = T.mode === 'play' ? 'pause' : T.mode === 'live' ? 'again' : 'play', n = { pause: 'Pause', again: 'Watch again', play: 'Play' }[i]; $('tIcon').setAttribute('d', ICON[i]); $('tPlay').setAttribute('aria-label', n); $('tPlay').title = n + ' (K)';
+  $('tRew').setAttribute('aria-pressed', T.mode === 'wind' && T.k < 0); $('tFf').setAttribute('aria-pressed', T.mode === 'wind' && T.k > 0); setText('tEnd', on ? 'Take over' : 'Close'); tourHud();
+}
+function tourHud() {
+  const T = tour; if (!T) return; if (!T.scrub) $('tSeek').value = T.t; const at = `${clock(T.t)} / ${clock(T.dur)}`; setText('tTime', T.mode === 'wind' ? `${T.k > 0 ? 'Forward' : 'Back'} ${Math.abs(T.k)}×   ${at}` : T.mode === 'pause' ? `Paused   ${at}` : at); $('tSeek').setAttribute('aria-valuetext', `${clock(T.t)} of ${clock(T.dur)}`);
+  if (touring() && performance.now() > say0) { let c = null; for (const q of T.caps) if (q[0] <= T.t + 1e-6) c = q; const v = c && T.t < c[0] + (c[2] || 6.5); if (v) setText('say', c[1]); $('say').classList.toggle('on', !!v); }
+}
+const TRY = {}; for (const id in TOURS) TRY[id] = () => startTour(id);
+$('tPlay').onclick = playPause; $('tRew').onclick = () => wind(-1); $('tFf').onclick = () => wind(1); $('tEnd').onclick = () => { leaveTour(); cv.focus({ preventScroll: true }); };
+{ const s = $('tSeek'); s.addEventListener('pointerdown', () => { if (tour) tour.scrub = true; }); for (const n of ['pointerup', 'pointercancel', 'change', 'blur']) s.addEventListener(n, () => { if (tour) tour.scrub = false; }); s.oninput = () => seek(+s.value); s.addEventListener('keydown', e => { const k = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[e.code]; if (k && tour) { e.preventDefault(); seek(tour.t + k); } }); }

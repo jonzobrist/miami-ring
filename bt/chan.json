@@ -1,0 +1,1 @@
+[{"js":"ring.st.D=150000;T.setRing();const o=[];for(let d=500;d<=5500;d+=150){const iv=[];let a=null;for(let m=1000;m<=3400;m+=4){const wet=T.shore(m,d)<-1&&T.roadIn(m,d)<-2;if(wet&&a===null)a=m;if(!wet&&a!==null){if(m-a>30)iv.push([a,m-4]);a=null}}if(a!==null)iv.push([a,3400]);o.push(d+': '+iv.map(v=>v.join('-')).join('  '))}return o","wait":10,"size":[600,400]}]

@@ -1,0 +1,4 @@
+window.AIM=.4;window.AY=1.25;ring.tour.def.dur=400;ring.TRY.gator();const q=[...Array(800)].findIndex((_,i)=>GATE.state(i*.25).swim>.9);cam(q*.25-20+5,.8,2.0,2.2) || 1200
+window.AIM=.8;window.AY=1.2;ring.tour.def.dur=400;ring.TRY.gator();const q=[...Array(800)].findIndex((_,i)=>GATE.state(i*.25).swim>.9);cam(q*.25-20+6,3.5,-2.0,2.6,'sunset') || 1200
+window.AIM=.8;window.AY=1.2;ring.tour.def.dur=400;ring.TRY.gator();const q=[...Array(800)].findIndex((_,i)=>GATE.state(i*.25).swim>.9);cam(q*.25-20+7,3.5,-2.0,2.6,'sunset') || 1200
+window.AIM=1.4;window.AY=.44;cam(9,2.6,.5,.7,'night') || 1200

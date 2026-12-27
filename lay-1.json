@@ -1,0 +1,1 @@
+[{"js": "0", "wait": 300, "size": [1280, 800]}, {"js": "document.getElementById('more').click() ", "out": "lay2.jpg", "wait": 500}]

@@ -1,0 +1,8 @@
+ring.TRY.leap();T.mode('pause');const go=t=>{T.seek(t);T.mode('pause')};go(40) || 1300
+ring.TRY.leap();T.mode('pause');const go=t=>{T.seek(t);T.mode('pause')};go(44) || 1300
+ring.TRY.leap();T.mode('pause');const go=t=>{T.seek(t);T.mode('pause')};go(47) || 1300
+ring.TRY.leap();T.mode('pause');const go=t=>{T.seek(t);T.mode('pause')};go(50) || 1300
+ring.TRY.leap();T.mode('pause');const go=t=>{T.seek(t);T.mode('pause')};go(55.5) || 1300
+ring.TRY.leap();T.mode('pause');const go=t=>{T.seek(t);T.mode('pause')};go(59) || 1300
+ring.TRY.leap();T.mode('pause');const go=t=>{T.seek(t);T.mode('pause')};go(63) || 1300
+ring.TRY.leap();T.mode('pause');T.seek(30);document.querySelector('#tEnd').click() || 1500

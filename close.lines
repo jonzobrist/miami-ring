@@ -1,0 +1,8 @@
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(1800);o('day');ring.me.z=T.zOf(17);ring.me.S=30;ring.me.yaw=-1.0;ring.me.pitch=.06;return T.placeName() || 1500
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(1800);o('night');ring.me.z=T.zOf(17);ring.me.S=30;ring.me.yaw=-1.0;ring.me.pitch=.06 || 1500
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(1800);o('day');ring.me.S=20;ring.me.z=T.zOf(8);const g=T.gen().pa.map(q=>[q[0]+T.gen().S,q[2]]);ring.me.z+=0;ring.me.yaw=-.6;ring.me.pitch=-.12;return g.length || 1500
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(1800);o('sunset');ring.me.S=-40;ring.me.z=T.zOf(-70);ring.me.yaw=.9;ring.me.pitch=.02 || 1500
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(1800);o('day');ring.me.S=60;ring.me.z=T.zOf(-14);ring.me.yaw=-1.3;ring.me.pitch=.30 || 1500
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(1800);o('day');ring.setView('drive') || 3500
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(8000);o('sunset');ring.setView('fly');ring.me.h=45;ring.me.S=0;ring.me.z=T.zOf(60);ring.me.yaw=-.7;ring.me.pitch=-.18 || 1800
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};window.o=o;ring.resize(120000);o('day');ring.setView('fly');ring.me.S=1500-2920;ring.me.z=T.zOf(4900);ring.me.h=140;ring.me.yaw=-2.35;ring.me.pitch=-.04 || 1800

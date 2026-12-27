@@ -1,0 +1,1 @@
+[{"js": "document.body.classList.add('bare');", "wait": 300, "size": [1500, 844]}, {"js": "ring.resize(1800);ring.setView('orbit');GATE.begin(2899,-21,T.time()-28,20) ", "out": "gm4.jpg", "wait": 1500, "size": [1500, 844], "mobile": false}]

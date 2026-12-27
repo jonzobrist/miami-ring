@@ -1,0 +1,1 @@
+[{"js": "document.body.classList.add('bare');ring.TRY.cruise();T.mode('pause');T.seek(60);await new Promise(r=>setTimeout(r,900))", "wait": 900, "size": [1200, 675], "out": "bt/o1.jpg"}, {"js": "document.body.classList.add('bare');ring.TRY.arch();T.mode('pause');T.seek(18);await new Promise(r=>setTimeout(r,900))", "wait": 900, "size": [1200, 675], "out": "bt/o2.jpg"}]

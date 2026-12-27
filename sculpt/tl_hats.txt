@@ -1,0 +1,7 @@
+shadesm_hi 1500
+shadesm_mid 160
+shadesf_hi 1500
+shadesf_mid 160
+hat_hi 1300
+hat_mid 624
+hat_lo 624

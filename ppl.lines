@@ -1,0 +1,4 @@
+return 0 || 1500
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};ring.resize(1800);o('day');ring.st.still=1;ring.me.z=T.zOf(-3.2);ring.me.S=10;ring.me.yaw=.0;ring.me.pitch=-.08 || 2600
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};ring.resize(1800);o('night');ring.me.z=T.zOf(-3.2);ring.me.S=10;ring.me.yaw=.0;ring.me.pitch=-.08 || 3600
+const o=m=>{ring.setMood(m);ring.st.lk=['day','sunset','night'].map(x=>+(x===m))};ring.resize(8000);o('day');ring.me.S=0;ring.me.z=T.zOf(-30);ring.me.yaw=.9;ring.me.pitch=.02 || 1500

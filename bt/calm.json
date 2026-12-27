@@ -1,0 +1,1 @@
+[{"js": "document.body.classList.add('bare');ring.TRY.boat();T.mode('pause');const o=[];for(const t of [3,57,80,110]){T.seek(t);const c=T.camera(0),p=BOAT.run(t);o.push([t,+Math.hypot(c.S-p.S,c.z-p.z).toFixed(1),+c.h.toFixed(1)])}T.seek(57);return o", "wait": 900, "size": [1200, 700], "out": "bt/calm.jpg"}]

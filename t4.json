@@ -1,0 +1,1 @@
+[{"out": "m3.jpg", "size": [1280, 720], "wait": 400, "js": "document.body.classList.add('bare');ring.resize(8000);ring.setView('fly',true);ring.me.h=260;ring.me.pitch=-1.35;ring.me.z=120;ring.me.S=300;ring.me.yaw=0"}]

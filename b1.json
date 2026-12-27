@@ -1,0 +1,1 @@
+[{"js":"document.body.classList.add('bare'); ring.st.lk","wait":10,"size":[1500,844]},{"out":"t1.jpg","wait":2500},{"out":"t2.jpg","js":"ring.setMood('night')","wait":2600},{"out":"t3.jpg","js":"ring.setMood('sunset');ring.setView('drive')","wait":4500},{"out":"t4.jpg","js":"ring.setView('out')","wait":1500}]

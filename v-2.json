@@ -1,0 +1,1 @@
+[{"js": "document.body.classList.add('bare');", "wait": 300, "size": [1500, 844]}, {"js": "ring.resize(120);ring.st.lk=[0,0,1];ring.st.mood='night';ring.me.yaw=-2.7;ring.me.pitch=.25 ", "out": "v7.jpg", "wait": 900}, {"js": "ring.TRY.orbit() ", "out": "v8.jpg", "wait": 5500}]

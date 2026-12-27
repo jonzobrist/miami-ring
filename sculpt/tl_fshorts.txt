@@ -1,0 +1,3 @@
+fshorts_hi 1500
+fshorts_mid 240
+fshorts_lo 70

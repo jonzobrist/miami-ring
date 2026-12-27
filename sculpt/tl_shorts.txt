@@ -1,0 +1,3 @@
+shorts_hi 1700
+shorts_mid 280
+shorts_lo 80

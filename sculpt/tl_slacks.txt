@@ -1,0 +1,3 @@
+slacks_hi 3200
+slacks_mid 520
+slacks_lo 120

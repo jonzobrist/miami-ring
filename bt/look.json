@@ -1,0 +1,4 @@
+[{"js":"document.body.classList.add('bare');T.goTo(150000,1,.01);ring.st.mood='night';ring.st.lk=[0,0,1];document.querySelector('[data-m=night]').click();await new Promise(r=>setTimeout(r,800));ring.setView&&0;window.P=(m,d,h,y,p)=>{const V=document.querySelector('#views [data-v=fly]')||document.querySelector('[data-v=fly]');V&&V.click();ring.me.S=m-2920;ring.me.z=T.zOf(d);ring.me.h=h;ring.me.yaw=y;ring.me.pitch=p};P(1700,1500,3,-1.45,.05);const dm=T.dm();return {W:dm.W,H:dm.H,land:dm.W-dm.sea,sea:dm.sea,views:[...document.querySelectorAll('[data-v]')].map(e=>e.dataset.v),lv:ring.st.view,mood:ring.st.mood}","wait":1500,"size":[1500,844],"out":"bt/l1.jpg"},
+{"js":"P(2050,3000,3,-1.4,.05)","wait":1500,"size":[1500,844],"out":"bt/l2.jpg"},
+{"js":"P(2350,4800,3,-1.5,.08)","wait":1500,"size":[1500,844],"out":"bt/l3.jpg"},
+{"js":"P(2450,5200,3,-1.57,.2)","wait":1500,"size":[1500,844],"out":"bt/l4.jpg"}]

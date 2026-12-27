@@ -1,0 +1,2 @@
+bt/cr.jpg {"downtown wall":[-7.5,-99,"That is as far as the water goes.",true],"causeway bridge":[-32,-99,"",true],"port bridge":[9.6,-99,"That is as far as the water goes.",true],"balls":1,"ball":[0.2],"onLand":[2250,4900,9.6],"otherTour":["drive",false,"false"],"resized":["foot",false,true,57000]}
+no console output
