@@ -8,9 +8,9 @@ under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/license
 
 That applies to:
 
-- `osm/`: the raw extracts, downloaded in December 2026
-- `map.json` and `map.b64` in every version folder: the same data, simplified and laid out along the ring
-- the copy of `map.b64` inside each built page, such as `dist/index.html`
+- `station/osm/`: the raw extracts, downloaded in December 2026
+- `map.json` and `map.b64` in every version folder inside `station/`: the same data, simplified and laid out along the ring
+- the copy of `map.b64` inside each built page, such as `station/dist/index.html`
 
 If you share the page, or pictures of it, keep the "Map © OpenStreetMap contributors" credit. If you share a changed
 version of the map data, share it under the ODbL too.

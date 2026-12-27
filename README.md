@@ -15,7 +15,7 @@ It is one web page in plain JavaScript and WebGL2, with no libraries.
 
 ## Try it
 
-1. Open [`dist/index.html`](dist/index.html) here on GitHub and click **Download raw file**. It is the whole thing in one
+1. Open [`station/dist/index.html`](station/dist/index.html) here on GitHub and click **Download raw file**. It is the whole thing in one
    3.3 MB file, so you don't need the rest of the repo.
 2. Open the downloaded file in a browser that supports WebGL2.
 3. Pick a tour under **Facts and tours**, or click the picture and start walking.
@@ -95,7 +95,11 @@ Music is off until you turn it on. The page plays it on its own small synth. Dur
 
 ## Build it
 
-You need Node 22 or later, and Python 3 for the full rebuild.
+You need Node 22 or later, and Python 3 for the full rebuild. Run everything from the `station` folder:
+
+```bash
+cd station
+```
 
 ```bash
 ./rebuild.sh
@@ -111,7 +115,8 @@ older-graphics test pages.
 
 ## Where things are
 
-This is a complete working folder, so it keeps every test picture and old version. It takes up about 570 MB.
+`station/` is the complete working folder, so it keeps every test picture and old version. It takes up about 570 MB.
+These paths are inside it:
 
 | Path | What it is |
 |---|---|
@@ -127,7 +132,6 @@ This is a complete working folder, so it keeps every test picture and old versio
 | `osm/`, `convert.mjs` | Map downloads, and the script that lays them along the ring |
 | `sculpt/` | Scripts that generate the people, cars and alligator |
 | `dist/` | Built pages |
-| `screenshots/` | The pictures on this page |
 | `v1/`, `v2*/`, `v*-live/`, `v3-pre*/` | Earlier versions |
 | `bt/`, `dk/`, `dy/`, `lp/`, `tl*/` and loose files | Test scripts, results and pictures |
 
@@ -136,8 +140,8 @@ any changes.
 
 ## Test it
 
-The checks drive a hidden copy of Chrome and expect it in `/Applications` on a Mac. Build the test page first. The full
-list has 38 checks and takes about two minutes:
+The checks drive a hidden copy of Chrome and expect it in `/Applications` on a Mac. Build the test page first, and stay
+in the `station` folder. The full list has 38 checks and takes about two minutes:
 
 ```bash
 tr '\n' '\0' < dk/run.txt | xargs -0 -P4 -I{} zsh -c '{}'
