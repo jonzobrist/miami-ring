@@ -5,6 +5,8 @@ Walk, drive, fly and dock around a spinning space station with Miami laid along 
 
 It is one web page in plain JavaScript and WebGL2, with no libraries.
 
+**[▶ Play it in your browser](https://jonzobrist.github.io/miami-ring/)** · **[Watch the video demo](https://youtu.be/DpYJrldj22g)**
+
 ![Ocean Drive at sunset, with the street and beach curving up and overhead](screenshots/ocean-drive-sunset.jpg)
 
 ## Watch the demo
@@ -15,12 +17,12 @@ It is one web page in plain JavaScript and WebGL2, with no libraries.
 
 ## Try it
 
-1. Open [`station/dist/index.html`](station/dist/index.html) here on GitHub and click **Download raw file**. It is the whole thing in one
-   3.3 MB file, so you don't need the rest of the repo.
-2. Open the downloaded file in a browser that supports WebGL2.
-3. Pick a tour under **Facts and tours**, or click the picture and start walking.
+**[Play it in your browser](https://jonzobrist.github.io/miami-ring/).** Pick a tour under **Facts and tours**, or click
+the picture and start walking. It needs WebGL2 and has only been tested in Chrome on a Mac.
 
-It loads its fonts from Google Fonts and otherwise works offline. It has only been tested in Chrome on a Mac.
+To keep your own copy, open [`station/dist/index.html`](station/dist/index.html) here on GitHub and click
+**Download raw file**. It is the whole thing in one 3.3 MB file. It loads its fonts from Google Fonts and otherwise works
+offline.
 
 ## Screenshots
 
@@ -113,6 +115,8 @@ node build.mjs
 `dist/index.html`. After changing the source, run `python3 fallbacks.py` as well to refresh the reduced-motion and
 older-graphics test pages.
 
+Pushing a new `station/dist/index.html` to `main` updates the [play page](https://jonzobrist.github.io/miami-ring/).
+
 ## Where things are
 
 `station/` is the complete working folder, so it keeps every test picture and old version. It takes up about 570 MB.
@@ -152,6 +156,10 @@ Results go in `tl5/`. To check only the physics:
 ```bash
 node test.mjs v3/phys.js
 ```
+
+## Credits
+
+Made by [jonzobrist](https://github.com/jonzobrist) with [Claude Code](https://claude.com/claude-code).
 
 ## License
 
