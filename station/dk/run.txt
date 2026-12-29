@@ -36,3 +36,4 @@ perl -e "alarm 170; exec @ARGV" node shot.mjs dk/fnone.json dist/none.html >| tl
 perl -e "alarm 170; exec @ARGV" node shot.mjs dk/fnohdr.json dist/nohdr.html >| tl5/dock-nohdr.txt 2>&1
 perl -e "alarm 170; exec @ARGV" node shot.mjs dk/fnoclip.json dist/noclip.html >| tl5/dock-noclip.txt 2>&1
 perl -e "alarm 170; exec @ARGV" node shot.mjs dk/sync.json >| tl5/sync.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs dk/neon.json >| tl5/neon.txt 2>&1

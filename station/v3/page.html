@@ -114,6 +114,7 @@ h2{font:400 21px/1.15 Limelight,Futura,sans-serif;margin:20px 0 8px}h2:first-chi
 <script>
 (async () => {
 //@PHYS
+//@NEON
 //@SHADERS
 //@ENGINE
 $('dT').innerHTML = [[120, '120 m'], [1e3, '1 km'], [1e4, '10 km'], [1.2e5, '120 km'], [2e6, '2,000 km']].map(([d, t], i) => `<span ${i === 4 ? 'class="end"' : ''} style="left:${Math.log(d / 120) / Math.log(2e6 / 120) * 100}%">${t}</span>`).join('');

@@ -34,7 +34,7 @@ function draw(dt) {
   if (dk) DOCK.expo(Lk); const vac = out ? 0 : ss(0, 1.6, cam.h - roofAt(cam.z)); Lk.ray = Lk.ray.map(v => v * (1 - vac)); // above the roof glass there is no air to glow
   UN = { ...Lk, uVac: vac, uVP: VP, uEye: ey, uLo: [Ls[0] * ca + Ls[1] * sa, -Ls[0] * sa + Ls[1] * ca, Ls[2]], uLs: Ls, uR: R, uW: dm.W, uH: dm.H, uHw: dm.Hw, uDS: 0, uT: time % 3600, uOut: out ? 1 : 0, uMir: 0, uOff: 0, uOi: oi, uOf: of, uCl: sunny ? mix(ss(200, 700, dm.H) * (1 - .35 * st.lk[1]), Lk.uCl, sunny.k) : ss(200, 700, dm.H) * (1 - .35 * st.lk[1]), uMap: [mc, M0, P, dm.zB], uSea: [dm.sand, LT, DT, out ? 0 : dc], uFD: 1, uFC: 2, uND: 3, uNC: 4, uNW: [NW.x, NW.y, 1 / NW.w, 1 / NW.h], uBR: Math.max(bR, 1), uWet: wet,
     uB: new Float32Array([...r, ...u, ...b]), uTan: [tx, ty], uA: A, uPix: 2 * ty / cv.height, uPx: cv.height / (2 * ty), uLift: 0, uPan: sheets.panel, uHub: 0, uPl: 0, uRad: out ? 1.4 * Math.sqrt(R / 60) : dm.rs, uTop: R - dm.rh, uRib: [(Sc / ribL) % 256, 1 / ribL], uSpin: Sc, uEng: 1, uTx: 6, uName: [...SIGN.ship, Math.max(3, Math.round(C / (dm.W * .40 * SIGN.ship[2] * 2.2)))], uAt: SIGN.at,
-    uSh: 11, uEnv: 12, uRf: 17, uRz: 18, uRfK: 0, uScr: [1 / cv.width, 1 / cv.height, FB.rh], uTl: [1, 0, 0, 0, 1, 0, 0, 0, 1], uLm: [mc, dm.zB - cam.z], uEnvK: 0, uShK: [0, 0, 0, 0], uSM: SMAT };
+    uSh: 11, uEnv: 12, uRf: 17, uRz: 18, uRfK: 0, uRoadMirror: 0, uScr: [1 / cv.width, 1 / cv.height, FB.rh], uTl: [1, 0, 0, 0, 1, 0, 0, 0, 1], uLm: [mc, dm.zB - cam.z], uEnvK: 0, uShK: [0, 0, 0, 0], uSM: SMAT };
   UN.uRb = UN.uRib;
   for (const [i, T] of [[1, farT.D], [2, farT.C], [3, nearT.D], [4, nearT.C]]) bind(i, T);
   gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.colorMask(true, true, true, true); gl.enable(gl.DEPTH_TEST);
@@ -53,7 +53,12 @@ function draw(dt) {
   const things = (s, e = {}, only) => { for (const k of only || Object.keys(PV)) if (k !== 'tuft' && k !== 'race') { const m = s === 'S' && PV[k].low || PV[k]; inst(PR['prop' + s], m.v, m.n, PV[k].c, { ...(STILL.has(k) ? DS : D0), ...e }); } };
   const ledges = (s, lim) => { const Q = PR['ledge' + s]; use(Q, { uRng: lim }); let lj = null; for (const [q, j, g] of pass) { if (g > lim) break; if (q.tall && !s && g > lim * .5) continue; if (j !== lj) { gl.uniform1f(Q.u.uOff[0], offs(j)); lj = j; } gl.bindVertexArray(q.lv); gl.drawArraysInstanced(gl.TRIANGLES, 0, LEDN, q.nw); } };
   const pools = () => { if (!poolN) return; if (!plV.v) plV.v = vao([[poolB, 2, [[0, 2, 0]]], [poolI, 10, [[1, 4, 0], [2, 3, 4]], 1]]); inst(PR.pool, plV.v, 72, poolN, D0); }, LR = out || cam.h > 160 ? 0 : (hi ? 150 : 70) * (touch ? .5 : 1);
-  const signs = e => { if (!SIGN.n) return; for (const j of js) inst(PR.sign, SIGN.v, 6, SIGN.n, { uTx: 5, uOff: offs(j), ...e }); };
+  const signs = e => {
+    const drawSigns = (v, n) => { for (const j of js) inst(PR.sign, v, 6, n, { uTx: 5, uOff: offs(j), ...e }); };
+    // The solid panels can hide one another, the rooftop lettering glows through its halo.
+    if (SIGN.blades) { gl.depthMask(true); drawSigns(SIGN.side, SIGN.blades); gl.depthMask(false); }
+    drawSigns(SIGN.v, SIGN.n);
+  };
   const over = f => { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); f(); gl.depthMask(true); gl.disable(gl.BLEND); };
   const clear = () => { gl.clearColor(0, 0, 0, 1); gl.clearDepth(REV ? 0 : 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.depthFunc(REV ? gl.GEQUAL : gl.LEQUAL); };
   fill(spI, new Float32Array(Array.from({ length: SPOKES }, (_, i) => [wrapTo(i * C / SPOKES - Sc, C), spokeZ(), 0, 0]).flat()));
@@ -95,10 +100,27 @@ function draw(dt) {
     const e = { uMir: 2, uEnvK: 0, uShK: [0, 0, 0, 0] }; gl.bindFramebuffer(gl.FRAMEBUFFER, FB.fR); gl.viewport(0, 0, FB.rw, FB.rh); gl.clearColor(0, 0, 0, 0); gl.clearDepth(REV ? 0 : 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.depthFunc(REV ? gl.GEQUAL : gl.LEQUAL);
     city('', 1e9, e); things('', e); BOAT.hullDraw(PR.prop, e); sheet(PR.hull, 'hull', e); over(() => { signs(e); BOAT.lights(e); }); gl.activeTexture(gl.TEXTURE17); gl.generateMipmap(gl.TEXTURE_2D);
   }
-  const wa = { uRfK: rk };
-  gl.bindFramebuffer(gl.FRAMEBUFFER, FB.ms); gl.viewport(0, 0, cv.width, cv.height); clear(); const late = REV && !(wet > 0); if (!late) { gl.disable(gl.DEPTH_TEST); use(PR.sky, { uMir: wet > 0 ? 1 : 0 }); full(); gl.enable(gl.DEPTH_TEST); }
-  if (wet > 0) { const e = { uMir: 1 }; city('', 170, e); things('', e, ['lamp']); CAR.draw(0, e, true); CROWD.draw({ uTm: time, ...e }, 1); GATOR.draw(e, 1); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); signs(e); gl.depthMask(true); sheet(PR.ground, 'ground', wa); gl.disable(gl.BLEND); }
-  city('', 1e9); if (LR) ledges('', LR); things(''); BOAT.hullDraw(PR.prop); DOCK.draw(Sc, cam); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); CROWD.draw({ uTm: time, ...(dk ? DOCK.lamp : {}) }); if (!out) GATOR.draw(); CAR.draw(); green(''); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); inst(PR.prop, PV.tuft.v, PV.tuft.n, PV.tuft.c, DS); inst(PR.spoke, spV, spB.length / 2, SPOKES, D0); if (!(wet > 0)) sheet(PR.ground, 'ground', wa); sheet(PR.hull, 'hull'); if (late) { use(PR.sky); full(); }
+  // The bay and the street share one reflection buffer. At the lowest
+  // quality, or over water, blend the street directly under the ground.
+  const roadMirror = wet > 0 && hi > 0 && !rk, direct = wet > 0 && !roadMirror;
+  const wa = { uRfK: rk, uRoadMirror: roadMirror ? 1 : 0 };
+  const street = () => {
+    const e = { uMir: 1 };
+    gl.disable(gl.DEPTH_TEST); use(PR.sky, e); full(); gl.enable(gl.DEPTH_TEST);
+    city('', 170, e); things('', e, ['lamp']); CAR.draw(0, e, true);
+    CROWD.draw({ uTm: time, ...e }, 1); GATOR.draw(e, 1); over(() => signs(e));
+  };
+  if (roadMirror) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, FB.fR); gl.viewport(0, 0, FB.rw, FB.rh); clear(); street();
+    gl.activeTexture(gl.TEXTURE17); gl.generateMipmap(gl.TEXTURE_2D);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, FB.ms); gl.viewport(0, 0, cv.width, cv.height); clear();
+  const late = REV && !direct;
+  if (direct) {
+    street(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    sheet(PR.ground, 'ground', wa); gl.disable(gl.BLEND);
+  } else if (!late) { gl.disable(gl.DEPTH_TEST); use(PR.sky); full(); gl.enable(gl.DEPTH_TEST); }
+  city('', 1e9); if (LR) ledges('', LR); things(''); BOAT.hullDraw(PR.prop); DOCK.draw(Sc, cam); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); CROWD.draw({ uTm: time, ...(dk ? DOCK.lamp : {}) }); if (!out) GATOR.draw(); CAR.draw(); green(''); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); inst(PR.prop, PV.tuft.v, PV.tuft.n, PV.tuft.c, DS); inst(PR.spoke, spV, spB.length / 2, SPOKES, D0); if (!direct) sheet(PR.ground, 'ground', wa); sheet(PR.hull, 'hull'); if (late) { use(PR.sky); full(); }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (!out) { pools(); CAR.draw(1); } signs();
   const rb = []; for (const q of bo) for (const sd of [-1, 1]) { const pts = []; for (let i = 0; i < 14; i++) pts.push(toCam(Sc + q.x - q.dir * (4 + i * 3.4), .07, q.z + sd * (.7 + i * .42), Sc, ey)); wake(rb, pts, .34); }
   for (const o of balls) { const f = p => toCam(p[0], p[1], p[2], Sc, ey); if (o.gh.length > 1) ribbon(rb, o.gh.filter((_, i) => i % 3 === 0 || i === o.gh.length - 1).map(f), [.35, .98, .92, .8], .016, .5); ribbon(rb, [...o.tr, [o.S, o.h, o.z]].map(f), [1, .16, .52, .95], .026); }
@@ -117,5 +139,5 @@ function film(Lk, o) { // resolve, then occlusion, sun shafts and bloom, then th
   if (o.hi > 1 && o.sun) pass(PR.ray, FB.fY, Y, { uDz: 13, uSun: o.sun, uTan: o.tan }); bind(14, A[1]); bind(15, Y);
   for (let i = 1; i < n; i++) { bind(9, T[i - 1]); pass(PR.down, F[i], T[i], { uTx: 9, uPxl: [1 / T[i - 1].a, 1 / T[i - 1].b], uCut: i === 1 ? Lk.cut : 0 }); }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = n - 1; i > 1; i--) { bind(9, T[i]); pass(PR.up, F[i - 1], T[i - 1], { uTx: 9, uPxl: [1 / T[i].a, 1 / T[i].b], uK: .85 }); } gl.disable(gl.BLEND);
-  bind(9, T[0]); bind(10, T[1]); pass(PR.film, null, T[0], { uTx: 9, uBl: 10, uAo: 14, uRy: 15, uRes: [a, b], uBlo: Lk.blo, uGr: Lk.gr, uExp: Lk.exp, uAoK: o.hi > 1 ? .9 : 0, uRayC: o.hi > 1 && o.sun ? Lk.ray.map(v => v * o.edge) : [0, 0, 0], uVhs: st.vhs || winding() ? 1 : 0, uWind: winding() ? 1 : 0 });
+  bind(9, T[0]); bind(10, T[1]); pass(PR.film, null, T[0], { uTx: 9, uBl: 10, uAo: 14, uRy: 15, uRes: [a, b], uBlo: Lk.blo, uNight: UN.uOut ? 0 : Lk.uLit * (1 - .56 * Lk.uDusk), uGr: Lk.gr, uExp: Lk.exp, uAoK: o.hi > 1 ? .9 : 0, uRayC: o.hi > 1 && o.sun ? Lk.ray.map(v => v * o.edge) : [0, 0, 0], uVhs: st.vhs || winding() ? 1 : 0, uWind: winding() ? 1 : 0 });
 }

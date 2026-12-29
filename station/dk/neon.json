@@ -1,0 +1,10 @@
+[
+  {
+    "js": "const {gl,PR,SIGN}=T;\nconst check=(ok,msg)=>{if(!ok)throw Error(msg)};\nconst uniform=(p,k)=>gl.getUniform(p.p,p.u[k][0]);\ncheck(SIGN.blades>0 && SIGN.blades<=SIGN.n,'hotel panels');\nconst samples=[];\nfunction frame(where){\n  T.draw(1/60);\n  const road=uniform(PR.ground,'uRoadMirror'),bay=uniform(PR.ground,'uRfK'),grade=uniform(PR.film,'uNight');\n  check(gl.getError()===gl.NO_ERROR && !gl.isContextLost(),where+' WebGL');\n  check(!(road && bay),where+' shared reflection target');\n  samples.push({where,road,bay,grade});\n  return {road,bay,grade};\n}\nfor(const D of [120,450,1800]){\n  ring.resize(D);\n  for(const [i,mood] of ['day','sunset','night'].entries()){\n    ring.setMood(mood);ring.st.lk=[0,1,2].map(k=>+(k===i));\n    const {road,grade}=frame(D+' '+mood);\n    check(road===+(i>0 && ring.facts.level>0),'street reflections');\n    check(i===0?grade===0:i===1?grade>0&&grade<1:grade===1,'film strength');\n  }\n}\nring.TRY.boat();T.mode('pause');T.seek(5);\nconst water=frame('bay');\nif(ring.facts.level>0)check(water.bay>0 && !water.road,'bay mirror');\nring.TRY.cruise();T.mode('pause');T.seek(34);\nconst land=frame('back to Ocean Drive');\ncheck(!land.bay && land.road===+(ring.facts.level>0),'return to street');\nreturn {panels:SIGN.blades,samples};",
+    "size": [
+      960,
+      540
+    ],
+    "wait": 50
+  }
+]

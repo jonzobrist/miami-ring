@@ -142,6 +142,114 @@ const Phys = (() => {
   const feltOnFloor = (w, R, vs) => (w * R + vs) ** 2 / R;   // m/s², running spinward adds to the spin
   return { G, dims, fly, dropOffset, rimSpeed, feltOnFloor };
 })();
+/* Wet asphalt and GGX lighting adapted from palych65/hyper-realistic-3d-game-engine
+   5e3137b, src/engine/shaders/{surface,common}.wgsl
+MIT License
+
+Copyright (c) 2026 palych65
+Copyright (c) 2026 @matthewabides (https://x.com/matthewabides)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+// The hotel side of Ocean Drive gets rose light, the beach side gets cyan.
+const STREET_LIGHT = `
+vec3 lampColor(float d){return mix(vec3(.07,.72,1.),vec3(1.,.075,.32),step(10.,d));}
+vec3 toLamp(int i,float m,float d,float y){
+  return vec3(-(fract(m/22.+.5*float(i))-.5)*22.,3.92-y,d-(i==0?1.2:19.6));}
+// GGX distribution, Smith visibility and Schlick Fresnel for the clear top coat.
+// v and l both point away from the surface. a is roughness squared.
+float coat(vec3 n,vec3 v,vec3 l,float a){
+  float nl=dot(n,l);if(nl<=0.)return 0.;
+  vec3 h=normalize(v+l);float nv=max(dot(n,v),.02),nh=clamp(dot(n,h),0.,1.);
+  float a2=a*a,d=nh*nh*(a2-1.)+1.,ggx=a2/(3.141593*d*d);
+  float k=a*.5,smith=.25/(mix(nl,1.,k)*mix(nv,1.,k));
+  float f=.04+.96*pow(1.-clamp(dot(v,h),0.,1.),5.);
+  return nl*f*min(ggx*smith,900.);}
+vec3 lampShine(vec3 p,vec3 n,vec3 v,float a){
+  float m=uLm.x+p.x,d=uLm.y-p.z;vec3 c=vec3(0.);
+  if(uLamp>0.&&d>-16.&&d<44.)for(int i=0;i<2;i++){
+    vec3 l=toLamp(i,m,d,p.y);float r=max(dot(l,l),.001);
+    c+=lampColor(d-l.z)*coat(n,v,l*inversesqrt(r),a)*32./(r+2.);}
+  return c*uLamp;}
+`;
+
+// Reuse the bay mirror while on land. Rough patches scatter the reflected
+// light along the view, while pooled water shows a much sharper image.
+const ASPHALT = `
+uniform float uRoadMirror;
+vec3 streetImage(vec2 slope,float rough){
+  vec2 uv=gl_FragCoord.xy*uScr.xy+slope*.5/uTan;
+  float lod=clamp(log2(1.+rough*uScr.z*.009),0.,4.);
+  vec2 stepY=vec2(0.,rough*.032/uTan.y);
+  vec3 c=vec3(0.);
+  for(int i=-2;i<=2;i++){
+    vec3 t=textureLod(uRf,uv+float(i)*stepY,lod).rgb;
+    c+=untone(t)*(3.-abs(float(i)));}
+  return c/9.;}
+`;
+const WET_ROAD = `
+if(uWet>0.&&wet>0.){
+  // Low spots fill first. Smaller stones break up the damp edge.
+  float low=.52*n3+.30*n4+.13*n5+.05*vf(3,s,z,7,5,fp);
+  float level=.36+.14*uWet;
+  float pool=1.-smoothstep(level-.045,level+.015,low);
+  float damp=1.-smoothstep(level-.03,level+.16,low);
+  float film=uWet*wet;
+  vec3 v=-unturn(s,normalize(vP));
+  vec3 n=normalize(mix(gn,vec3(0.,1.,0.),pool));
+  float f=1.-clamp(dot(n,v),0.,1.);
+  float grit=vf(3,s,z,5,8,fp)-.5;
+  float rough=mix(.88,.09,pool)*(.88+.48*grit);
+  float refl=film*(.085+.85*f*f*f)*mix(.38+.26*damp,.98,pool);
+  col*=1.-film*damp*.58;
+  col+=film*lampShine(F3,n,v,mix(.24,.065,pool));
+  if(uRoadMirror>.5){
+    vec2 slope=vec2(n5-.5+grit,n4-.5+grit*2.)*rough*vec2(.012,.056);
+    col=mix(col,streetImage(slope,rough),refl);
+  }else A=1.-refl;
+}`;
+
+// A projecting sign, packed sideways into the unused blue channel of the
+// corresponding rooftop name. One instance shows both faces of the sign.
+function bladeSign(ctx, row, width, hotel, instances) {
+  const { n, s, d, h, g } = hotel;
+  if (d > 60 || h < 7 || !/hotel/i.test(n)) return;
+  const name = n.replace(/\b(the|hotel)\b/gi, '').replace(/\s/g, '').toUpperCase();
+  const label = h > 9 && name.length >= 4 && name.length <= 10 ? name : 'HOTEL';
+  const length = 154 + 66 * label.length;
+  ctx.save(); ctx.translate(0, (row + 1) * width); ctx.rotate(-Math.PI / 2);
+  ctx.strokeStyle = '#00f'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect(6, 5, width - 12, length - 10, 26); ctx.stroke();
+  ctx.fillStyle = '#00f'; ctx.textAlign = 'center'; ctx.font = 'bold 61px Jost, sans-serif';
+  for (let i = 0; i < label.length; i++) ctx.fillText(label[i], width / 2, 111 + 66 * i, width - 28);
+  // Striped sun above the letters, double chevron below.
+  ctx.save(); ctx.beginPath(); ctx.arc(width / 2, 43, 23, 0, TAU); ctx.clip();
+  ctx.fillRect(0, 20, width, 22);
+  for (let y = 45; y < 66; y += 7) ctx.fillRect(0, y, width, 4);
+  ctx.restore(); ctx.lineWidth = 5;
+  for (const y of [length - 54, length - 36]) {
+    ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(width / 2, y + 13); ctx.lineTo(width - 20, y); ctx.stroke();
+  }
+  ctx.restore();
+  instances.push(s, d, 3.5, Math.min(h - 3.1, 10), length / width, row, fr(g * 3.7), 1);
+}
 // ---------- the graphics context, and what it can do ----------
 const cv = document.getElementById('c'), gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
 if (!gl) { document.getElementById('nogl').hidden = false; document.getElementById('boot').hidden = true; throw new Error('WebGL2 is not available'); }
@@ -175,13 +283,16 @@ float airLen(vec3 d,float D){float h=uEye.y,t0=0.,t1=D,hz=uW*.5;
   if(hit(a,B,(uH-h)*(2.*uR-uH-h),v))len-=max(0.,min(t1,v.y)-max(t0,v.x));
   return max(len,0.);}
 vec3 airlight(vec3 d){float m=max(dot(d,uL),0.);return mix(uAirC,uAirT,smoothstep(.02,.75,d.y))+uAirS*(pow(m,6.)*.5+pow(m,60.)*1.2);}
-void fogOf(vec3 p,out vec3 e,out vec3 i){float D=length(p);vec3 d=p/max(D,1e-4);e=exp(-BETA*airLen(d,D));i=airlight(d)*(1.-e);}
+void fogOf(vec3 p,out vec3 e,out vec3 i){float D=length(p);vec3 d=p/max(D,1e-4);float air=airLen(d,D);e=exp(-BETA*air);i=airlight(d)*(1.-e);
+  // Local humidity catches light below the canopy. Leave space clear.
+  float mist=uLit*(1.-uOut)*exp(-max(uEye.y,0.)*.026)*(1.-exp(-air*.006))*.54;
+  e*=1.-mist;i=mix(i,mix(vec3(.035,.064,.18),vec3(.18,.025,.13),smoothstep(-.55,.55,-d.z)),mist);}
 // light is kept squeezed into 0..1 so edges against bright neon still smooth out; the film step opens it up again
 vec3 tone(vec3 c){c=max(c,0.);c/=1.+max(c.r,max(c.g,c.b));return ${HDR ? 'c' : 'sqrt(c)'};}
 vec3 untone(vec3 c){${HDR ? '' : 'c*=c;'}return c/(1.-min(max(c.r,max(c.g,c.b)),.985));}
 vec3 amb(float up){return mix(uAmbD,uAmbU,up*.5+.5);}
 float hs(int x,int y,int k){uint h=uint(x)*374761393u+uint(y)*668265263u+uint(k)*1103515245u;h=(h^(h>>13))*1274126177u;h^=h>>16;return float(h)/4294967296.;}
-vec3 neon(float g){g=fract(g);return g<.34?vec3(1.,.10,.48):g<.60?vec3(.05,.95,.88):g<.76?vec3(.55,.20,1.):g<.90?vec3(1.,.36,.08):vec3(.15,.40,1.);}
+vec3 neon(float g){g=fract(g);return g<.34?vec3(1.,.012,.26):g<.62?vec3(.008,.80,1.):g<.78?vec3(.42,.026,1.):g<.88?vec3(1.,.22,.025):vec3(.03,.22,1.);}
 `;
 const VTAIL = `void emit(vec3 p){gl_Position=uVP*vec4(p,1.);vWc=gl_Position.w;gl_Position.z=${REV ? '.05' : '0.'};}`;
 const FDEPTH = REV ? '' : `gl_FragDepth=log2(1.+max(vWc,0.))*.0376;`;
@@ -200,10 +311,11 @@ float sunAt(vec3 f,vec3 n){float r=1.;
   return r;}
 vec3 envAt(vec3 r,float l){return untone(textureLod(uEnv,r,l).rgb);}
 vec3 ambAt(vec3 n){return uEnvK>0.?mix(amb(n.y),envAt(n,4.6),uEnvK):amb(n.y);}
-// the pavement lamps of Ocean Drive, as real lights: the nearest on each side of the street
-vec3 lampAt(vec3 f,vec3 n){if(uLamp<=0.)return vec3(0.);float m=uLm.x+f.x,d=uLm.y-f.z,o=0.;if(d<-16.||d>44.)return vec3(0.);
-  for(int i=0;i<2;i++){vec3 l=vec3(-(fract(m/22.+.5*float(i))-.5)*22.,3.9-f.y,d-(i==0?1.2:19.6));float q=dot(l,l);o+=max(dot(n,l)/sqrt(q)*.85+.15,0.)*9./(q+2.);}
-  return vec3(1.,.60,.33)*o*uLamp;}
+${STREET_LIGHT}
+vec3 lampAt(vec3 f,vec3 n){if(uLamp<=0.)return vec3(0.);float m=uLm.x+f.x,d=uLm.y-f.z;if(d<-16.||d>44.)return vec3(0.);
+  vec3 o=vec3(0.);for(int i=0;i<2;i++){vec3 l=toLamp(i,m,d,f.y);float q=max(dot(l,l),.001);
+    o+=lampColor(d-l.z)*max(dot(n,l)/sqrt(q)*.85+.15,0.)*18./(q+2.);}
+  return o*uLamp;}
 `;
 // Real Miami, unrolled. uMap = (map metre under the camera, first map metre on this ring, metres per lap, z of the city's seaward edge)
 const MAPU = `uniform vec4 uMap,uSea;uniform float uOff;
@@ -230,6 +342,7 @@ const SHEET_IN = `in float vS,vZ,vH,vU,vWc;in vec3 vP,vN;out vec4 o;`;
 
 const GROUND_FS = COMMON + LIGHT + MAPU + NOISE + SHEET_IN + line + `
 uniform sampler2D uFD,uFC,uND,uNC,uRf;uniform highp sampler2D uRz;uniform vec4 uNW;uniform vec3 uScr;uniform vec2 uTan;uniform float uRfK;uniform float uBR,uWet;
+${ASPHALT}
 void main(){
   float s=vS,z=vZ;vec2 gs=vec2(dFdx(s),dFdy(s)),gz=vec2(dFdx(z),dFdy(z));
   float fs=length(gs),fz=length(gz),fp=max(min(fs,fz),.4*max(fs,fz)),near=smoothstep(1.2,.05,fp),d=uMap.w-z,ms=uMap.y+mod(uMap.x-uMap.y+s,uMap.z),em=0.,A=1.;
@@ -253,17 +366,17 @@ void main(){
     float walk=smoothstep(-2.9-fp,-2.9+fp,rd);vec3 pv=mix(vec3(.46,.40,.37),vec3(.52,.36,.34),step(d,26.)*.55)*(.9+.16*n5)*grain;
     pv*=1.-.22*near*max(ln(s/1.5,.012,fs/1.5),ln(z/1.5,.012,fz/1.5));c=mix(c,pv,walk*(1.-D.b*.5));
     float road=smoothstep(-fp*.6,fp*.6,rd);c*=1.-.35*smoothstep(.30+fp,.0,abs(rd+.12))*(1.-smoothstep(.3,1.,fp));
-    vec3 as=vec3(.060,.060,.066)*(.80+.28*n4+.22*n3)*mix(1.,grain,.8);if(near>0.&&road>0.){float lane=abs(mod(cl,3.5)-1.75);as*=1.+.30*exp(-pow((lane-.85)/.32,2.))*near;as*=1.-.35*exp(-lane*lane*9.)*near;float cr=abs(vf(2,s,z,8,2,fp)-.5)+abs(vf(3,s,z,8,3,fp)-.5)*.35;as*=1.-.5*near*smoothstep(.022,.006,cr)*step(.52,n1);float pa=step(.70,vf(1,s,z,9,3,fp));as*=1.-.18*pa*near;}
+    vec3 as=vec3(.060,.060,.066)*(.80+.28*n4+.22*n3)*mix(1.,grain,1.45);if(near>0.&&road>0.){float lane=abs(mod(cl,3.5)-1.75);as*=1.+.30*exp(-pow((lane-.85)/.32,2.))*near;as*=1.-.35*exp(-lane*lane*9.)*near;float cr=abs(vf(2,s,z,8,2,fp)-.5)+abs(vf(3,s,z,8,3,fp)-.5)*.35;as*=1.-.5*near*smoothstep(.022,.006,cr)*step(.52,n1);float pa=step(.70,vf(1,s,z,9,3,fp));as*=1.-.18*pa*near;}
     float mk=smoothstep(.10+fp*.7,.02,abs(cl-.14))*step(4.9,rd+cl)*(1.-smoothstep(.25,.8,fp));as=mix(as,vec3(.62,.42,.05),mk*.85);
     float ed=smoothstep(.09+fp*.7,.02,abs(rd-2.15))*step(.42,fract(ms/6.))*step(5.2,rd+cl)*(1.-smoothstep(.2,.6,fp));as=mix(as,vec3(.55),ed*.6);
-    c=mix(c,as,road);c=mix(c,vec3(.44,.42,.39)*(.86+.2*n5)*(1.-.3*near*ln(s/3.,.004,fs/3.)),smoothstep(-.34-fp,-.30,rd)*smoothstep(.02+fp,-.02,rd)*(1.-smoothstep(.2,.6,fp)));wet=road*near;
+    c=mix(c,as,road);c=mix(c,vec3(.44,.42,.39)*(.86+.2*n5)*(1.-.3*near*ln(s/3.,.004,fs/3.)),smoothstep(-.34-fp,-.30,rd)*smoothstep(.02+fp,-.02,rd)*(1.-smoothstep(.2,.6,fp)));wet=near*mix(.34*walk,1.,road);
     float fb=smoothstep(uBR*.8,uBR,abs(s)+max(0.,abs(d-uSea.w)-uBR*.3));
     c*=1.-.38*C.a*(1.-fb);c=mix(c,C.rgb/max(C.a,.01),C.a*max(fb,smoothstep(3.,9.,fp)));
     // lamps and neon spilling on the pavement, and the city seen from far away
     if(uLit>0.){vec3 nc=mix(vec3(1.,.16,.50),vec3(.08,.80,.86),smoothstep(.38,.62,n1*.6+n2*.4));float nr=1.-smoothstep(6.,20.,fp);
       
       glow+=nc*C.a*(1.-fb)*.35*smoothstep(330.,60.,d)+nc*exp(-abs(d-19.)*.22)*.10*uLamp*nr;
-      glow+=vec3(1.,.56,.26)*road*(.05+.03*nr)+vec3(1.,.50,.22)*road*smoothstep(1.,6.,fp)*(1.1+2.2*n4*n2);
+      glow+=mix(vec3(.02,.55,1.),vec3(1.,.02,.27),smoothstep(3.,18.,d))*road*(.014+.018*nr)+vec3(1.,.50,.22)*road*smoothstep(1.,6.,fp)*(1.1+2.2*n4*n2);
       glow+=mix(vec3(1.,.46,.17),nc,.45)*C.a*smoothstep(.8,3.,fp)*(.12+1.9*n4*n4*n3)*uOcc;
       {float g=smoothstep(2.,5.,fp)*smoothstep(400.,60.,fp);if(g>0.){float L=exp2(ceil(log2(max(fp*2.2,4.))));vec2 q=vec2(ms,d)/L;ivec2 k=ivec2(floor(q));float h=hs(k.x,k.y,int(L));vec2 e=fract(q)-.5;glow+=mix(vec3(1.,.70,.40),nc,step(.985,h))*step(.93,h)*exp(-dot(e,e)*9.)*g*4.*clamp(road+C.a+.15,0.,1.);}}
       if(d>uSea.z)glow*=.16;}
@@ -294,7 +407,7 @@ void main(){
     col=mix(col,wc,w);glow*=1.-w;wet*=1.-w;}
   col+=glow*uLit*(.55+c*3.);
   col*=.75+.25*smoothstep(0.,uH*.05,uW*.5-abs(z));
-  if(uWet>0.&&wet>0.){float f=1.-clamp(-dot(unturn(s,normalize(vP)),vec3(0,1,0)),0.,1.);A=1.-uWet*wet*(.10+.70*f*f*f)*mix(.35,1.45,smoothstep(.36,.60,n3*.55+n2*.45));}
+  ${WET_ROAD}
   vec3 e,i;fogOf(vP,e,i);o=vec4(tone(col*e+i)*A,A);${FDEPTH}}`;
 
 const CLOUD_FS = COMMON + NOISE + SHEET_IN + `
@@ -313,7 +426,11 @@ void main(){float x=uHub>0.?(vS+uSpin)/uR*uHub:uRib.x+vS*uRib.y,u=vU*uPan;
   vec3 n=normalize(vec3(0.,vN.yz)),v=unturn(vS,normalize(vP));if(dot(n,v)>0.)n=-n;
   vec3 c=vec3(.80,.79,.77)*(uSunC*(.18+.55*abs(dot(n,uL)))+amb(n.y)*.8);
   c+=vec3(.5,.6,.8)*max(dot(turn(vS,-n),uLo),0.)*.25*uOut;
-  float edge=ln(u*.5,.008,fu*.5);c+=mix(vec3(1.,.12,.5),vec3(.06,.8,.8),step(0.,vZ))*edge*uLit*1.6;
+  // Recessed light rails and joint markers follow the canopy around the ring.
+  float edge=ln(u*.5,.008,fu*.5);
+  vec3 rail=mix(vec3(1.,.025,.29),vec3(.025,.68,1.),step(0.,vZ));
+  float joints=ln(x,.016,fx)*ln(u,.046,fu);
+  c+=rail*uLit*(edge*2.3+joints*3.+.32*ln(x+.014,.003,fx));
   float fr=.035+.35*pow(1.-abs(dot(n,v)),4.);vec3 r=reflect(v,n);
   vec3 g=uAirC*.42+uSunC*2.*pow(max(dot(r,uL),0.),220.)+vec3(.01,.014,.02);
   if(uHub<=0.&&uOut<.5&&uTint>0.){float f=clamp(vH/uH,0.,1.),m=max(dot(v,uL),0.);vec3 t=f<.45?mix(uTa,uTb,f/.45):mix(uTb,uTc,(f-.45)/.55);
@@ -369,7 +486,7 @@ const PAINTS = `vec3 paint(float g){g=fract(g);return g<.17?vec3(.82,.42,.44):g<
 float bar(float x,float w,float f){return clamp((w-abs(x))/max(f,1e-5)+.5,0.,1.)*min(1.,2.*w/max(f,1e-5)+.25);}
 float vn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);int x=int(i.x),y=int(i.y);return mix(mix(hs(x,y,5),hs(x+1,y,5),f.x),mix(hs(x,y+1,5),hs(x+1,y+1,5),f.x),f.y);}
 // a glass tube: white-hot in the middle, its colour round it
-vec3 tube(vec3 c,float a){return mix(c,vec3(1.),.42*a)*a*4.2;}
+vec3 tube(vec3 c,float a){return mix(c,vec3(1.),.17*a)*a*5.4;}
 `;
 const WALL_FS = COMMON + LIGHT + PAINTS + `in float vWc;in vec3 vE,vI,vV,vN,vFp;in vec4 vB;flat in vec4 vF;out vec4 o;
 // what is behind the glass: a furnished box, lit or not. p metres into the bay, z the room's size, d the sight line (along, up, in)
@@ -405,17 +522,24 @@ void main(){float u=vB.x,y=vB.y,L=vB.z,H=vB.w,st=vF.x,g=vF.y,fu=max(fwidth(u),1e
     em+=(tube(nc,bar(q,hw,fy))+nc*exp(-abs(q)*2.2)*.42)*sc;
     if(fract(g*11.)<.72){q=(f.y-.80)*fl;float k=step(3.2,y)*step(y,H-1.);em+=(tube(n2,mix(bar(q,hw*.8,fy),.05,lod)*k)+n2*exp(-abs(q)*3.4)*.22*k*(1.-lod))*sc;}
     if(L>9.){q=abs(cu)-(1.62+g);em+=(tube(nc,bar(q,hw,fu))+nc*exp(-abs(q)*2.6)*.30)*step(1.,y);}
-    em+=vec3(1.,.62,.36)*gd*.10;lit=.55;}
+    // Cove lighting at shop level and twin pinstripes below the coping.
+    em+=n2*gd*(.034+.36*exp(-abs(y-2.75)*3.));
+    em+=tube(nc,bar(y-H+.64,.024,fy))*.48*sc*(1.-lod);
+    lit=.55;}
   else if(tower){float slab=1.-smoothstep(.10,.13+fq.y,f.y),k0=fract(g*17.),pw=L/max(1.,floor(L/(6.+5.*k0)+.5)),pe=.5-abs(fract(u/pw)-.5);vec3 pr=mix(vec3(.80,.78,.74),vec3(.62,.50,.44),step(.7,fract(g*29.)));c=mix(c,vec3(.78,.77,.74),mix(slab,.12,lod));c*=1.-.45*uLit*(1.-uSunC.r);lit=.34;
     if(k0<.62){float pi=clamp((.55+.5*k0-pe*pw)/fu+.5,0.,1.);c=mix(c,pr,pi);win*=1.-pi;}else{float bd=step(.72,fract(w.y/float(4+int(k0*9.)))+0.);c=mix(c,pr,bd);win*=1.-bd*.6;}
-    vec3 nc=neon(g*5.1);float k=fract(g*13.);if(k<.6)em+=tube(nc,bar(y-(H-.8),.32,fy))*.6+nc*smoothstep(H*.80,H,y)*.36*step(k,.32);if(k>.42&&k<.6)em+=tube(nc,bar(abs(cu)-L*.5+.4,.16,fu))*.6;}
+    vec3 nc=neon(g*5.1);float k=fract(g*13.);if(k<.6)em+=tube(nc,bar(y-(H-.8),.32,fy))*.6+nc*smoothstep(H*.80,H,y)*.36*step(k,.32);if(k>.34&&k<.78)em+=tube(nc,bar(abs(cu)-L*.5+.4,.16,fu))*.76;
+    if(k>.6&&H>24.){float pitch=fl*(4.+floor(g*5.));
+      float band=mod(H-y,pitch)-1.1;
+      em+=tube(nc,bar(band,.105,fy))*(1.-smoothstep(1.,5.,fy))*.68;}}
   ivec2 ic=ivec2(floor(w));if(tower)ic.x/=3;float r=hs(ic.x+int(L*13.),ic.y,int(g*9999.)),h2=hs(ic.x+int(L*7.),ic.y+91,int(g*9999.));
   float fs1=0.;vec3 lampF=vec3(0.);if(tower&&lod>0.){float lv=max(log2(max(fq.x/3.,fq.y)*1.7),0.),l0=floor(lv);vec2 b=vec2(w.x/3.,w.y)/exp2(l0);int sd=int(g*9999.)+int(l0)*17;ivec2 k0=ivec2(floor(b)),k1=ivec2(floor(b*.5));
     float a0=hs(k0.x+int(L*13.),k0.y,sd),a1=hs(k1.x+int(L*13.),k1.y,sd+17),dk=hs(int(floor(w.y/(5.+9.*fract(g*41.)))),int(g*997.),7);vec2 q=max(vec2(a0,a1)-.70,0.)/.30;fs1=mix(q.x*q.x,q.y*q.y,fract(lv))*3.4+.10;fs1*=mix(.35,1.,step(.28,dk));
     float z=mix(a0,a1,step(.5,fract(lv)));lampF=z>.975?vec3(.95,.25,.60):z>.95?vec3(.30,.80,.90):mix(vec3(1.,.60,.28),vec3(1.,.86,.66),fract(z*37.));}
-  vec3 lamp=mix(vec3(1.,.62,.28),r>.93?vec3(.95,.25,.6):r>.86?vec3(.25,.75,.85):vec3(1.,.74,.44),step(.7,r));if(tower)lamp=mix(lamp,lampF*max(1.,fs1*1.5),lod);if(gd>.5)lamp=mix(vec3(1.,.70,.42),neon(g*3.7),.25*step(.6,h2));
+  vec3 lamp=mix(vec3(1.,.62,.28),r>.93?vec3(.95,.25,.6):r>.86?vec3(.25,.75,.85):vec3(1.,.74,.44),step(.7,r));if(tower)lamp=mix(lamp,lampF*max(1.,fs1*1.5),lod);if(gd>.5)lamp=mix(vec3(1.,.56,.22),neon(g*3.7),.3+.65*step(.40,h2))*(.32+.8*h2);
+  else if(!tower)lamp=mix(lamp,neon(g*3.7+.41),.72*step(.58,h2));
   float on=mix(max(step(1.-lit*uOcc,r),gd),(tower?min(1.,fs1):lit)*uOcc,lod)*uLit,nl=max(dot(nw,uL),0.),sn=dot(n,uL)>-.2?sunAt(vFp,n):0.;vec3 am=ambAt(nw),lm=lampAt(vFp,nw);
-  vec3 col=c*(uSunC*nl*sn+am+lm+vec3(1.,.42,.50)*uLit*.30*exp(-max(y,0.)*.16)*smoothstep(400.,40.,vF.z));
+  vec3 col=c*(uSunC*nl*sn+am+lm+neon(g*3.7)*uLit*.17*exp(-max(y,0.)*.16)*smoothstep(400.,40.,vF.z));
   if(win>0.){ // set the panes back into the wall, then look through them
     float k=max(-dot(n,V),.10),dp=tower?.05:.17;vec2 s=vec2(dot(V,tg),V.y)/k,f2=f+s*dp/cs,q2=max(fq,vec2(.004)),fs=f2+vec2(dot(uL,tg),uL.y)/max(dot(n,uL),.12)*dp/cs;
     float in2=mix(MASK(f2,q2),1.,lod),sh=mix(MASK(fs,(q2+.01)),.8,lod);
@@ -431,6 +555,12 @@ void main(){float u=vB.x,y=vB.y,L=vB.z,H=vB.w,st=vF.x,g=vF.y,fu=max(fwidth(u),1e
     vec3 gls=inn*(tower?vec3(.62,.80,.84):vec3(.90,.95,.94))*(1.-F)+sky*F+uSunC*pow(max(dot(rf,uL),0.),700.)*14.*sn*sh;
     vec3 fc=(tower?vec3(.30,.31,.32):deco?trim*.92:vec3(.62,.60,.56))*(uSunC*nl*sn*sh+am*.8+lm);gls=mix(gls,fc,fr);
     float up=step(f2.y,lo.y+.001)+0.;vec3 rv=c*(uSunC*sn*smoothstep(0.,.22,dot(n,uL))*(up*max(uL.y,0.)*.8+(1.-up)*max(dot(f2.x<lo.x?tg:-tg,uL),0.)*.6)+am*(.42+.4*up)+lm*.6)+lamp*on*.10;
+    if(gd>.5&&lod<1.){ // bronze shopfront mullions, louvres and a lit transom
+      float cap=bar(a.y-z.y*.78,.045,fy);
+      float frame=max(cap,bar(a.x-z.x*.5,.038,fu));
+      float slats=bar(fract(a.y*7.)-.5,.16,fy*7.)*step(z.y*.79,a.y);
+      gls=mix(gls,sky*.18+lm*.12+vec3(.009),max(frame,slats)*(1.-lod));
+      gls+=neon(g*3.7+.41)*bar(a.y-z.y*.78+.08,.022,fy)*1.7*uLit*(1.-lod);}
     gls=mix(rv,gls,in2);col=mix(col,gls,win);}
   col+=em*(sw(g*23.)*1.15+.05);
   if(uMir>1.5)col=col*1.15+lamp*on*(tower?.62:.5)+em*uLit*1.6;else if(uMir>.5)col*=exp(-y*.045);
@@ -452,7 +582,7 @@ void main(){float st=vF.x,g=vF.y,L=vF.z,k=vB.w,cu=vB.x-L*.5;vec3 n=normalize(vN)
   else if(k<7.5)c=st>1.5&&st<2.5?vec3(.55,.56,.57):st>2.5&&st<3.5?vec3(.80,.77,.70):mix(trim,wall,.2);
   else if(k<8.5){c=mix(trim,pc,step(.5,fract(g*5.)))*(.80+.20*smoothstep(.15,.45,abs(fract(cu*2.2)-.5)*2.));}
   else{c=mix(trim,mix(pc,vec3(.75,.12,.22),step(.6,fract(g*41.))),step(.5,fract(vB.x*1.1)));tr=.35;}
-  c*=.90+.16*pt;float d=dot(n,uL),s=d>0.||tr>0.?sunAt(vFp,n):0.;vec3 col=c*(uSunC*(max(d,0.)+tr*max(-d,0.))*s+ambAt(n)*(n.y<-.5?.75:1.)+lampAt(vFp,n)+vec3(1.,.45,.50)*uLit*.22);if(n.y<-.5)col+=c*vec3(1.,.62,.36)*uLit*(k>8.5?.8:.18);
+  c*=.90+.16*pt;float d=dot(n,uL),s=d>0.||tr>0.?sunAt(vFp,n):0.;vec3 col=c*(uSunC*(max(d,0.)+tr*max(-d,0.))*s+ambAt(n)*(n.y<-.5?.75:1.)+lampAt(vFp,n)+neon(g*3.7+.41)*uLit*.11);if(n.y<-.5)col+=c*vec3(1.,.62,.36)*uLit*(k>8.5?.8:.18);
   col+=em*(sw(g*23.)*1.15+.05);o=vec4(tone(col*vE+vI),1.);${FDEPTH}}`;
 const roofVS = sh => COMMON + MAPU + `
 in float aP;in vec4 iA,iB;in vec3 iC;${sh ? CAST : 'out float vWc;out vec3 vE,vI,vL,vFp;flat out vec4 vF;' + VTAIL}
@@ -519,7 +649,7 @@ vec3 liner(vec3 n,vec3 V){vec2 p=vC.xy*100.;float k=vC.z,dk=2.9,cb=k<.25?5.2:3.1
   float sn=sunAt(vFp,n);vec3 am=ambAt(n),col=c*(uSunC*max(dot(n,uL),0.)*sn+am+uLit*vec3(1.,.78,.52)*(k<.25?.035:k<.75?.11:.07+.05*f.y));
   vec3 gl=mix(vec3(.05,.08,.10)*(uSunC*.5+am*2.),mix(vec3(1.,.58,.26),vec3(1.,.80,.54),fract(z*7.))*(.55+.75*fract(z*13.)),on*uLit);return mix(col,gl,m);}
 void main(){vec3 n=normalize(vN),V=normalize(vV),c;if(dot(n,V)>.15&&(vEm<10.||vEm>12.5))n=-n;if(vEm>12.5){c=liner(n,V);if(uMir>.5)c*=.9;o=vec4(tone(c*vE+vI),1.);${FDEPTH}return;}
-  if(vEm>1.5&&vEm<2.5)c=mix(vec3(.9,.88,.8)*(uSunC*.4+amb(0.)),vec3(1.,.70,.42)*(3.+3.*pow(abs(dot(n,V)),2.)),uLit);
+  if(vEm>1.5&&vEm<2.5)c=mix(vec3(.9,.88,.8)*(uSunC*.4+amb(0.)),mix(lampColor(uLm.y-vFp.z),vec3(1.),.24)*(4.+5.*pow(abs(dot(n,V)),2.)),uLit);
   else if(vEm>2.5&&vEm<3.5)c=vC*(.25+5.*uLit)+vec3(.9)*uLit*step(.8,vC.g);
   else{vec3 am=ambAt(n),lm=lampAt(vFp,n);
     if(vEm>10.){float s=sunAt(vFp,vec3(0.,1.,0.)),b=pow(max(dot(V,uL),0.),4.);c=vC*(uSunC*(.62*max(uL.y,.25)+.9*b)*s+amb(.8)+lampAt(vFp,vec3(0.,1.,0.)));}
@@ -537,12 +667,30 @@ void main(){vec2 q=vU;float x=q.x-2.2,k=0.;for(int i=-1;i<2;i+=2){float y=(q.y-f
   float f=exp(-vWc*.006);o=vec4(tone(c*uLit*uLit)*f${HDR ? '' : '*.32'},a*f);${FDEPTH}}`;
 
 // ---- neon hotel names
-const SIGN_VS = COMMON + MAPU + `in vec2 aP;in vec4 iA,iB;out vec2 vU;out float vWc,vS;out vec3 vC,vE,vI;uniform vec2 uAt;${VTAIL}
+const SIGN_VS = COMMON + MAPU + `in vec2 aP;in vec4 iA,iB;flat out float vBlade;out vec2 vPanel;out vec2 vU;out float vWc,vS;out vec3 vC,vE,vI;uniform vec2 uAt;${VTAIL}
 void main(){float z=uMap.w-iA.y,room=roofAt(z)-.5,hh=iA.w,y0=min(iA.z,room-hh);if(gone(iA.x,iA.y)||y0<2.5){gl_Position=vec4(2.,2.,2.,1.);return;}
-  float w=hh*iB.x;vec3 p=place(iA.x+uOff,vec3((aP.x-.5)*w,y0+aP.y*hh,z));vU=vec2(aP.x*iB.x*uAt.x,(iB.y+1.-aP.y)*uAt.y);vC=neon(iB.z);vS=sw(iB.z*7.3+iA.x*.137);fogOf(p,vE,vI);emit(p);}`;
-const SIGN_FS = COMMON + `in vec2 vU;in float vWc,vS;in vec3 vC,vE,vI;out vec4 o;uniform sampler2D uTx;
-void main(){vec4 t=texture(uTx,vU);float core=t.r,gl=t.g;vec3 c=mix(vC*(.25+.9*vS),mix(vC,vec3(1.),.62)*(.55+.75*vS),core);float a=clamp(core+gl*.42*vS,0.,1.);if(a<.01)discard;
-  if(uMir>.5)a*=.8;o=vec4(tone(c*vE+vI)*a,a);${FDEPTH}}`;
+  vBlade=iB.w;vPanel=aP;
+  vec3 p;
+  if(vBlade>.5){
+    p=place(iA.x+uOff,vec3(0.,y0+aP.y*hh,z+aP.x*hh/iB.x*1.6));
+    vU=vec2((1.-aP.y)*iB.x*uAt.x,(iB.y+(p.x>0.?1.-aP.x:aP.x))*uAt.y);
+  }else{
+    p=place(iA.x+uOff,vec3((aP.x-.5)*hh*iB.x,y0+aP.y*hh,z));
+    vU=vec2(aP.x*iB.x*uAt.x,(iB.y+1.-aP.y)*uAt.y);
+  }
+  vC=neon(iB.z);vS=sw(iB.z*7.3+iA.x*.137);fogOf(p,vE,vI);emit(p);}`;
+const SIGN_FS = COMMON + `flat in float vBlade;in vec2 vPanel;in vec2 vU;in float vWc,vS;in vec3 vC,vE,vI;out vec4 o;uniform sampler2D uTx;
+void main(){vec4 t=texture(uTx,vU);float core=t.r,gl=t.g;vec3 c=mix(vC*(.25+.9*vS),mix(vC,vec3(1.),.62)*(.55+.75*vS),core);float a=clamp(core+gl*.42*vS,0.,1.);
+  if(vBlade>.5){
+    vec2 q=abs(vPanel-.5);
+    if(length(max(vec2(q.x-.14,(q.y-.44)*6.),0.))>.36)discard;
+    float trim=max(step(.37,q.x),step(.35,q.y));
+    vec3 ink=mix(mix(vC,vec3(1.),.34),vC,trim);
+    c=vec3(.009,.012,.025)+vC*(.04+.13*vS)+ink*t.b*(.65+5.5*vS);
+    a=1.;
+  }else c*=1.+1.4*vS;
+  if(a<.01)discard;
+  if(uMir>.5&&vBlade<.5)a*=.8;o=vec4(tone(c*vE+vI)*a,a);${FDEPTH}}`;
 
 const RIB_VS = COMMON + `in vec3 aP;in vec4 aC;out vec4 vC;out float vWc;${VTAIL}void main(){vC=aC;emit(aP);}`;
 const RIB_FS = COMMON + `in vec4 vC;in float vWc;out vec4 o;void main(){o=vec4(vC.rgb*vC.a,vC.a);${FDEPTH}}`;
@@ -576,7 +724,7 @@ vec3 stars(vec3 d){vec3 c=vec3(0.);for(int k=0;k<2;k++){float K=k==0?70.:150.;ve
 vec3 space(vec3 d){
   vec3 pc=normalize(vec3(.45,.66,-.60));const float sr=.30;float b=dot(d,pc),ds=b*b-1.+sr*sr,rim=acos(clamp(b,-1.,1.))-asin(sr);
   float m=max(dot(d,uLs),0.);
-  if(ds<0.||b<0.){vec3 c=uMir>.5?vec3(0.):stars(d);
+  if(ds<0.||b<0.){vec3 c=uMir>.5?vec3(0.):stars(d)*mix(1.-.86*uLit,1.,max(uOut,uVac));
     vec3 nn=normalize(d-pc*b+1e-6);float lit=smoothstep(-.35,.5,dot(nn,uLs));
     c+=vec3(.25,.52,1.)*exp(-max(rim,0.)*95.)*.95*lit*step(0.,b);
     if(uOut>.5)c+=vec3(1.,.96,.9)*(smoothstep(.99992,.99996,m)*30.+pow(m,900.)*1.6+pow(m,60.)*.10);
@@ -643,7 +791,7 @@ precision highp float;in vec2 vQ;uniform vec2 uSun,uTan;out vec4 o;${FAR}
 void main(){vec2 u=vQ*.5+.5,d=uSun-u,st=d/26.;float l=length(d*uTan*vec2(1.,1.)),s=0.,k=1.,W=0.;u+=st*ign(gl_FragCoord.xy);
   for(int i=0;i<26;i++){vec2 q=clamp(u,.001,.999);s+=step(4e6,dw(q))*k*exp(-dot((uSun-q)*uTan,(uSun-q)*uTan)*9.);W+=k;k*=.975;u+=st;}o=vec4(s/W*exp(-l*1.5));}`;
 const FILM_FS = `#version 300 es
-precision highp float;in vec2 vQ;uniform sampler2D uTx,uBl,uAo,uRy;uniform vec2 uRes;uniform vec3 uRayC;uniform float uBlo,uGr,uVhs,uWind,uT,uAoK,uExp;out vec4 o;
+precision highp float;in vec2 vQ;uniform sampler2D uTx,uBl,uAo,uRy;uniform vec2 uRes;uniform vec3 uRayC;uniform float uBlo,uGr,uVhs,uWind,uT,uAoK,uExp,uNight;out vec4 o;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec3 un(vec3 c){${HDR ? '' : 'c*=c;'}return c/(1.-min(max(c.r,max(c.g,c.b)),.985));}
 vec3 lens(vec2 u){vec3 c=un(texture(uTx,u).rgb);float a=mix(1.,texture(uAo,u).r,uAoK);a=mix(a,1.,smoothstep(.7,2.2,max(c.r,max(c.g,c.b))));
@@ -652,11 +800,19 @@ vec3 film(vec3 c){c*=.80*uExp;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow
 void main(){vec2 u=vQ*.5+.5;vec3 c;float wb=0.,tape=0.;
   if(uVhs>.5){float y=floor(u.y*240.),t=floor(uT*24.),j=(h(vec2(y,t))-.5)*.0016,tr=smoothstep(.06,.0,abs(fract(u.y*1.+uT*.07)-.5)-.0)*(h(vec2(y,t+3.))-.5)*.012;u.x+=j+tr+.0015*sin(u.y*30.+uT*3.);if(uWind>.5){float q=abs(fract(u.y*1.5+uT*.11)-.5);wb=smoothstep(.05,.0,q);u.x+=wb*(h(vec2(y,t+5.))-.35)*.07+smoothstep(.16,.0,q)*.006;}}
   vec3 bl=texture(uBl,u).rgb*uBlo+uRayC*texture(uRy,u).r;
+  // A thin horizontal streak around bright signs, from the existing bloom.
+  if(uNight>0.){
+    vec2 dx=vec2(12./uRes.x,0.);
+    vec3 streak=texture(uBl,u-dx).rgb+texture(uBl,u+dx).rgb;
+    bl+=uNight*uBlo*.15*streak;}
   if(uVhs>.5){float y=floor(u.y*240.),t=floor(uT*24.);vec3 a=film(lens(u)+bl),b=film(lens(u+vec2(.0022,0.))+bl),d=film(lens(u-vec2(.0030,0.))+bl),e=film(lens(u+vec2(.0045,0.))+bl);float Y=dot(mix(a,(b+d)*.5,.45),vec3(.3,.59,.11));vec3 q=(b+d+e)/3.;q-=dot(q,vec3(.3,.59,.11));c=vec3(Y)+q*1.25;
     c+=(h(vec2(u.x*640.,y+t*7.))-.5)*.075;c*=.93+.07*sin(u.y*uRes.y*3.14159*.5);c=c*.93+.035;c=mix(c,vec3(step(.62,h(vec2(floor(u.x*150.),y+t)))),wb*.42);}
   else{vec2 px=1./uRes;vec3 m=lens(u);vec3 n=(un(texture(uTx,u+vec2(px.x,0.)).rgb)+un(texture(uTx,u-vec2(px.x,0.)).rgb)+un(texture(uTx,u+vec2(0.,px.y)).rgb)+un(texture(uTx,u-vec2(0.,px.y)).rgb))*.25;
     c=film(m+bl);vec3 s=film(n+bl);c=clamp(c+(c-s)*.35,min(c,s)*.92,max(c,s)*1.06+.01);}
   float Y=dot(c,vec3(.3,.59,.11));c=mix(c,c*mix(vec3(.90,.98,1.10),vec3(1.06,.985,.95),smoothstep(.1,.75,Y))+vec3(.012,.0,.020)*(1.-Y),uGr);c=mix(vec3(Y),c,1.+.10*uGr);
+  // Deepen the midtones but let lamps and lettering roll off to white.
+  vec3 printColor=c*mix(vec3(.61,.78,1.03),vec3(1.09,1.,1.),smoothstep(.16,.84,Y));
+  c=mix(c,mix(vec3(Y),printColor,1.+.28*(1.-smoothstep(.55,.95,Y))),uNight);
   c*=1.-.16*dot(vQ*vec2(.8,.7),vQ*vec2(.8,.7));o=vec4(c+(h(gl_FragCoord.xy+fract(uT)*61.)-.5)*.014,1.);}`;
 // ---------- small helpers ----------
 const $ = id => document.getElementById(id), TAU = Math.PI * 2, { G, dims, fly, dropOffset } = Phys;
@@ -867,7 +1023,11 @@ const seams = (xs, w) => [-1, 1].flatMap(s => xs.flatMap(x => box(x - .005, .34,
 const mirror = (x, y, w, c, f) => [-1, 1].flatMap(s => soft(loft([[x - .05, [[y, s * w], [y + .10, s * w], [y + .10, s * (w + .17)], [y, s * (w + .17)]]], [x + .08, [[y + .02, s * w], [y + .07, s * w], [y + .07, s * (w + .13)], [y + .02, s * (w + .13)]]]], c, [99, f]), 80));
 const jacket = (a, h) => { const v = .16 + Math.max(0, h - 1.0) * 1.25; return Math.abs(a) < v ? [[.86, .85, .82], 9] : [[1, 1, 1], 1]; };
 const PM = {
-  lamp: [...soft([...lathe([[.17, 0], [.17, .10], [.11, .16], [.085, .55], [.10, .60], [.062, .68], [.050, 3.55], [.09, 3.62], [.11, 3.70], [.06, 3.72]], 14, [.62, .66, .64])], 50), ...lathe(ball(.23, 3.92, 10), 18, [1, 1, 1], { m: [99, 2] })],
+  lamp: [...soft([...lathe([[.17, 0], [.17, .10], [.11, .16], [.085, .55], [.10, .60], [.062, .68], [.050, 3.55], [.09, 3.62], [.11, 3.70], [.06, 3.72]], 14, [.19, .24, .26])], 50),
+    ...lathe([[.12, 3.68], [.205, 3.76], [.205, 4.08], [.12, 4.16]], 18, [1, 1, 1], { m: [99, 2] }),
+    ...lathe([[.06, 3.65], [.24, 3.7], [.24, 3.76], [.19, 3.78]], 18, chrome, { m: [99, 4] }),
+    ...lathe([[.2, 4.05], [.26, 4.08], [.26, 4.15], [0, 4.22]], 18, chrome, { m: [99, 4] }),
+    ...lathe([[.212, 3.89], [.212, 3.93]], 18, dark)],
   boat: [...soft(loft([[-5.4, [[-.2, -.9], [.9, -1.15], [.9, 1.15], [-.2, .9]]], [-1, [[-.35, -.85], [1.0, -1.2], [1.0, 1.2], [-.35, .85]]], [3.2, [[-.1, -.35], [1.12, -.85], [1.12, .85], [-.1, .35]]], [6.2, [[1.0, -.03], [1.22, -.05], [1.22, .05], [1.0, .03]]]], [.82, .80, .76], [99, 4]), 50), ...[-1, 1].flatMap(s => loft([[-5.35, [[.55, s * 1.08], [.72, s * 1.13], [.72, s * 1.15], [.55, s * 1.10]]], [-1, [[.62, s * 1.11], [.80, s * 1.17], [.80, s * 1.19], [.62, s * 1.13]]], [3.2, [[.80, s * .75], [.96, s * .81], [.96, s * .83], [.80, s * .77]]]], [.85, .10, .38], [99, 5])), ...box(-3.6, .9, -.8, -.6, 1.02, .8, [.10, .10, .13]), ...loft([[-.5, [[1.0, -.75], [1.05, -.75], [1.05, .75], [1.0, .75]]], [-1.0, [[1.45, -.6], [1.48, -.6], [1.48, .6], [1.45, .6]]]], glassC, [99, 4]), ...man([-1.7, .95, -.35], [[.8, .4, .5], 0]), ...man([-1.7, .95, .35], [[.8, .8, .8], 0]), ...box(-5.5, .15, -.7, -5.42, .25, .7, AQUA, [99, 3])],
   tower: [...[-1, 1].flatMap(x => [-1, 1].flatMap(z => lathe([[.09, 0], [.09, 1.9]], 6, linen, { at: [x * 1.2, 0, z * 1.2] }))), ...box(-1.9, 1.85, -1.8, 1.9, 2.0, 2.4, [.78, .72, .62]), ...box(-1.35, 2.0, -1.35, 1.35, 4.0, 1.35, [.5, .5, .5], [99, 1]), ...box(-.9, 2.7, 1.33, .9, 3.6, 1.38, glassC, [99, 4]), ...box(-1.75, 4.0, -1.75, 1.75, 4.55, 2.1, [.86, .30, .42], [99, 0], .5, .5), ...[0, 1, 2].flatMap(i => box(-1.4, 2.0 + i * .7, 1.36, 1.4, 2.12 + i * .7, 1.40, [.85, .82, .76])), ...box(-1.9, 2.75, 2.36, 1.9, 2.83, 2.42, [.85, .82, .76]), ...loft([[-1.9, [[1.9, -.4], [2.0, -.4], [2.0, .4], [1.9, .4]]], [-4.4, [[.0, -.4], [.1, -.4], [.1, .4], [.0, .4]]]], [.78, .72, .62])],
   shade: [...lathe([[.025, 0], [.025, 2.1]], 5, linen), ...lathe([[1.35, 1.75], [.7, 2.08], [0, 2.22]], 10, [.5, .5, .5], { m: [99, 1] }), ...box(1.0, .18, -.32, 2.8, .26, .32, [.80, .77, .70]), ...loft([[1.0, [[.24, -.32], [.30, -.32], [.30, .32], [.24, .32]]], [.55, [[.72, -.32], [.78, -.32], [.78, .32], [.72, .32]]]], [.80, .77, .70])],
@@ -930,7 +1090,8 @@ void main(){float LT=uLit*vG;vec3 n=normalize(vN),V=normalize(vV),k=normalize(vK
     // colour coat with a little metal in it, under clear lacquer that carries the reflections
     float met=.35+.5*fract(vS.y*13.),fk=mix(.5,vn(L.xy*900.+L.z*700.),smoothstep(.0016,.0005,fw));vec3 b2=b*(1.-.35*met);
     c=b2*(uSunC*d0*s+am+lm)+b*met*(ENV(3.4)*.50*up+uSunC*s*pow(sp,14.)*(.40+1.1*pow(fk,5.)));
-    float F=.045+.955*f;c+=F*ENV(.25)*up+uSunC*s*(F*pow(sp,1400.)*150.+.010*pow(sp,60.));
+    float F=.045+.955*f;c+=F*ENV(.25)*up+uSunC*s*(coat(n,-V,uL,.045)+.010*pow(sp,60.));
+    c+=lampShine(vFp,n,-V,.085)*A;
     c*=1.-.93*gap;c*=1.-.30*smoothstep(.42,.16,L.y)*(1.-.5*A);c=mix(c,LIT(vec3(.20,.17,.14)),.16*smoothstep(.38,.18,L.y));
     if(body&&uOpen<.5&&gl<.03){float r=(1.-smoothstep(.013,.013+fw,gl));vec3 rb=LIT(vec3(.018))+ENV(3.)*.05*up;c=mix(c,rb,r);}
     if(m>15.5&&uWb.w>0.&&abs(L.y-uWb.w)<.022&&abs(L.x)>1.7){float r=1.-smoothstep(.016,.016+fw,abs(L.y-uWb.w));c=mix(c,LIT(vec3(.025))+ENV(3.)*.03*up,r);}}
@@ -1085,9 +1246,14 @@ function paintNames() {
   const FO = ['400 62px Yellowtail, "Brush Script MT", cursive', '400 50px Limelight, Futura, sans-serif', '500 52px Jost, Futura, sans-serif'], used = new Set(), L = [];
   for (const [n, m, d] of MAP.h) { let b = bAt(m, d, 6); if (/Marriott|Hilton|Eurostars|Vacation|Prime|Suites|Residence|Hyatt|Courtyard/i.test(n)) continue; if (!b || used.has(b) || L.length > 47) continue; used.add(b); const s = (b.s0 + b.s1) / 2; let f = b.d1; for (let i = 0, j = b.p.length - 1; i < b.p.length; j = i++) { const p = b.p[i], q = b.p[j]; if ((p[0] - s) * (q[0] - s) <= 0 && p[0] !== q[0]) f = Math.min(f, p[1] + (q[1] - p[1]) * (s - p[0]) / (q[0] - p[0])); } L.push({ n: n.replace(/\s*(Miami Beach|South Beach|,.*| - .*)$/i, '').replace(/ (Hotel)?( &| and) .*/i, '$1'), s, d: f, h: b.h, w: b.s1 - b.s0, g: b.g }); }
   const c = document.createElement('canvas'), RH = 84, rows = Math.max(1, L.length); c.width = 1024; c.height = RH * rows; const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.textBaseline = 'middle'; x.globalCompositeOperation = 'lighter';
-  const I = []; L.forEach((o, r) => { const k = Math.floor(o.g * 97) % 3; x.font = FO[k]; const t = k ? o.n.toUpperCase() : o.n, tw = Math.min(980, x.measureText(t).width), y = r * RH + RH / 2; x.save(); x.beginPath(); x.rect(0, r * RH + 1, 1024, RH - 2); x.clip(); x.fillStyle = '#0c0'; x.shadowColor = '#0f0'; x.shadowBlur = 11; x.fillText(t, 20, y, 980); x.shadowBlur = 0; x.fillStyle = '#f00'; x.fillText(t, 20, y, 980); x.restore(); const as = (tw + 40) / RH, hh = clamp(Math.min(o.w * .8 / as, 1.1 + o.h * .10), 1.0, 7); I.push(o.s, o.d - .35, o.h + .15, hh, as, r, fr(o.g * 3.7 + .41), 0); });
+  const I = [], blades = []; L.forEach((o, r) => { const k = Math.floor(o.g * 97) % 3; x.font = FO[k]; const t = k ? o.n.toUpperCase() : o.n, tw = Math.min(980, x.measureText(t).width), y = r * RH + RH / 2; x.save(); x.beginPath(); x.rect(0, r * RH + 1, 1024, RH - 2); x.clip(); x.fillStyle = '#0c0'; x.shadowColor = '#0f0'; x.shadowBlur = 11; x.fillText(t, 20, y, 980); x.shadowBlur = 0; x.fillStyle = '#f00'; x.fillText(t, 20, y, 980); x.restore(); const as = (tw + 40) / RH, hh = clamp(Math.min(o.w * .8 / as, 1.1 + o.h * .10), 1.0, 7); I.push(o.s, o.d - .35, o.h + .15, hh, as, r, fr(o.g * 3.7 + .41), 0);
+    bladeSign(x, r, RH, o, blades);
+  });
   const up = (unit, cn) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cn); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); return t; };
-  up(5, c); fill(SIGN.b, new Float32Array(I)); SIGN.n = L.length; SIGN.at = [RH / 1024, RH / c.height]; SIGN.v = SIGN.v || vao([[quadB, 2, [[0, 2, 0]]], [SIGN.b, 8, [[1, 4, 0], [2, 4, 4]], 1]]);
+  up(5, c); fill(SIGN.b, new Float32Array(I.concat(blades)));
+  SIGN.n = L.length; SIGN.blades = blades.length / 8; SIGN.at = [RH / 1024, RH / c.height];
+  const layout = [[quadB, 2, [[0, 2, 0]]], [SIGN.b, 8, [[1, 4, 0], [2, 4, 4]], 1]];
+  SIGN.v ||= vao(layout); SIGN.side ||= vao(layout, null, SIGN.n);
   const q = document.createElement('canvas'); q.width = 1024; q.height = 128; const y = q.getContext('2d'); y.fillStyle = '#000'; y.fillRect(0, 0, 1024, 128); y.fillStyle = '#fff'; y.textBaseline = 'middle'; y.font = '400 112px Limelight, Futura, sans-serif'; const tw = Math.min(1000, y.measureText('MAGIC CITY').width); y.fillText('MAGIC CITY', 6, 70, 1000); up(6, q); SIGN.ship = [(tw + 12) / 1024, 1, (tw + 12) / 128];
 }
 
@@ -1978,7 +2144,7 @@ function draw(dt) {
   if (dk) DOCK.expo(Lk); const vac = out ? 0 : ss(0, 1.6, cam.h - roofAt(cam.z)); Lk.ray = Lk.ray.map(v => v * (1 - vac)); // above the roof glass there is no air to glow
   UN = { ...Lk, uVac: vac, uVP: VP, uEye: ey, uLo: [Ls[0] * ca + Ls[1] * sa, -Ls[0] * sa + Ls[1] * ca, Ls[2]], uLs: Ls, uR: R, uW: dm.W, uH: dm.H, uHw: dm.Hw, uDS: 0, uT: time % 3600, uOut: out ? 1 : 0, uMir: 0, uOff: 0, uOi: oi, uOf: of, uCl: sunny ? mix(ss(200, 700, dm.H) * (1 - .35 * st.lk[1]), Lk.uCl, sunny.k) : ss(200, 700, dm.H) * (1 - .35 * st.lk[1]), uMap: [mc, M0, P, dm.zB], uSea: [dm.sand, LT, DT, out ? 0 : dc], uFD: 1, uFC: 2, uND: 3, uNC: 4, uNW: [NW.x, NW.y, 1 / NW.w, 1 / NW.h], uBR: Math.max(bR, 1), uWet: wet,
     uB: new Float32Array([...r, ...u, ...b]), uTan: [tx, ty], uA: A, uPix: 2 * ty / cv.height, uPx: cv.height / (2 * ty), uLift: 0, uPan: sheets.panel, uHub: 0, uPl: 0, uRad: out ? 1.4 * Math.sqrt(R / 60) : dm.rs, uTop: R - dm.rh, uRib: [(Sc / ribL) % 256, 1 / ribL], uSpin: Sc, uEng: 1, uTx: 6, uName: [...SIGN.ship, Math.max(3, Math.round(C / (dm.W * .40 * SIGN.ship[2] * 2.2)))], uAt: SIGN.at,
-    uSh: 11, uEnv: 12, uRf: 17, uRz: 18, uRfK: 0, uScr: [1 / cv.width, 1 / cv.height, FB.rh], uTl: [1, 0, 0, 0, 1, 0, 0, 0, 1], uLm: [mc, dm.zB - cam.z], uEnvK: 0, uShK: [0, 0, 0, 0], uSM: SMAT };
+    uSh: 11, uEnv: 12, uRf: 17, uRz: 18, uRfK: 0, uRoadMirror: 0, uScr: [1 / cv.width, 1 / cv.height, FB.rh], uTl: [1, 0, 0, 0, 1, 0, 0, 0, 1], uLm: [mc, dm.zB - cam.z], uEnvK: 0, uShK: [0, 0, 0, 0], uSM: SMAT };
   UN.uRb = UN.uRib;
   for (const [i, T] of [[1, farT.D], [2, farT.C], [3, nearT.D], [4, nearT.C]]) bind(i, T);
   gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.colorMask(true, true, true, true); gl.enable(gl.DEPTH_TEST);
@@ -1997,7 +2163,12 @@ function draw(dt) {
   const things = (s, e = {}, only) => { for (const k of only || Object.keys(PV)) if (k !== 'tuft' && k !== 'race') { const m = s === 'S' && PV[k].low || PV[k]; inst(PR['prop' + s], m.v, m.n, PV[k].c, { ...(STILL.has(k) ? DS : D0), ...e }); } };
   const ledges = (s, lim) => { const Q = PR['ledge' + s]; use(Q, { uRng: lim }); let lj = null; for (const [q, j, g] of pass) { if (g > lim) break; if (q.tall && !s && g > lim * .5) continue; if (j !== lj) { gl.uniform1f(Q.u.uOff[0], offs(j)); lj = j; } gl.bindVertexArray(q.lv); gl.drawArraysInstanced(gl.TRIANGLES, 0, LEDN, q.nw); } };
   const pools = () => { if (!poolN) return; if (!plV.v) plV.v = vao([[poolB, 2, [[0, 2, 0]]], [poolI, 10, [[1, 4, 0], [2, 3, 4]], 1]]); inst(PR.pool, plV.v, 72, poolN, D0); }, LR = out || cam.h > 160 ? 0 : (hi ? 150 : 70) * (touch ? .5 : 1);
-  const signs = e => { if (!SIGN.n) return; for (const j of js) inst(PR.sign, SIGN.v, 6, SIGN.n, { uTx: 5, uOff: offs(j), ...e }); };
+  const signs = e => {
+    const drawSigns = (v, n) => { for (const j of js) inst(PR.sign, v, 6, n, { uTx: 5, uOff: offs(j), ...e }); };
+    // The solid panels can hide one another, the rooftop lettering glows through its halo.
+    if (SIGN.blades) { gl.depthMask(true); drawSigns(SIGN.side, SIGN.blades); gl.depthMask(false); }
+    drawSigns(SIGN.v, SIGN.n);
+  };
   const over = f => { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); f(); gl.depthMask(true); gl.disable(gl.BLEND); };
   const clear = () => { gl.clearColor(0, 0, 0, 1); gl.clearDepth(REV ? 0 : 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.depthFunc(REV ? gl.GEQUAL : gl.LEQUAL); };
   fill(spI, new Float32Array(Array.from({ length: SPOKES }, (_, i) => [wrapTo(i * C / SPOKES - Sc, C), spokeZ(), 0, 0]).flat()));
@@ -2039,10 +2210,27 @@ function draw(dt) {
     const e = { uMir: 2, uEnvK: 0, uShK: [0, 0, 0, 0] }; gl.bindFramebuffer(gl.FRAMEBUFFER, FB.fR); gl.viewport(0, 0, FB.rw, FB.rh); gl.clearColor(0, 0, 0, 0); gl.clearDepth(REV ? 0 : 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.depthFunc(REV ? gl.GEQUAL : gl.LEQUAL);
     city('', 1e9, e); things('', e); BOAT.hullDraw(PR.prop, e); sheet(PR.hull, 'hull', e); over(() => { signs(e); BOAT.lights(e); }); gl.activeTexture(gl.TEXTURE17); gl.generateMipmap(gl.TEXTURE_2D);
   }
-  const wa = { uRfK: rk };
-  gl.bindFramebuffer(gl.FRAMEBUFFER, FB.ms); gl.viewport(0, 0, cv.width, cv.height); clear(); const late = REV && !(wet > 0); if (!late) { gl.disable(gl.DEPTH_TEST); use(PR.sky, { uMir: wet > 0 ? 1 : 0 }); full(); gl.enable(gl.DEPTH_TEST); }
-  if (wet > 0) { const e = { uMir: 1 }; city('', 170, e); things('', e, ['lamp']); CAR.draw(0, e, true); CROWD.draw({ uTm: time, ...e }, 1); GATOR.draw(e, 1); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); signs(e); gl.depthMask(true); sheet(PR.ground, 'ground', wa); gl.disable(gl.BLEND); }
-  city('', 1e9); if (LR) ledges('', LR); things(''); BOAT.hullDraw(PR.prop); DOCK.draw(Sc, cam); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); CROWD.draw({ uTm: time, ...(dk ? DOCK.lamp : {}) }); if (!out) GATOR.draw(); CAR.draw(); green(''); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); inst(PR.prop, PV.tuft.v, PV.tuft.n, PV.tuft.c, DS); inst(PR.spoke, spV, spB.length / 2, SPOKES, D0); if (!(wet > 0)) sheet(PR.ground, 'ground', wa); sheet(PR.hull, 'hull'); if (late) { use(PR.sky); full(); }
+  // The bay and the street share one reflection buffer. At the lowest
+  // quality, or over water, blend the street directly under the ground.
+  const roadMirror = wet > 0 && hi > 0 && !rk, direct = wet > 0 && !roadMirror;
+  const wa = { uRfK: rk, uRoadMirror: roadMirror ? 1 : 0 };
+  const street = () => {
+    const e = { uMir: 1 };
+    gl.disable(gl.DEPTH_TEST); use(PR.sky, e); full(); gl.enable(gl.DEPTH_TEST);
+    city('', 170, e); things('', e, ['lamp']); CAR.draw(0, e, true);
+    CROWD.draw({ uTm: time, ...e }, 1); GATOR.draw(e, 1); over(() => signs(e));
+  };
+  if (roadMirror) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, FB.fR); gl.viewport(0, 0, FB.rw, FB.rh); clear(); street();
+    gl.activeTexture(gl.TEXTURE17); gl.generateMipmap(gl.TEXTURE_2D);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, FB.ms); gl.viewport(0, 0, cv.width, cv.height); clear();
+  const late = REV && !direct;
+  if (direct) {
+    street(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    sheet(PR.ground, 'ground', wa); gl.disable(gl.BLEND);
+  } else if (!late) { gl.disable(gl.DEPTH_TEST); use(PR.sky); full(); gl.enable(gl.DEPTH_TEST); }
+  city('', 1e9); if (LR) ledges('', LR); things(''); BOAT.hullDraw(PR.prop); DOCK.draw(Sc, cam); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); CROWD.draw({ uTm: time, ...(dk ? DOCK.lamp : {}) }); if (!out) GATOR.draw(); CAR.draw(); green(''); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); inst(PR.prop, PV.tuft.v, PV.tuft.n, PV.tuft.c, DS); inst(PR.spoke, spV, spB.length / 2, SPOKES, D0); if (!direct) sheet(PR.ground, 'ground', wa); sheet(PR.hull, 'hull'); if (late) { use(PR.sky); full(); }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (!out) { pools(); CAR.draw(1); } signs();
   const rb = []; for (const q of bo) for (const sd of [-1, 1]) { const pts = []; for (let i = 0; i < 14; i++) pts.push(toCam(Sc + q.x - q.dir * (4 + i * 3.4), .07, q.z + sd * (.7 + i * .42), Sc, ey)); wake(rb, pts, .34); }
   for (const o of balls) { const f = p => toCam(p[0], p[1], p[2], Sc, ey); if (o.gh.length > 1) ribbon(rb, o.gh.filter((_, i) => i % 3 === 0 || i === o.gh.length - 1).map(f), [.35, .98, .92, .8], .016, .5); ribbon(rb, [...o.tr, [o.S, o.h, o.z]].map(f), [1, .16, .52, .95], .026); }
@@ -2061,7 +2249,7 @@ function film(Lk, o) { // resolve, then occlusion, sun shafts and bloom, then th
   if (o.hi > 1 && o.sun) pass(PR.ray, FB.fY, Y, { uDz: 13, uSun: o.sun, uTan: o.tan }); bind(14, A[1]); bind(15, Y);
   for (let i = 1; i < n; i++) { bind(9, T[i - 1]); pass(PR.down, F[i], T[i], { uTx: 9, uPxl: [1 / T[i - 1].a, 1 / T[i - 1].b], uCut: i === 1 ? Lk.cut : 0 }); }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = n - 1; i > 1; i--) { bind(9, T[i]); pass(PR.up, F[i - 1], T[i - 1], { uTx: 9, uPxl: [1 / T[i].a, 1 / T[i].b], uK: .85 }); } gl.disable(gl.BLEND);
-  bind(9, T[0]); bind(10, T[1]); pass(PR.film, null, T[0], { uTx: 9, uBl: 10, uAo: 14, uRy: 15, uRes: [a, b], uBlo: Lk.blo, uGr: Lk.gr, uExp: Lk.exp, uAoK: o.hi > 1 ? .9 : 0, uRayC: o.hi > 1 && o.sun ? Lk.ray.map(v => v * o.edge) : [0, 0, 0], uVhs: st.vhs || winding() ? 1 : 0, uWind: winding() ? 1 : 0 });
+  bind(9, T[0]); bind(10, T[1]); pass(PR.film, null, T[0], { uTx: 9, uBl: 10, uAo: 14, uRy: 15, uRes: [a, b], uBlo: Lk.blo, uNight: UN.uOut ? 0 : Lk.uLit * (1 - .56 * Lk.uDusk), uGr: Lk.gr, uExp: Lk.exp, uAoK: o.hi > 1 ? .9 : 0, uRayC: o.hi > 1 && o.sun ? Lk.ray.map(v => v * o.edge) : [0, 0, 0], uVhs: st.vhs || winding() ? 1 : 0, uWind: winding() ? 1 : 0 });
 }
 // ---------- loop ----------
 let last = 0, hud = 0, avg = 16; const ride = { S: 0, z: 0, y: 0 };

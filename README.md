@@ -3,6 +3,9 @@
 Walk, drive, fly and dock around a spinning space station with Miami laid along the inside. The ring goes from 120 m to
 2,000 km across. Change its size and spin, and see what that does to gravity.
 
+Press **N** to switch from sunset to night. Take the convertible down Ocean Drive and watch the hotel signs
+and passing headlights reflect in the puddles.
+
 It is one web page in plain JavaScript and WebGL2, with no libraries.
 
 **[▶ Play it in your browser](https://jonzobrist.github.io/miami-ring/)** · **[Watch the video demo](https://youtu.be/DpYJrldj22g)**
@@ -18,7 +21,7 @@ It is one web page in plain JavaScript and WebGL2, with no libraries.
 ## Try it
 
 **[Play it in your browser](https://jonzobrist.github.io/miami-ring/).** Pick a tour under **Facts and tours**, or click
-the picture and start walking. It needs WebGL2 and has only been tested in Chrome on a Mac.
+the picture and start walking. It needs WebGL2 and has been tested in Chrome on a Mac and Chromium on Linux.
 
 To keep your own copy, open [`station/dist/index.html`](station/dist/index.html) here on GitHub and click
 **Download raw file**. It is the whole thing in one 3.3 MB file. It loads its fonts from Google Fonts and otherwise works
@@ -128,6 +131,7 @@ These paths are inside it:
 | `v3/page.html` | The page, buttons and text |
 | `v3/main.js` | Controls, camera and main loop |
 | `v3/engine.js` | The ring, the hub and 3D drawing |
+| `v3/neon.js` | Wet pavement, street lighting, car highlights and projecting hotel signs |
 | `v3/_s1.js`, `v3/_f2.js` | Shaders and frame drawing |
 | `v3/cast.js`, `gator.js`, `boat.js`, `dock.js`, `day.js` | People and cars, the alligator, the speedboat, the docking, the 60-second day |
 | `v3/tours.js` | The guided tours |
@@ -145,7 +149,7 @@ any changes.
 ## Test it
 
 The checks drive a hidden copy of Chrome and expect it in `/Applications` on a Mac. Build the test page first, and stay
-in the `station` folder. The full list has 38 checks and takes about two minutes:
+in the `station` folder. The full list has 39 checks and takes about two minutes:
 
 ```bash
 tr '\n' '\0' < dk/run.txt | xargs -0 -P4 -I{} zsh -c '{}'
@@ -160,6 +164,10 @@ node test.mjs v3/phys.js
 ## Credits
 
 Made by [jonzobrist](https://github.com/jonzobrist) with [Claude Code](https://claude.com/claude-code).
+
+The wet asphalt and clear-coat lighting shaders adapt techniques from the MIT-licensed
+[Hyper-Realistic 3D Game Engine](https://github.com/palych65/hyper-realistic-3d-game-engine/tree/5e3137b0f07accd129c1adf55ba117df60e09351)
+by palych65 and @matthewabides. The [license notice](station/v3/neon.js) is included in the downloadable page.
 
 ## License
 

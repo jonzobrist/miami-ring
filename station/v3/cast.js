@@ -51,7 +51,8 @@ void main(){float LT=uLit*vG;vec3 n=normalize(vN),V=normalize(vV),k=normalize(vK
     // colour coat with a little metal in it, under clear lacquer that carries the reflections
     float met=.35+.5*fract(vS.y*13.),fk=mix(.5,vn(L.xy*900.+L.z*700.),smoothstep(.0016,.0005,fw));vec3 b2=b*(1.-.35*met);
     c=b2*(uSunC*d0*s+am+lm)+b*met*(ENV(3.4)*.50*up+uSunC*s*pow(sp,14.)*(.40+1.1*pow(fk,5.)));
-    float F=.045+.955*f;c+=F*ENV(.25)*up+uSunC*s*(F*pow(sp,1400.)*150.+.010*pow(sp,60.));
+    float F=.045+.955*f;c+=F*ENV(.25)*up+uSunC*s*(coat(n,-V,uL,.045)+.010*pow(sp,60.));
+    c+=lampShine(vFp,n,-V,.085)*A;
     c*=1.-.93*gap;c*=1.-.30*smoothstep(.42,.16,L.y)*(1.-.5*A);c=mix(c,LIT(vec3(.20,.17,.14)),.16*smoothstep(.38,.18,L.y));
     if(body&&uOpen<.5&&gl<.03){float r=(1.-smoothstep(.013,.013+fw,gl));vec3 rb=LIT(vec3(.018))+ENV(3.)*.05*up;c=mix(c,rb,r);}
     if(m>15.5&&uWb.w>0.&&abs(L.y-uWb.w)<.022&&abs(L.x)>1.7){float r=1.-smoothstep(.016,.016+fw,abs(L.y-uWb.w));c=mix(c,LIT(vec3(.025))+ENV(3.)*.03*up,r);}}
