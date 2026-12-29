@@ -6,31 +6,75 @@ const Throws = (() => {
   const tangent = o => w * radial(o) + o.vs;
   const fall = o => tangent(o) ** 2 / radial(o);
   const eligible = o => o && (!touring() || tour.id === 'orbit') && !tween && st.view !== 'out' && !DOCK.on() &&
-    o.start.h > .16 && o.start.h < roofAt(o.start.z) - .2 && Math.abs(o.start.z) < dm.W / 2 - .3;
+    o.start.h >= .16 && o.start.h <= roofAt(o.start.z) - .2 && Math.abs(o.start.z) <= dm.W / 2 - .3;
   let left = false, screen, selected, original, shot, space, flight, base, map, drag, playing, elapsed, slowMotion;
+  // Each trail sample carries its time and the last collision, if any.
+  // Re-evaluate free flight at the selected time instead of averaging speeds.
+  let marker, newest, pinned = false, expires = 0, leg, picked;
+  const origin = (ball, leg) => {
+    if (!leg) return { ...ball.start };
+    const { ds, t, ...state } = leg;
+    return { ...state, S: ball.start.S + ds };
+  };
+  const numbers = q => '(' + num(w * radial(q), 2) + (q.vs < 0 ? ' − ' : ' + ') +
+    num(Math.abs(q.vs), 2) + ')² / ' + num(radial(q), 2);
+  const acceleration = q => num(fall(q) / G, 3) + ' g';
+  function reveal() {
+    expires = performance.now() + 5000;
+    note.classList.remove('fading'); ink.classList.remove('fading');
+  }
+  function pinPoint(on) {
+    pinned = on;
+    for (const id of ['tracePin', 'labPin']) {
+      $(id).setAttribute('aria-pressed', on);
+      $(id).title = on ? 'Unpin formula' : 'Pin formula to trail';
+    }
+    reveal();
+  }
+  function mark(ball, leg, t, auto = false) {
+    const q = fly(origin(ball, leg), t, w, R);
+    marker = { ball, leg, t, auto, ds: q.S - ball.start.S, h: q.h, z: q.z };
+    setText('traceNumbers', numbers(q));
+    setText('traceValue', acceleration(q) + ' · ' + num(t + (leg?.t || 0), 2) + ' s · ' + dist(q.h) + ' high');
+    reveal();
+  }
+  $('tracePin').onclick = () => pinPoint(!pinned);
+  $('labPin').onclick = () => {
+    playing = false; scrub(elapsed);
+    picked = elapsed;
+    pinPoint(!pinned);
+  };
   function project(Sc, ey, [right, up, back], tx, ty) {
     const last = balls.findLast(eligible);
+    if (marker && !balls.includes(marker.ball)) { marker = null; pinPoint(false); }
     if (!last) {
-      if (!note.hidden) { note.hidden = true; ink.setAttribute('hidden', ''); }
-      screen = null; return;
+      note.hidden = true; ink.setAttribute('hidden', '');
+      screen = null; newest = null; return;
     }
     const W = view.clientWidth, H = view.clientHeight;
     screen = p => {
-      const q = toCam(...p, Sc, ey), z = -dot(back, q);
-      return z > .05 ? [(1 + dot(right, q) / (tx * z)) * W / 2, (1 - dot(up, q) / (ty * z)) * H / 2] : null;
+      const q = toCam(p[0], p[1], p[2], Sc, ey), z = -dot(back, q);
+      return z > .05 ? [(1 + dot(right, q) / (tx * z)) * W / 2, (1 - dot(up, q) / (ty * z)) * H / 2, z] : null;
     };
     if (touring() || document.body.classList.contains('bare')) {
       note.hidden = true; ink.setAttribute('hidden', ''); return;
     }
-    // Anchor the writing near the start, where it won't follow the bounces.
-    let anchor;
-    for (let i = Math.min(last.tr.length - 1, 22); i >= 0; i--) {
-      const p = screen(last.tr[i]);
-      if (p && p[0] > 0 && p[0] < W && p[1] > 0 && p[1] < H) { anchor = p; break; }
+    if (!marker || (last !== newest && !pinned)) mark(last, null, 0, true);
+    newest = last;
+    // Follow a short stretch of a fresh throw before settling on a point.
+    if (!pinned && marker.auto && marker.ball === last && !last.leg && marker.t < .3 && last.t > marker.t)
+      mark(last, null, Math.min(last.t, .3), true);
+    const now = performance.now();
+    if (!pinned && note.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) reveal();
+    if (!pinned && now >= expires) {
+      if (note.hidden) return;
+      note.classList.add('fading'); ink.classList.add('fading');
+      if (calm || now >= expires + 600) { note.hidden = true; ink.setAttribute('hidden', ''); return; }
     }
+    const p = screen([marker.ball.start.S + marker.ds, marker.h, marker.z]);
+    const anchor = p && p[0] > 0 && p[0] < W && p[1] > 0 && p[1] < H ? p : null;
     note.hidden = false;
-    setText('traceValue', num(fall(last.start) / G, 2) + ' g downward at release');
-    setText('traceCue', held ? 'P · Explore throw' : anchor ? (touch ? 'Tap path to explore' : 'Click path to explore') : 'Explore last throw');
+    setText('traceCue', held ? 'P · Explore throw' : anchor ? (touch ? 'Tap path to explore' : 'Click path to explore') : 'Explore throw');
     const a = note.offsetWidth, b = note.offsetHeight;
     const [x, y] = anchor || [W, H / 2];
     // Leave a little room around the crosshair so the label doesn't flip
@@ -54,27 +98,34 @@ const Throws = (() => {
     let best = e.pointerType === 'mouse' ? 10 : 20, match;
     for (const o of balls.slice().reverse()) {
       if (!eligible(o)) continue;
-      let a;
-      for (const p of [...o.tr, [o.S, o.h, o.z]]) {
+      let a, prev;
+      for (const p of [...o.tr, [o.S, o.h, o.z, o.t, o.leg]]) {
         const b = screen(p);
         if (a && b) {
-          const d = segD(x, y, a, b);
-          if (d < best) { best = d; match = o; }
+          const dx = b[0] - a[0], dy = b[1] - a[1];
+          const u = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+          const d = Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy);
+          if (d < best) {
+            // Undo perspective before interpolating the trail timestamps.
+            const f = u * a[2] / mix(b[2], a[2], u), t = mix(prev[3], p[3], f);
+            const leg = p[4] && t >= p[4].t ? p[4] : prev[4];
+            best = d; match = { o, leg, t: t - (leg?.t || 0) };
+          }
         }
-        a = b;
+        a = b; prev = p;
       }
     }
-    if (match) open(match);
+    if (match) open(match.o, match.leg, match.t);
     return !!match;
   }
 
   // Same free flight as the game. Stop the lesson at the first contact
   // because a reflected ball has a different starting velocity.
-  function forecast(o) {
+  function forecast(o, horizon = 12) {
     const contact = q => q.h <= .16 ? 'Floor' : q.h >= roofAt(q.z) - .2 ? 'Roof' :
       Math.abs(q.z) >= dm.W / 2 - .3 ? 'Side wall' : '';
-    let end = 12, event = 'Preview', lo = 0;
-    for (let i = 1; i <= 12 * 120; i++) {
+    let end = horizon, event = 'Preview', lo = 0;
+    for (let i = 1; i <= horizon * 120; i++) {
       let hi = i / 120;
       const hit = contact(fly({ ...o }, hi, w, R));
       if (hit) {
@@ -127,7 +178,7 @@ const Throws = (() => {
     $('site').toggleAttribute('hidden', !space);
     $('siteKey').hidden = !space;
     setText('labCompare', old.length ? '┄ Original' : '');
-    setText('labEvent', flight.event + ' · ' + num(flight.end, 2) + ' s');
+    setText('labEvent', leg ? 'Bounce at ' + num(leg.t, 2) + ' s' : flight.event + ' · ' + num(flight.end, 2) + ' s');
     scrub(elapsed);
   }
   function scrub(t) {
@@ -139,13 +190,14 @@ const Throws = (() => {
     $('labTime').value = elapsed / flight.end * 1000;
     setText('labClock', num(elapsed, 2) + ' / ' + num(flight.end, 2) + ' s');
     setText('labDistance', 'Height ' + dist(q.h));
+    setText('labNumbers', space ? num(tangent(shot), 2) + ' × ' + num(elapsed, 3) : numbers(q));
+    setText('labResult', space ? num(tangent(shot) * elapsed, 2) + ' m along tangent' : acceleration(q) + ' · ' + num(fall(q), 2) + ' m/s² down');
     setText('labPlay', playing ? 'Pause' : elapsed === flight.end ? 'Replay' : 'Play');
   }
   function explain() {
     const v = tangent(shot), still = Math.hypot(v, shot.vh, shot.vz) < 1e-8;
     const spin = w * radial(shot);
-    setText('labMath', space ? 'x = (ωr + vₛ)t' : 'a↓ = (ωr + vₛ)² / r');
-    setText('labResult', space ? num(v, 2) + ' m/s tangentially' : num(fall(shot) / G, 2) + ' g downward at release');
+    setText('labMath', space ? 'x = v₀ₓ t' : 'a↓ = (ωr + vₛ)² / r');
     const drop = !shot.vs && !shot.vh && !shot.vz && flight.event === 'Floor';
     const drift = drop ? shot.S - fly({ ...shot }, flight.end, w, R).S : 0;
     setText('labWhy', still ? (w ? 'The throw cancels the spin. The ball stays still in space as the floor turns beneath it.' : 'No spin and no launch speed. The ball stays where you let go.') :
@@ -155,9 +207,11 @@ const Throws = (() => {
       Math.abs(v) > spin ? 'The ball moves faster around the axis than a dropped ball. Its height curves downward more sharply. Try reducing Spinward.' :
       Math.abs(v) < spin ? 'Throwing against the spin reduces the initial downward acceleration of the ball’s height. Try Stop in space.' :
       'Even a dropped ball keeps the ring’s sideways speed. It flies straight in space while the floor curves up to meet it.');
-    setText('labTerms', (space ? 't is time since release. ' : 'a↓ is the rate at which upward speed decreases. ') +
-      'At release, spin ω gives the ball ' + num(spin, 2) + ' m/s at radius r = ' + dist(radial(shot)) +
-      '. Add its spinward speed vₛ relative to the ring. Across is perpendicular to this view.');
+    setText('labTerms', (space ? 'v₀ₓ is the initial speed along the tangent, including spin. t is time in seconds.' :
+      'At this point, ωr is the ring speed and vₛ the ball’s spinward speed relative to it (m/s). r is distance to the axis (m). a↓ measures how fast upward speed decreases.') +
+      ' Across is perpendicular to this view.');
+    $('labPin').disabled = changed();
+    $('labPin').title = changed() ? 'Throw in 3D to pin this new path' : pinned ? 'Unpin formula' : 'Pin formula to trail';
   }
   function update() {
     flight = changed() ? forecast(shot) : base;
@@ -169,18 +223,26 @@ const Throws = (() => {
     $('labRing').setAttribute('aria-pressed', !space); $('labSpace').setAttribute('aria-pressed', space);
     explain(); plot();
   }
-  function open(o) {
+  function open(o, from, at) {
     if (!eligible(o) || lab.open) return;
     clearTimeout(retry); retry = 0; release();
-    selected = o; original = { ...o.start }; shot = { ...original }; base = forecast(original);
-    space = false; playing = !calm; elapsed = 0; drag = null;
+    selected = o; leg = from;
+    original = origin(o, leg); shot = { ...original }; base = forecast(original, Math.max(12, Math.ceil(at || 0)));
+    picked = at == null ? null : clamp(at, 0, base.end);
+    setText('labTitle', leg ? 'Bounce lab' : 'Throw lab');
+    space = false; playing = picked == null && !calm; elapsed = picked || 0; drag = null;
     for (const k of components) $(k + 'Lab').max = 40;
     slowMotion = base.end < 1;
     $('labSlow').setAttribute('aria-pressed', slowMotion);
     lab.showModal(); update(); lab.scrollTop = 0;
   }
   const latest = () => open(balls.findLast(eligible));
-  note.onclick = latest;
+  $('traceOpen').onclick = () => { if (marker) open(marker.ball, marker.leg, marker.t); };
+  lab.onclose = () => {
+    if (lab.open || !balls.includes(selected)) return;
+    if (picked != null) { newest = balls.findLast(eligible); mark(selected, leg, picked); }
+    else reveal();
+  };
   $('labClose').onclick = () => lab.close();
   $('labFire').onclick = () => {
     lab.close(); leaveTour();
@@ -192,7 +254,7 @@ const Throws = (() => {
   };
   $('labSlow').onclick = () => { slowMotion = !slowMotion; $('labSlow').setAttribute('aria-pressed', slowMotion); };
   $('labPlay').onclick = () => { playing = !playing; scrub(elapsed >= flight.end ? 0 : elapsed); };
-  $('labTime').oninput = e => { playing = false; scrub(flight.end * e.target.value / 1000); };
+  $('labTime').oninput = e => { playing = false; scrub(flight.end * e.target.value / 1000); if (!changed()) picked = elapsed; };
   $('labReset').onclick = () => { shot = { ...original }; playing = false; elapsed = 0; update(); };
   $('labStill').onclick = () => { shot.vs = -w * radial(shot); shot.vh = shot.vz = 0; playing = false; elapsed = 0; update(); };
   $('labRing').onclick = () => { space = false; update(); };
@@ -211,8 +273,9 @@ const Throws = (() => {
       if (d <= near) { near = d; index = i; }
     });
     if (index < 0) return;
-    playing = false; scrub(flight.end * Math.max(index, 12) / 120);
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: elapsed, vs: shot.vs, vh: shot.vh };
+    playing = false; scrub(flight.end * index / 120);
+    if (!changed()) picked = elapsed;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Math.max(elapsed, flight.end / 10), vs: shot.vs, vh: shot.vh };
     arc.setPointerCapture(e.pointerId);
   };
   arc.onpointermove = e => {

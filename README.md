@@ -88,14 +88,21 @@ behind the spot directly under your hand? Press **P** or click the neon equation
 Switch between **Ring** and **Space** and scrub through the same flight. In space the ball travels straight
 while the gold dot marks the release point moving with the ring.
 
-Throw a ball with **F**. Press Esc to free the mouse and click any pink trail. Drag the pink curve in the
-lab or change the spinward, upward and across speeds. The dashed mint line keeps the original flight in view.
+Throw a ball with **F**. Press Esc to free the mouse and click a pink trail. The lab pauses near the point
+you clicked. Click the plot or scrub through time to see the numbers in the equation change. If you
+select a point after a bounce, the lab starts that flight at the bounce. Press **P** for the latest launch.
+
+The floating equation fades after five seconds. Toggle the pin next to the equation in the scene or the
+lab to keep it on the trail. Unpin it to let it fade again. You can still select a trail after the label fades.
+
+Drag the pink curve in the lab or change the spinward, upward and across speeds. The dashed mint line
+keeps the original flight in view.
 Try **Stop in space** to cancel the spin, then **Throw in 3D** to replay from the original release point.
 **Reset** restores the selected launch before replay. Closing the lab leaves the scene untouched.
 
-The diagram shows the plane of rotation up to the first contact or 12 seconds. Speed across the ring
-can still bring the ball to a side wall. Short flights start at quarter speed. With reduced motion, press
-Play to start.
+The diagram shows the plane of rotation up to the next contact. The 12-second preview extends to include
+a later click. Speed across the ring can still bring the ball to a side wall. Short flights start at quarter
+speed. With reduced motion, press Play to start.
 
 ## Controls
 
@@ -166,7 +173,7 @@ any changes.
 ## Test it
 
 The checks drive a hidden copy of Chrome and expect it in `/Applications` on a Mac. Build the test page first, and stay
-in the `station` folder. The full list has 42 checks and takes about two minutes:
+in the `station` folder. The full list has 43 checks and takes about two minutes:
 
 ```bash
 tr '\n' '\0' < dk/run.txt | xargs -0 -P4 -I{} zsh -c '{}'

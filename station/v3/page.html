@@ -68,10 +68,19 @@ h2{font:400 21px/1.15 Limelight,Futura,sans-serif;margin:20px 0 8px}h2:first-chi
 
 /* A leader points back into the 3D scene. Only the writing takes clicks. */
 #traceInk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 3px #fa0080)}
-#traceNote{position:absolute;top:0;left:0;width:max-content;max-width:calc(100% - 20px);padding:7px 15px 9px;border-radius:16px;text-align:left;color:white;background:linear-gradient(115deg,#100923e8,#130726ac);box-shadow:0 0 25px #17012777;line-height:1.3}
-#traceNote:hover,#traceNote:focus-visible{background:#180e30;outline:1px solid #ff80ca}
+#traceNote{position:absolute;top:0;left:0;width:max-content;max-width:calc(100% - 20px);display:flex;align-items:center;gap:6px;padding:5px 7px 5px 13px;border-radius:16px;text-align:left;color:white;background:linear-gradient(115deg,#100923e8,#130726ac);box-shadow:0 0 25px #17012777;line-height:1.3}
+#traceNote,#traceInk{transition:opacity .6s}
+#traceNote.fading,#traceInk.fading{opacity:0;pointer-events:none}
+#traceOpen{padding:0;background:none;text-align:left;line-height:1.3}
+#traceNote:hover,#traceNote:focus-within{background:#180e30;outline:1px solid #ff80ca}
 .equation{font:italic 26px/1.25 Georgia,serif;white-space:nowrap;color:#fff;text-shadow:0 0 4px #ff1482,0 0 12px #ff1482,0 0 20px #ff1482}
-#traceNote span{display:block;font-size:14px}#traceNote .equation{font-size:24px}
+#traceNote .pointPin,#lab .pointPin{display:grid;place-items:center;flex:none;padding:0;width:44px;height:44px;color:#91fff6;background:#332743;border:1px solid #91fff64d}
+.pointPin svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;transform:rotate(32deg)}
+#traceNote .pointPin[aria-pressed=true],#lab .pointPin[aria-pressed=true]{color:#140d27;background:#8cfff2}
+.pointPin[aria-pressed=true] svg{transform:none;fill:currentColor}
+.pointPin:disabled{opacity:.4;cursor:default}
+#traceNumbers,#labNumbers{font:italic 17px/1.4 Georgia,serif;color:#ffd2eb;font-variant-numeric:tabular-nums}
+#traceNote span{display:block;font-size:14px}#traceNote #traceNumbers{font-size:15px}#traceNote .equation{font-size:24px}
 #traceNote .cue{color:#8cfff2;font-weight:500}#traceNote .cue::after{content:' ↗'}
 .held #traceNote{pointer-events:none}
 #lab{--bg:#120e28;--ink:#b7fff6;--red:#ff57a7;--fill:#302046;width:min(810px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);padding:20px 24px;border:1px solid #b56eb0;border-radius:24px;background:linear-gradient(140deg,#20102f,#0a1125 74%);box-shadow:0 0 52px #ff007433;color:#fbf6ff;font-size:16px;overflow:auto;font-variant-numeric:tabular-nums}
@@ -90,6 +99,9 @@ h2{font:400 21px/1.15 Limelight,Futura,sans-serif;margin:20px 0 8px}h2:first-chi
 #labPlot p:first-child{top:8px}#labPlot p:last-child{bottom:8px}
 #labRead{display:flex;align-items:center;gap:22px;margin:10px 0 6px}
 #labRead p{flex:1;line-height:1.3}
+#labFormula{display:flex;gap:10px;align-items:center}
+#labNumbers{overflow-wrap:anywhere}
+@media(max-width:740px){#labRead{display:block}#labFormula{justify-content:space-between}}
 #labTime{flex:1;min-width:80px}#labClock{width:7.5em;text-align:right}
 #labPlay{min-width:92px}
 #labInputs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;margin:12px 0;border-block:1px solid #ffffff24;padding:12px 0 6px}
@@ -98,7 +110,7 @@ h2{font:400 21px/1.15 Limelight,Futura,sans-serif;margin:20px 0 8px}h2:first-chi
 #lab #labFire:hover{background:#f64294;color:white}
 @media(max-width:640px){
  #lab{padding:12px;font-size:14px}#lab h2{font-size:29px}#lab button{padding-inline:10px}#lab .row{gap:5px}
- #labRead{display:block}#labRead .equation{font-size:21px}
+ #arc{height:clamp(152px,24vh,230px)}#labRead .equation{font-size:21px}
  #labInputs{grid-template-columns:1fr;gap:0;margin-block:6px;padding:4px 0}
  #labInputs label{display:grid;grid-template-columns:66px 1fr 100px;align-items:center}
  #labInputs output{order:2;text-align:right}#labPlay{min-width:68px}
@@ -106,7 +118,13 @@ h2{font:400 21px/1.15 Limelight,Futura,sans-serif;margin:20px 0 8px}h2:first-chi
  #traceNote:not([hidden]) ~ #say{top:auto;bottom:25px;font-size:13px;padding:6px 10px;max-width:calc(100% - 16px)}
  #traceNote:not([hidden]) ~ #help{display:none}
  #lab #labSlow{padding-inline:6px}#labClock{width:6.8em}
- #traceNote .equation{font-size:19px}#traceNote span{font-size:13px}
+ #traceNote{padding:4px 6px 4px 9px;gap:4px}#traceNote .equation{font-size:18px}#traceNote .pointPin,#lab .pointPin{display:grid;place-items:center;flex:none;padding:0;width:44px;height:44px;color:#91fff6;background:#332743;border:1px solid #91fff64d}
+.pointPin svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;transform:rotate(32deg)}
+#traceNote .pointPin[aria-pressed=true],#lab .pointPin[aria-pressed=true]{color:#140d27;background:#8cfff2}
+.pointPin[aria-pressed=true] svg{transform:none;fill:currentColor}
+.pointPin:disabled{opacity:.4;cursor:default}
+#traceNumbers,#labNumbers{font:italic 17px/1.4 Georgia,serif;color:#ffd2eb;font-variant-numeric:tabular-nums}
+#traceNote span,#traceNote #traceNumbers{font-size:13px}
 }
 </style>
 </head><body>
@@ -116,7 +134,10 @@ h2{font:400 21px/1.15 Limelight,Futura,sans-serif;margin:20px 0 8px}h2:first-chi
 <div id="scale" hidden><div id="barT"></div><div id="bar"></div></div>
 <div id="pad" hidden><div id="nub"></div></div>
 <svg id="traceInk" hidden aria-hidden="true"><path id="leader" fill="none" stroke="#ffb5df" stroke-width="1.5"/><circle id="pin" r="4" fill="white" stroke="#ff258e" stroke-width="2"/></svg>
-<button id="traceNote" hidden aria-haspopup="dialog"><span class="equation">a↓ = (ωr + vₛ)² / r</span><span id="traceValue"></span><span id="traceCue" class="cue"></span></button>
+<div id="traceNote" hidden>
+  <button id="traceOpen" aria-haspopup="dialog"><span class="equation">a↓ = (ωr + vₛ)² / r</span><span id="traceNumbers"></span><span id="traceValue"></span><span id="traceCue" class="cue"></span></button>
+  <button id="tracePin" class="pointPin" aria-label="Pin formula to trail" title="Pin formula to trail" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h-2l1 6 3 2v2H5v-2l3-2 1-6H7zM12 16v6"/></svg></button>
+</div>
 <dialog id="lab" aria-labelledby="labTitle">
   <div class="row"><h2 id="labTitle">Throw lab</h2><div class="seg" role="group" aria-label="Reference frame"><button id="labRing">Ring</button><button id="labSpace">Space</button></div><button id="labClose" aria-label="Close throw lab">×</button></div>
   <div id="labPlot">
@@ -132,7 +153,7 @@ h2{font:400 21px/1.15 Limelight,Futura,sans-serif;margin:20px 0 8px}h2:first-chi
     <p class="minor"><span id="labDistance"></span><span id="labEvent"></span></p>
   </div>
   <div class="row"><button id="labPlay">Replay</button><button id="labSlow" aria-label="Quarter speed">¼×</button><input id="labTime" type="range" min="0" max="1000" value="0" aria-label="Flight time"><output id="labClock" for="labTime"></output></div>
-  <div id="labRead"><div><div class="equation" id="labMath"></div><div class="mint" id="labResult"></div></div><p id="labWhy"></p></div>
+  <div id="labRead"><div id="labFormula"><div><div class="equation" id="labMath"></div><div id="labNumbers"></div><div class="mint" id="labResult"></div></div><button id="labPin" class="pointPin" aria-label="Pin formula to trail" title="Pin formula to trail" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h-2l1 6 3 2v2H5v-2l3-2 1-6H7zM12 16v6"/></svg></button></div><p id="labWhy"></p></div>
   <p class="minor" id="labTerms"></p>
   <div id="labInputs">
     <label>Spinward <output id="vsOut" for="vsLab"></output><input type="range" step="0.1" id="vsLab"></label>

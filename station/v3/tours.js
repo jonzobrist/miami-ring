@@ -64,7 +64,7 @@ const TOURS = {
 const AUTO_MUSIC = false; // music stays off until someone presses Music or M; set true and the speedboat tour starts it by itself
 const SKY0 = 0; // where the stars and Earth stand as the speedboat sets off
 const SKY1 = 0; // and for the day tour
-const BALLK = ['S', 'h', 'z', 'vs', 'vh', 'vz', 't', 'live', 'n'];
+const BALLK = ['S', 'h', 'z', 'vs', 'vh', 'vz', 't', 'live', 'n', 'leg'];
 const snap = () => ({ me: { ...me }, hd: car.hd, v: car.v, steer: car.steer, cruise: car.cruise, demo: car.demo, uturn: car.uturn, chase, felt, floatT, auto: auto && { ...auto }, balls: balls.map(o => { o.all = o.tr; const s = { o, len: o.tr.length }; for (const k of BALLK) s[k] = o[k]; return s; }) });
 function load(s) {
   Object.assign(me, s.me); for (const k of ['hd', 'v', 'steer', 'cruise', 'demo', 'uturn']) car[k] = s[k]; chase = s.chase; felt = s.felt; floatT = s.floatT; auto = s.auto && { ...s.auto };
