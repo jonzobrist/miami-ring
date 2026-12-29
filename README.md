@@ -95,6 +95,11 @@ select a point after a bounce, the lab starts that flight at the bounce. Press *
 The floating equation fades after five seconds. Toggle the pin next to the equation in the scene or the
 lab to keep it on the trail. Unpin it to let it fade again. You can still select a trail after the label fades.
 
+The pink trail and its dashed comparison fade together. The closer you are to any part of the pink
+trail, the longer it lasts. Allow five minutes under 10 m, three minutes from 10 to 30 m, and one
+minute beyond 30 m. Moving changes the fade rate without resetting the timer. Pinning the equation
+pauses the fade. After the trail disappears, **P** can still replay the latest throw.
+
 Drag the pink curve in the lab or change the spinward, upward and across speeds. The dashed mint line
 keeps the original flight in view.
 Try **Stop in space** to cancel the spin, then **Throw in 3D** to replay from the original release point.
@@ -173,7 +178,7 @@ any changes.
 ## Test it
 
 The checks drive a hidden copy of Chrome and expect it in `/Applications` on a Mac. Build the test page first, and stay
-in the `station` folder. The full list has 43 checks and takes about two minutes:
+in the `station` folder. The full list has 44 checks and takes about two minutes:
 
 ```bash
 tr '\n' '\0' < dk/run.txt | xargs -0 -P4 -I{} zsh -c '{}'

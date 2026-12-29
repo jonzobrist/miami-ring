@@ -41,3 +41,4 @@ perl -e "alarm 170; exec @ARGV" node shot.mjs dk/throws.json >| tl5/throws.txt 2
 perl -e "alarm 170; exec @ARGV" node shot.mjs dk/throws.json dist/calm.html >| tl5/throws-calm.txt 2>&1
 perl -e "alarm 170; exec @ARGV" node shot.mjs dk/throws.json dist/none.html >| tl5/throws-none.txt 2>&1
 perl -e "alarm 170; exec @ARGV" node shot.mjs dk/bounce.json >| tl5/bounce.txt 2>&1
+perl -e "alarm 170; exec @ARGV" node shot.mjs dk/fade.json >| tl5/fade.txt 2>&1

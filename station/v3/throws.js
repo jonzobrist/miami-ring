@@ -11,6 +11,40 @@ const Throws = (() => {
   // Each trail sample carries its time and the last collision, if any.
   // Re-evaluate free flight at the selected time instead of averaging speeds.
   let marker, newest, pinned = false, expires = 0, leg, picked;
+  const isPinned = o => pinned && marker?.ball === o;
+
+  // Measure to the nearest segment of the pink path in 3D. Using ring
+  // coordinates transformed about the player also handles the seam and hub.
+  function lifetime(o) {
+    const outside = st.view === 'out', eye = outside ? camera(0) : me;
+    const S = outside ? (orb.az - spin) * R : eye.S, pos = [0, eye.h, eye.z];
+    const first = o.tr[0];
+    let a = toCam(first[0], first[1], first[2], S, pos), seconds = 60;
+    if (dot(a, a) < 100) return 300;
+    for (let i = 1; i <= o.tr.length; i++) {
+      const p = o.tr[i], b = p ? toCam(p[0], p[1], p[2], S, pos) : toCam(o.S, o.h, o.z, S, pos);
+      const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2];
+      const u = clamp(-(a[0] * x + a[1] * y + a[2] * z) / (x * x + y * y + z * z || 1), 0, 1);
+      const d2 = (a[0] + u * x) ** 2 + (a[1] + u * y) ** 2 + (a[2] + u * z) ** 2;
+      if (d2 < 100) return 300;
+      if (d2 <= 900) seconds = 180;
+      a = b;
+    }
+    return seconds;
+  }
+  // Spend a fraction of the lifetime each step. Crossing a distance boundary
+  // changes the rate without making a trail jump in brightness or reappear.
+  function age(o, dt) {
+    if (o.trailAge >= 1 || (!sim && isPinned(o))) return;
+    o.trailAge += dt / lifetime(o);
+    if (o.trailAge >= 1 - 1e-10) {
+      o.trailAge = 1;
+      // Keep the launch for P. Recorded tours share the samples across frames.
+      if (!sim) { o.tr = []; o.gh = []; }
+    }
+  }
+  const opacity = o => 1 - ss(.15, 1, o.trailAge);
+
   const origin = (ball, leg) => {
     if (!leg) return { ...ball.start };
     const { ds, t, ...state } = leg;
@@ -61,6 +95,9 @@ const Throws = (() => {
     }
     if (!marker || (last !== newest && !pinned)) mark(last, null, 0, true);
     newest = last;
+    if (marker.ball.trailAge >= 1) {
+      note.hidden = true; ink.setAttribute('hidden', ''); return;
+    }
     // Follow a short stretch of a fresh throw before settling on a point.
     if (!pinned && marker.auto && marker.ball === last && !last.leg && marker.t < .3 && last.t > marker.t)
       mark(last, null, Math.min(last.t, .3), true);
@@ -97,7 +134,7 @@ const Throws = (() => {
     const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     let best = e.pointerType === 'mouse' ? 10 : 20, match;
     for (const o of balls.slice().reverse()) {
-      if (!eligible(o)) continue;
+      if (!eligible(o) || o.trailAge >= 1) continue;
       let a, prev;
       for (const p of [...o.tr, [o.S, o.h, o.z, o.t, o.leg]]) {
         const b = screen(p);
@@ -210,8 +247,8 @@ const Throws = (() => {
     setText('labTerms', (space ? 'v₀ₓ is the initial speed along the tangent, including spin. t is time in seconds.' :
       'At this point, ωr is the ring speed and vₛ the ball’s spinward speed relative to it (m/s). r is distance to the axis (m). a↓ measures how fast upward speed decreases.') +
       ' Across is perpendicular to this view.');
-    $('labPin').disabled = changed();
-    $('labPin').title = changed() ? 'Throw in 3D to pin this new path' : pinned ? 'Unpin formula' : 'Pin formula to trail';
+    $('labPin').disabled = changed() || selected.trailAge >= 1;
+    $('labPin').title = $('labPin').disabled ? 'Throw in 3D to pin this path' : pinned ? 'Unpin formula' : 'Pin formula to trail';
   }
   function update() {
     flight = changed() ? forecast(shot) : base;
@@ -289,5 +326,5 @@ const Throws = (() => {
   };
   arc.onlostpointercapture = () => { drag = null; if (lab.open) plot(); };
   new ResizeObserver(() => { if (lab.open) plot(); }).observe(arc);
-  return { project, pick, latest, active: () => lab.open, tick(dt) { if (playing) scrub(elapsed + dt * (slowMotion ? .25 : 1)); } };
+  return { age, opacity, isPinned, project, pick, latest, active: () => lab.open, tick(dt) { if (playing) scrub(elapsed + dt * (slowMotion ? .25 : 1)); } };
 })();
