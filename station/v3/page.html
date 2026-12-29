@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Miami ring station</title>
-<meta name="claude:search" content="A 3D ring space station with the real streets, buildings and hotels of Miami wrapped round the inside, styled like a neon crime show. Walk Ocean Drive with mouse look, cruise it in a convertible, race a speedboat to downtown, meet an alligator, fly, ride a lift to the weightless hub, jump off it or look from outside, at day, sunset or night, with optional music. Eleven guided tours, one docking a shuttle in the hub, with rewind. Change the ring from 120 m to 2,000 km and set its spin, with true spin gravity. Also: space habitat, Stanford torus, O'Neill cylinder or Bishop ring simulator.">
+<meta name="claude:search" content="A 3D ring space station with the real streets, buildings and hotels of Miami wrapped round the inside, styled like a neon crime show. Walk Ocean Drive with mouse look, cruise it in a convertible, race a speedboat to downtown, meet an alligator, fly, ride a lift to the weightless hub, jump off it or look from outside, at day, sunset or night, with optional music. Eleven guided tours, one docking a shuttle in the hub, with rewind. Change the ring from 120 m to 2,000 km and set its spin, with true spin gravity. Select a ball trail to replay and edit its flight in the throw lab. Also: space habitat, Stanford torus, O'Neill cylinder or Bishop ring simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Yellowtail&family=Limelight&display=swap">
 <style>
@@ -65,12 +65,83 @@ h2{font:400 21px/1.15 Limelight,Futura,sans-serif;margin:20px 0 8px}h2:first-chi
 @media(max-width:380px){#head dl{gap:9px}#head dt{font-size:13px}#head dd{font-size:16px}}
 @media(max-height:640px){#deck{max-height:44vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+
+/* A leader points back into the 3D scene. Only the writing takes clicks. */
+#traceInk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 3px #fa0080)}
+#traceNote{position:absolute;top:0;left:0;width:max-content;max-width:calc(100% - 20px);padding:7px 15px 9px;border-radius:16px;text-align:left;color:white;background:linear-gradient(115deg,#100923e8,#130726ac);box-shadow:0 0 25px #17012777;line-height:1.3}
+#traceNote:hover,#traceNote:focus-visible{background:#180e30;outline:1px solid #ff80ca}
+.equation{font:italic 26px/1.25 Georgia,serif;white-space:nowrap;color:#fff;text-shadow:0 0 4px #ff1482,0 0 12px #ff1482,0 0 20px #ff1482}
+#traceNote span{display:block;font-size:14px}#traceNote .equation{font-size:24px}
+#traceNote .cue{color:#8cfff2;font-weight:500}#traceNote .cue::after{content:' ↗'}
+.held #traceNote{pointer-events:none}
+#lab{--bg:#120e28;--ink:#b7fff6;--red:#ff57a7;--fill:#302046;width:min(810px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);padding:20px 24px;border:1px solid #b56eb0;border-radius:24px;background:linear-gradient(140deg,#20102f,#0a1125 74%);box-shadow:0 0 52px #ff007433;color:#fbf6ff;font-size:16px;overflow:auto;font-variant-numeric:tabular-nums}
+#lab::backdrop{background:#050416a8;backdrop-filter:blur(4px)}
+#lab h2{margin:0 auto 0 0;font:400 38px/1 Yellowtail,cursive;text-shadow:0 0 12px #ff198c}
+#lab .seg{width:auto}#lab button{padding-inline:16px}#lab #labSlow{padding-inline:10px}#lab button:hover{color:#170a26;background:#f9d8f2}
+#lab button[aria-pressed=true]{background:#8cfff2;color:#081124}
+#labClose{min-width:44px;font-size:24px}
+#lab .minor{color:#d6c9e4;font-size:14px}#lab .mint{color:#8cfff2}#siteKey{color:#ffda71}#labCredit{text-align:right;margin-top:6px;font-size:13px}#labCredit a{color:inherit}
+#labPlot{position:relative;margin:12px 0 6px;border-radius:16px;background:linear-gradient(#40366155 1px,transparent 1px),linear-gradient(90deg,#40366155 1px,transparent 1px),#09091c;background-size:28px 28px;overflow:hidden}
+#arc{height:clamp(152px,30vh,285px);display:block;width:100%;cursor:grab;touch-action:none}
+#arc:active{cursor:grabbing}
+#arc path,#arc circle{vector-effect:non-scaling-stroke}
+#curve,#marble{filter:drop-shadow(0 0 5px #ff0079)}
+#labPlot p{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+#labPlot p:first-child{top:8px}#labPlot p:last-child{bottom:8px}
+#labRead{display:flex;align-items:center;gap:22px;margin:10px 0 6px}
+#labRead p{flex:1;line-height:1.3}
+#labTime{flex:1;min-width:80px}#labClock{width:7.5em;text-align:right}
+#labPlay{min-width:92px}
+#labInputs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;margin:12px 0;border-block:1px solid #ffffff24;padding:12px 0 6px}
+#labInputs output{float:right;color:#8cfff2}#labInputs label{white-space:nowrap}
+#labFire{background:#ca0b68;font-weight:500;margin-left:auto}
+#lab #labFire:hover{background:#f64294;color:white}
+@media(max-width:640px){
+ #lab{padding:12px;font-size:14px}#lab h2{font-size:29px}#lab button{padding-inline:10px}#lab .row{gap:5px}
+ #labRead{display:block}#labRead .equation{font-size:21px}
+ #labInputs{grid-template-columns:1fr;gap:0;margin-block:6px;padding:4px 0}
+ #labInputs label{display:grid;grid-template-columns:66px 1fr 100px;align-items:center}
+ #labInputs output{order:2;text-align:right}#labPlay{min-width:68px}
+ #lab .minor{font-size:13px}#labPlot{margin-top:8px}
+ #traceNote:not([hidden]) ~ #say{top:auto;bottom:25px;font-size:13px;padding:6px 10px;max-width:calc(100% - 16px)}
+ #traceNote:not([hidden]) ~ #help{display:none}
+ #lab #labSlow{padding-inline:6px}#labClock{width:6.8em}
+ #traceNote .equation{font-size:19px}#traceNote span{font-size:13px}
+}
+</style>
+</head><body>
 <main id="view">
 <canvas id="c" tabindex="0" aria-label="3D view of the ring station. Click it to look around with the mouse."></canvas><div id="dot" hidden></div>
 <div id="head"><div><h1>Magic City</h1><p id="where"></p></div><dl><div id="mHw" hidden><dt id="mHl">Height</dt><dd id="mH"></dd></div><div><dt id="mGl">Gravity you feel</dt><dd id="mG">1 g</dd></div><div><dt>Spin</dt><dd id="mSpin"></dd></div><div><dt>Floor speed</dt><dd id="mRim"></dd></div></dl></div>
 <div id="scale" hidden><div id="barT"></div><div id="bar"></div></div>
 <div id="pad" hidden><div id="nub"></div></div>
+<svg id="traceInk" hidden aria-hidden="true"><path id="leader" fill="none" stroke="#ffb5df" stroke-width="1.5"/><circle id="pin" r="4" fill="white" stroke="#ff258e" stroke-width="2"/></svg>
+<button id="traceNote" hidden aria-haspopup="dialog"><span class="equation">a↓ = (ωr + vₛ)² / r</span><span id="traceValue"></span><span id="traceCue" class="cue"></span></button>
+<dialog id="lab" aria-labelledby="labTitle">
+  <div class="row"><h2 id="labTitle">Throw lab</h2><div class="seg" role="group" aria-label="Reference frame"><button id="labRing">Ring</button><button id="labSpace">Space</button></div><button id="labClose" aria-label="Close throw lab" autofocus>×</button></div>
+  <div id="labPlot">
+    <p class="minor"><span>Drag the pink path</span><span id="siteKey" hidden>● Release site</span><span class="mint" id="labCompare"></span></p>
+    <svg id="arc" role="img" aria-label="Flight in the plane of rotation">
+      <path id="arcFloor" fill="none" stroke="#88b9ce" stroke-width="1.5"/>
+      <path id="originalArc" fill="none" stroke="#7efaea" stroke-width="2" stroke-dasharray="5 6"/>
+      <path id="curve" fill="none" stroke="#ff50ac" stroke-width="3.5" stroke-linecap="round"/>
+      <circle id="releasePoint" r="5" fill="#140e2c" stroke="#ffa8db" stroke-width="2"/>
+      <circle id="site" r="6" fill="#ffda71"/>
+      <circle id="marble" r="7" fill="white" stroke="#ff359a" stroke-width="3"/>
+    </svg>
+    <p class="minor"><span id="labDistance"></span><span id="labEvent"></span></p>
+  </div>
+  <div class="row"><button id="labPlay">Replay</button><button id="labSlow" aria-label="Quarter speed">¼×</button><input id="labTime" type="range" min="0" max="1000" value="0" aria-label="Flight time"><output id="labClock" for="labTime"></output></div>
+  <div id="labRead"><div><div class="equation" id="labMath"></div><div class="mint" id="labResult"></div></div><p id="labWhy"></p></div>
+  <p class="minor" id="labTerms"></p>
+  <div id="labInputs">
+    <label>Spinward <output id="vsOut" for="vsLab"></output><input type="range" step="0.1" id="vsLab"></label>
+    <label>Up <output id="vhOut" for="vhLab"></output><input type="range" step="0.1" id="vhLab"></label>
+    <label>Across <output id="vzOut" for="vzLab"></output><input type="range" step="0.1" id="vzLab"></label>
+  </div>
+  <div class="row"><button id="labReset">Reset</button><button id="labStill">Stop in space</button><button id="labFire">Throw in 3D</button></div>
+  <p id="labCredit" class="minor">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+</dialog>
 <p id="say" role="status"></p>
 <div id="player" role="group" aria-label="Tour player" hidden><button type="button" id="tRew" aria-label="Rewind" title="Rewind (J)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5v14l-9-7zM21 5v14l-9-7z"/></svg></button><button type="button" id="tPlay" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="tIcon" d=""/></svg></button><button type="button" id="tFf" aria-label="Fast forward" title="Fast forward (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5v14l9-7zM3 5v14l9-7z"/></svg></button><div id="tPane"><p><span id="tName"></span><span id="tTime"></span></p><input id="tSeek" type="range" min="0" max="60" step="0.05" value="0" aria-label="Position in the tour"></div><button type="button" id="tEnd">Take over</button></div><p id="help"></p><p id="credit">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p><p id="boot">Rolling Miami round the ring…</p>
 <div id="nogl" hidden>This page draws its station with WebGL2, which this browser has turned off or does not support. Try a current version of Chrome, Edge, Firefox or Safari.</div>

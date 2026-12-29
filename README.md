@@ -81,6 +81,22 @@ The slider covers everything from 120 m to 2,000 km, with shortcuts for these si
 
 Thrown balls, jumps and falls follow the true paths for the ring's size and spin.
 
+## Try the throw lab
+
+Drop a ball with **G** on the 120 m wheel. Watch where the pink path meets the floor. Why does it land
+behind the spot directly under your hand? Press **P** or click the neon equation to pause the scene.
+Switch between **Ring** and **Space** and scrub through the same flight. In space the ball travels straight
+while the gold dot marks the release point moving with the ring.
+
+Throw a ball with **F**. Press Esc to free the mouse and click any pink trail. Drag the pink curve in the
+lab or change the spinward, upward and across speeds. The dashed mint line keeps the original flight in view.
+Try **Stop in space** to cancel the spin, then **Throw in 3D** to replay from the original release point.
+**Reset** restores the selected launch before replay. Closing the lab leaves the scene untouched.
+
+The diagram shows the plane of rotation up to the first contact or 12 seconds. Speed across the ring
+can still bring the ball to a side wall. Short flights start at quarter speed. With reduced motion, press
+Play to start.
+
 ## Controls
 
 Click the picture to look around with the mouse, and press Esc to free it.
@@ -93,7 +109,7 @@ Click the picture to look around with the mouse, and press Esc to free it.
 | Flying | W A S D to fly, E and Q for up and down, Shift for speed |
 | Docking the shuttle | W for forward, S for back, A and D to roll |
 | Tours | J, K and L to rewind, pause and fast-forward |
-| Anywhere | F throws a ball, G drops one, N changes the time of day, M turns the music on or off, H hides the controls |
+| Anywhere | F throws a ball, G drops one, P opens the latest throw, N changes the time of day, M turns the music on or off, H hides the controls |
 
 Music is off until you turn it on. The page plays it on its own small synth. During the docking tour, that's
 *The Blue Danube* (Johann Strauss II, 1867).
@@ -137,6 +153,7 @@ These paths are inside it:
 | `v3/tours.js` | The guided tours |
 | `v3/music.js`, `waltz.js` | The synth and the waltz |
 | `v3/phys.js` | Spin and gravity maths |
+| `v3/throws.js` | Trail selection, flight diagram and throw replay |
 | `osm/`, `convert.mjs` | Map downloads, and the script that lays them along the ring |
 | `sculpt/` | Scripts that generate the people, cars and alligator |
 | `dist/` | Built pages |
@@ -149,7 +166,7 @@ any changes.
 ## Test it
 
 The checks drive a hidden copy of Chrome and expect it in `/Applications` on a Mac. Build the test page first, and stay
-in the `station` folder. The full list has 39 checks and takes about two minutes:
+in the `station` folder. The full list has 42 checks and takes about two minutes:
 
 ```bash
 tr '\n' '\0' < dk/run.txt | xargs -0 -P4 -I{} zsh -c '{}'

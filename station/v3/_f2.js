@@ -120,6 +120,7 @@ function draw(dt) {
   } else if (!late) { gl.disable(gl.DEPTH_TEST); use(PR.sky); full(); gl.enable(gl.DEPTH_TEST); }
   city('', 1e9); things(''); BOAT.hullDraw(PR.prop); DOCK.draw(Sc, cam); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); CAR.draw(); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); CROWD.draw({ uTm: time, ...(dk ? DOCK.lamp : {}) }); if (!out) GATOR.draw(); green(''); inst(PR.prop, PV.tuft.v, PV.tuft.n, PV.tuft.c, DS); inst(PR.spoke, spV, spB.length / 2, SPOKES, D0); if (!direct) sheet(PR.ground, 'ground', wa); sheet(PR.hull, 'hull'); if (late) { use(PR.sky); full(); }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (!out) CAR.draw(1); signs();
+  Throws.project(Sc, ey, cam.B, tx, ty);
   const rb = []; for (const q of bo) for (const sd of [-1, 1]) { const pts = []; for (let i = 0; i < 14; i++) pts.push(toCam(Sc + q.x - q.dir * (4 + i * 3.4), .07, q.z + sd * (.7 + i * .42), Sc, ey)); wake(rb, pts, .34); }
   for (const o of balls) { const f = p => toCam(p[0], p[1], p[2], Sc, ey); if (o.gh.length > 1) ribbon(rb, o.gh.filter((_, i) => i % 3 === 0 || i === o.gh.length - 1).map(f), [.35, .98, .92, .8], .016, .5); ribbon(rb, [...o.tr, [o.S, o.h, o.z]].map(f), [1, .16, .52, .95], .026); }
   if (dk) DOCK.jets(rb, DOCK.toEye(Sc, cam)); if (!out) DAY.trails(rb, p => toCam(p[0], p[1], p[2], Sc, ey), cam); if (rb.length) { fill(ribB, new Float32Array(rb)); use(PR.rib); gl.bindVertexArray(ribV); gl.drawArrays(gl.TRIANGLES, 0, rb.length / 7); }

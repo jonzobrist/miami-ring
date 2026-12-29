@@ -52,9 +52,14 @@ function goTo(D, g, dur = 3) { tween = { a: Math.log(st.D), b: Math.log(D), x0: 
 const balls = []; let say0 = 0;
 function say(t, ms = 6500) { if (sim) return; setText('say', t); $('say').classList.add('on'); say0 = performance.now() + ms; }
 function launch(vs, vh, vz, drop) {
-  if (st.view === 'out') return say('Go inside to throw things.'); if (DOCK.on()) return say('Not in the cockpit, please.', 2500); if (balls.length > 5) balls.shift();
+  if (st.view === 'out') return say('Go inside to throw things.'); if (DOCK.on()) return say('Not in the cockpit, please.', 2500);
   const h = me.h + (drop ? 1.66 : 1.55), f = drop ? .7 : .45, z = me.z + Math.sin(me.yaw) * f, S = me.S + Math.cos(me.yaw) * f * R / Math.max(R - me.h, 1);
-  const o = { S, h, z, vs: vs + me.vs, vh: vh + me.vh, vz: vz + me.vz, t: 0, live: true, n: 0, tr: [[S, h, z]], S0: S, drop }; balls.push(o);
+  castBall({ S, h, z, vs: vs + me.vs, vh: vh + me.vh, vz: vz + me.vz, drop });
+}
+function castBall(start) {
+  if (balls.length > 5) balls.shift();
+  const { S, h, z, drop } = start;
+  const o = { ...start, start, t: 0, live: true, n: 0, tr: [[S, h, z]], S0: S, drop }; balls.push(o);
   // the path instinct expects: the same throw under steady, straight-down gravity
   const g = w * w * R, gh = []; if (g > .01) { let t = 0; const dt = .01, rho = R - h; let x = 0, y = 0; while (t < 60) { x = o.vs * t; y = o.vh * t - g * t * t / 2; const r = Math.hypot(x, y - rho); if (r > R) break; gh.push([S + Math.atan2(x, rho - y) * R, R - r, z + o.vz * t]); t += dt; } o.gS = S + Math.atan2(x, rho - y) * R; o.gz = z + o.vz * t; } o.gh = gh;
 }
@@ -78,7 +83,7 @@ function stepBall(o, dt) {
 const key = {}, pad = { x: 0, y: 0 }; let auto = null, jump = false, flyK = 1, liftT = 0, liftDir = 1, felt = 1, eyeDip = 0;
 const PATH = 2.5; // the seaward pavement of Ocean Drive
 const blocked = (S, z) => { if (me.h > 2) return false; const a = mapOf(S), b = mapOf(me.S); return !!bAt(a.m, dOf(z), .45) && !bAt(b.m, dOf(me.z), .4) || spokeNear(S, z, .4) && !spokeNear(me.S, me.z, .35); };
-function wrapS() { const S1 = wrapTo(me.S, C); if (S1 !== me.S) { const d = S1 - me.S; me.S = S1; for (const o of balls) { o.S += d; o.S0 += d; o.gS += d; o.tr.forEach(p => p[0] += d); o.gh.forEach(p => p[0] += d); } } }
+function wrapS() { const S1 = wrapTo(me.S, C); if (S1 !== me.S) { const d = S1 - me.S; me.S = S1; for (const o of balls) { o.S += d; o.S0 += d; o.start.S += d; if (o.gS !== undefined) o.gS += d; o.tr.forEach(p => p[0] += d); o.gh.forEach(p => p[0] += d); } } }
 function stepMe(dt) {
   let f = (key.KeyW || key.ArrowUp ? 1 : 0) - (key.KeyS || key.ArrowDown ? 1 : 0) - pad.y, r = (key.KeyD || key.ArrowRight ? 1 : 0) - (key.KeyA || key.ArrowLeft ? 1 : 0) + pad.x, run = key.ShiftLeft || key.ShiftRight || Math.hypot(pad.x, pad.y) > .92; if (sim) { f = r = 0; run = false; } if (DOCK.on()) { auto = null; jump = false; return DOCK.step(dt, f, r); }
   if (st.view === 'drive') return stepCar(dt, f, r);
@@ -189,6 +194,7 @@ const boatLane = w => Math.max(.42 * w, Math.min(.58 * w, 13)); // far enough ou
 function boats(Sc) { const o = [], w0 = dm.sea - dm.sand; if (w0 < 13) return o; const n = Math.max(1, Math.round(C / 300)), gap = C / n, k0 = Math.round(Sc / gap); for (let i = -2; i <= 2; i++) for (const dir of [1, -1]) { const k = k0 + i, id = ((k % n) + n) % n; if (n < 4 && Math.abs(i) > n / 2) continue; const v = 13 + 7 * hs(id, dir + 1, 51), x = wrapTo(((id + .5 * (dir > 0)) * gap + dir * v * time) - Sc, C), z = dm.zB + dm.sand + (dir > 0 ? boatLane(w0) : w0 * (w0 < 31 ? .82 : .74)) + Math.min(2, w0 * .04) * Math.sin(time * .2 + id); o.push({ x, z, dir, id, y: .06 * Math.sin(time * 2.1 + id) }); } return o; }
 const STILL = new Set(['lamp', 'shade', 'tower', 'bird']), shV = new Map(), pS = m => { if (!shV.has(m)) shV.set(m, mesh(palmLow, 9, [[0, 3, 0], [1, 3, 3], [2, 3, 6]], [m.i, 5, [[3, 4, 0], [4, 1, 4]], 1])); return shV.get(m); }, palmLow = weld(palm(5, 3, 24, 3), 9);
 function wake(out, pts, a) { for (let i = 0; i < pts.length - 1; i++) { const p = pts[i], q = pts[i + 1], f = a * (1 - i / pts.length), g = a * (1 - (i + 1) / pts.length), wa = .16 + i * .05, v = (o, z, k) => out.push(o[0], o[1], o[2] + z, .95, .97, 1, k); v(p, -wa, f); v(p, wa, f); v(q, wa, g); v(p, -wa, f); v(q, wa, g); v(q, -wa, g); } }
+//@THROWS
 //@FRAME
 // ---------- loop ----------
 let last = 0, hud = 0, avg = 16; const ride = { S: 0, z: 0, y: 0 };
@@ -197,7 +203,9 @@ function step(dt) { if (!sunny?.hold) { const g = MOODS.indexOf(st.mood), k = dt
   if (tween) { tween.t += dt / tween.dur; const u = ss(0, 1, tween.t), last = tween.t >= 1; st.x = mix(tween.x0, tween.x1, u); const T = tween; resize(last ? T.end : Math.exp(mix(T.a, T.b, u))); if (last) tween = null; }
   if (st.view !== 'out') { const n = Math.ceil(dt / .012); for (let i = 0; i < n; i++) stepMe(dt / n); } balls.forEach(o => stepBall(o, dt)); }
 function tick(t) {
-  const raw = t - last, dt = clamp(raw / 1000, .001, .05); last = t; if (refit) { refit = false; fit(); } edgeTurn(dt); step(dt); draw(dt);
+  const raw = t - last, dt = clamp(raw / 1000, .001, .05); last = t;
+  if (Throws.active()) { Throws.tick(dt); requestAnimationFrame(tick); return; }
+  if (refit) { refit = false; fit(); } edgeTurn(dt); step(dt); draw(dt);
   if (raw < 200) { avg += (raw - avg) * .05; if (avg > 25 && ++slow > 40) { slow = 0; if (scale > .75) { scale *= .85; refit = true; } else if (level > 1) level = 1; else if (scale > .55) { scale *= .85; refit = true; } else if (level && avg > 40) level = 0; } else if (avg < 17.6 && (scale < 1 || level < TOP && again) && ++fast > 240) { fast = 0; if (scale < 1) { scale = Math.min(1, scale * 1.1); refit = true; } else { level++; again--; } } }
   if (t - hud > 90) { hud = t; const o = st.view === 'out', dr = st.view === 'drive'; setText('mG', o ? num(st.x ** 2, 2) + ' g' : num(felt, 2) + ' g'); setText('mGl', o ? 'Gravity at the floor' : me.air ? 'You feel, in mid-air' : 'Gravity you feel'); $('mHw').hidden = o || st.view === 'foot' && !me.air; setText('mHl', DOCK.on() ? DOCK.hud()[0] : DAY.on() ? 'Local time' : dr ? car.boat ? 'Boat' : 'Car' : 'Height'); setText('mH', DOCK.on() ? DOCK.hud()[1] : DAY.on() ? DAY.clockAt(tour.t) : dr ? num(Math.abs(car.v) * 2.23694) + ' mph' : dist(Math.max(me.h, 0))); setText('where', o ? 'The Magic City from outside' : DOCK.on() ? DOCK.where() : placeName()); $('dot').hidden = !held || dr || touring() || DOCK.on(); if (tour) tourHud(); if (t > say0 && !touring()) $('say').classList.remove('on'); }
   requestAnimationFrame(tick);
@@ -242,6 +250,8 @@ $('tries').onclick = e => { const b = e.target.closest('button'); if (b) { TRY[b
 const MOVE = /^(Key[WASD]|Arrow(Up|Down|Left|Right))$/;
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; const inp = e.target.matches?.('input'), btn = e.target.matches?.('button'), k = e.code;
+  if (Throws.active()) return;
+  if (k === 'KeyP' && !e.repeat) return Throws.latest();
   if (k === 'Escape' && held === 'soft') release(); if (inp && /^Arrow/.test(k)) return; if (btn && (k === 'Space' || k === 'Enter')) return;
   if (/^Arrow|Space/.test(k)) e.preventDefault(); if (tour && !e.repeat) { if (k === 'KeyK' || k === 'Space' && touring()) return playPause(); if (k === 'KeyJ') return wind(-1); if (k === 'KeyL') return wind(1); if (MOVE.test(k) || k === 'KeyF' || k === 'KeyG' || k === 'Space') leaveTour(); }
   key[k] = true; if (k === 'Space') jump = true; if (e.repeat) return;
@@ -253,7 +263,7 @@ addEventListener('keyup', e => key[e.code] = false); addEventListener('blur', ()
 let held = '', canLock = false, retry = 0; const edge = { x: 0, y: 0 };
 function hold(v) { held = v; edge.x = edge.y = 0; document.body.classList.toggle('held', !!v); setHelp(); }
 function release() { if (held === 'lock') document.exitPointerLock?.(); if (held) hold(''); }
-function refused() { if (held) return; if (!canLock) return hold('soft'); if (!retry) retry = setTimeout(() => { retry = 0; if (!held && st.view !== 'out') lock(); }, 1300); } // browsers make you wait a moment after Esc
+function refused() { if (held || Throws.active()) return; if (!canLock) return hold('soft'); if (!retry) retry = setTimeout(() => { retry = 0; if (!held && st.view !== 'out') lock(); }, 1300); } // browsers make you wait a moment after Esc
 function lock() { if (!cv.requestPointerLock) return refused(); try { cv.requestPointerLock()?.catch?.(refused); } catch { refused(); } }
 document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement === cv) { canLock = true; clearTimeout(retry); retry = 0; hold('lock'); } else if (held === 'lock') hold(''); });
 document.addEventListener('pointerlockerror', refused);
@@ -270,6 +280,7 @@ cv.addEventListener('mouseleave', () => edge.x = edge.y = 0);
 function edgeTurn(dt) { if (held === 'soft') { const f = v => Math.sign(v) * Math.max(0, Math.abs(v) - .7) / .3; if (f(edge.x) || f(edge.y)) turn(f(edge.x) * 2.4 * dt, -f(edge.y) * .8 * dt); } }
 const ptr = new Map(); let pin = 0;
 cv.addEventListener('pointerdown', e => {
+  if (!held && !e.button && !ptr.size && Throws.pick(e)) return;
   if (e.pointerType === 'mouse' && st.view !== 'out') { cv.focus({ preventScroll: true }); if (e.button) return; if (!held) lock(); else if (touring()) playPause(); else { leaveTour(); throwBall(); } return; }
   cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); pin = 0; cv.focus({ preventScroll: true });
 });

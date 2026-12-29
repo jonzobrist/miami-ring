@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Miami ring station</title>
-<meta name="claude:search" content="A 3D ring space station with the real streets, buildings and hotels of Miami wrapped round the inside, styled like a neon crime show. Walk Ocean Drive with mouse look, cruise it in a convertible, race a speedboat to downtown, meet an alligator, fly, ride a lift to the weightless hub, jump off it or look from outside, at day, sunset or night, with optional music. Eleven guided tours, one docking a shuttle in the hub, with rewind. Change the ring from 120 m to 2,000 km and set its spin, with true spin gravity. Also: space habitat, Stanford torus, O'Neill cylinder or Bishop ring simulator.">
+<meta name="claude:search" content="A 3D ring space station with the real streets, buildings and hotels of Miami wrapped round the inside, styled like a neon crime show. Walk Ocean Drive with mouse look, cruise it in a convertible, race a speedboat to downtown, meet an alligator, fly, ride a lift to the weightless hub, jump off it or look from outside, at day, sunset or night, with optional music. Eleven guided tours, one docking a shuttle in the hub, with rewind. Change the ring from 120 m to 2,000 km and set its spin, with true spin gravity. Select a ball trail to replay and edit its flight in the throw lab. Also: space habitat, Stanford torus, O'Neill cylinder or Bishop ring simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Yellowtail&family=Limelight&display=swap">
 <style>
@@ -65,12 +65,83 @@ h2{font:400 21px/1.15 Limelight,Futura,sans-serif;margin:20px 0 8px}h2:first-chi
 @media(max-width:380px){#head dl{gap:9px}#head dt{font-size:13px}#head dd{font-size:16px}}
 @media(max-height:640px){#deck{max-height:44vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+
+/* A leader points back into the 3D scene. Only the writing takes clicks. */
+#traceInk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 3px #fa0080)}
+#traceNote{position:absolute;top:0;left:0;width:max-content;max-width:calc(100% - 20px);padding:7px 15px 9px;border-radius:16px;text-align:left;color:white;background:linear-gradient(115deg,#100923e8,#130726ac);box-shadow:0 0 25px #17012777;line-height:1.3}
+#traceNote:hover,#traceNote:focus-visible{background:#180e30;outline:1px solid #ff80ca}
+.equation{font:italic 26px/1.25 Georgia,serif;white-space:nowrap;color:#fff;text-shadow:0 0 4px #ff1482,0 0 12px #ff1482,0 0 20px #ff1482}
+#traceNote span{display:block;font-size:14px}#traceNote .equation{font-size:24px}
+#traceNote .cue{color:#8cfff2;font-weight:500}#traceNote .cue::after{content:' ↗'}
+.held #traceNote{pointer-events:none}
+#lab{--bg:#120e28;--ink:#b7fff6;--red:#ff57a7;--fill:#302046;width:min(810px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);padding:20px 24px;border:1px solid #b56eb0;border-radius:24px;background:linear-gradient(140deg,#20102f,#0a1125 74%);box-shadow:0 0 52px #ff007433;color:#fbf6ff;font-size:16px;overflow:auto;font-variant-numeric:tabular-nums}
+#lab::backdrop{background:#050416a8;backdrop-filter:blur(4px)}
+#lab h2{margin:0 auto 0 0;font:400 38px/1 Yellowtail,cursive;text-shadow:0 0 12px #ff198c}
+#lab .seg{width:auto}#lab button{padding-inline:16px}#lab #labSlow{padding-inline:10px}#lab button:hover{color:#170a26;background:#f9d8f2}
+#lab button[aria-pressed=true]{background:#8cfff2;color:#081124}
+#labClose{min-width:44px;font-size:24px}
+#lab .minor{color:#d6c9e4;font-size:14px}#lab .mint{color:#8cfff2}#siteKey{color:#ffda71}#labCredit{text-align:right;margin-top:6px;font-size:13px}#labCredit a{color:inherit}
+#labPlot{position:relative;margin:12px 0 6px;border-radius:16px;background:linear-gradient(#40366155 1px,transparent 1px),linear-gradient(90deg,#40366155 1px,transparent 1px),#09091c;background-size:28px 28px;overflow:hidden}
+#arc{height:clamp(152px,30vh,285px);display:block;width:100%;cursor:grab;touch-action:none}
+#arc:active{cursor:grabbing}
+#arc path,#arc circle{vector-effect:non-scaling-stroke}
+#curve,#marble{filter:drop-shadow(0 0 5px #ff0079)}
+#labPlot p{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+#labPlot p:first-child{top:8px}#labPlot p:last-child{bottom:8px}
+#labRead{display:flex;align-items:center;gap:22px;margin:10px 0 6px}
+#labRead p{flex:1;line-height:1.3}
+#labTime{flex:1;min-width:80px}#labClock{width:7.5em;text-align:right}
+#labPlay{min-width:92px}
+#labInputs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;margin:12px 0;border-block:1px solid #ffffff24;padding:12px 0 6px}
+#labInputs output{float:right;color:#8cfff2}#labInputs label{white-space:nowrap}
+#labFire{background:#ca0b68;font-weight:500;margin-left:auto}
+#lab #labFire:hover{background:#f64294;color:white}
+@media(max-width:640px){
+ #lab{padding:12px;font-size:14px}#lab h2{font-size:29px}#lab button{padding-inline:10px}#lab .row{gap:5px}
+ #labRead{display:block}#labRead .equation{font-size:21px}
+ #labInputs{grid-template-columns:1fr;gap:0;margin-block:6px;padding:4px 0}
+ #labInputs label{display:grid;grid-template-columns:66px 1fr 100px;align-items:center}
+ #labInputs output{order:2;text-align:right}#labPlay{min-width:68px}
+ #lab .minor{font-size:13px}#labPlot{margin-top:8px}
+ #traceNote:not([hidden]) ~ #say{top:auto;bottom:25px;font-size:13px;padding:6px 10px;max-width:calc(100% - 16px)}
+ #traceNote:not([hidden]) ~ #help{display:none}
+ #lab #labSlow{padding-inline:6px}#labClock{width:6.8em}
+ #traceNote .equation{font-size:19px}#traceNote span{font-size:13px}
+}
+</style>
+</head><body>
 <main id="view">
 <canvas id="c" tabindex="0" aria-label="3D view of the ring station. Click it to look around with the mouse."></canvas><div id="dot" hidden></div>
 <div id="head"><div><h1>Magic City</h1><p id="where"></p></div><dl><div id="mHw" hidden><dt id="mHl">Height</dt><dd id="mH"></dd></div><div><dt id="mGl">Gravity you feel</dt><dd id="mG">1 g</dd></div><div><dt>Spin</dt><dd id="mSpin"></dd></div><div><dt>Floor speed</dt><dd id="mRim"></dd></div></dl></div>
 <div id="scale" hidden><div id="barT"></div><div id="bar"></div></div>
 <div id="pad" hidden><div id="nub"></div></div>
+<svg id="traceInk" hidden aria-hidden="true"><path id="leader" fill="none" stroke="#ffb5df" stroke-width="1.5"/><circle id="pin" r="4" fill="white" stroke="#ff258e" stroke-width="2"/></svg>
+<button id="traceNote" hidden aria-haspopup="dialog"><span class="equation">a↓ = (ωr + vₛ)² / r</span><span id="traceValue"></span><span id="traceCue" class="cue"></span></button>
+<dialog id="lab" aria-labelledby="labTitle">
+  <div class="row"><h2 id="labTitle">Throw lab</h2><div class="seg" role="group" aria-label="Reference frame"><button id="labRing">Ring</button><button id="labSpace">Space</button></div><button id="labClose" aria-label="Close throw lab" autofocus>×</button></div>
+  <div id="labPlot">
+    <p class="minor"><span>Drag the pink path</span><span id="siteKey" hidden>● Release site</span><span class="mint" id="labCompare"></span></p>
+    <svg id="arc" role="img" aria-label="Flight in the plane of rotation">
+      <path id="arcFloor" fill="none" stroke="#88b9ce" stroke-width="1.5"/>
+      <path id="originalArc" fill="none" stroke="#7efaea" stroke-width="2" stroke-dasharray="5 6"/>
+      <path id="curve" fill="none" stroke="#ff50ac" stroke-width="3.5" stroke-linecap="round"/>
+      <circle id="releasePoint" r="5" fill="#140e2c" stroke="#ffa8db" stroke-width="2"/>
+      <circle id="site" r="6" fill="#ffda71"/>
+      <circle id="marble" r="7" fill="white" stroke="#ff359a" stroke-width="3"/>
+    </svg>
+    <p class="minor"><span id="labDistance"></span><span id="labEvent"></span></p>
+  </div>
+  <div class="row"><button id="labPlay">Replay</button><button id="labSlow" aria-label="Quarter speed">¼×</button><input id="labTime" type="range" min="0" max="1000" value="0" aria-label="Flight time"><output id="labClock" for="labTime"></output></div>
+  <div id="labRead"><div><div class="equation" id="labMath"></div><div class="mint" id="labResult"></div></div><p id="labWhy"></p></div>
+  <p class="minor" id="labTerms"></p>
+  <div id="labInputs">
+    <label>Spinward <output id="vsOut" for="vsLab"></output><input type="range" step="0.1" id="vsLab"></label>
+    <label>Up <output id="vhOut" for="vhLab"></output><input type="range" step="0.1" id="vhLab"></label>
+    <label>Across <output id="vzOut" for="vzLab"></output><input type="range" step="0.1" id="vzLab"></label>
+  </div>
+  <div class="row"><button id="labReset">Reset</button><button id="labStill">Stop in space</button><button id="labFire">Throw in 3D</button></div>
+  <p id="labCredit" class="minor">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+</dialog>
 <p id="say" role="status"></p>
 <div id="player" role="group" aria-label="Tour player" hidden><button type="button" id="tRew" aria-label="Rewind" title="Rewind (J)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5v14l-9-7zM21 5v14l-9-7z"/></svg></button><button type="button" id="tPlay" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="tIcon" d=""/></svg></button><button type="button" id="tFf" aria-label="Fast forward" title="Fast forward (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5v14l9-7zM3 5v14l9-7z"/></svg></button><div id="tPane"><p><span id="tName"></span><span id="tTime"></span></p><input id="tSeek" type="range" min="0" max="60" step="0.05" value="0" aria-label="Position in the tour"></div><button type="button" id="tEnd">Take over</button></div><p id="help"></p><p id="credit">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p><p id="boot">Rolling Miami round the ring…</p>
 <div id="nogl" hidden>This page draws its station with WebGL2, which this browser has turned off or does not support. Try a current version of Chrome, Edge, Firefox or Safari.</div>
@@ -1412,9 +1483,14 @@ function goTo(D, g, dur = 3) { tween = { a: Math.log(st.D), b: Math.log(D), x0: 
 const balls = []; let say0 = 0;
 function say(t, ms = 6500) { if (sim) return; setText('say', t); $('say').classList.add('on'); say0 = performance.now() + ms; }
 function launch(vs, vh, vz, drop) {
-  if (st.view === 'out') return say('Go inside to throw things.'); if (DOCK.on()) return say('Not in the cockpit, please.', 2500); if (balls.length > 5) balls.shift();
+  if (st.view === 'out') return say('Go inside to throw things.'); if (DOCK.on()) return say('Not in the cockpit, please.', 2500);
   const h = me.h + (drop ? 1.66 : 1.55), f = drop ? .7 : .45, z = me.z + Math.sin(me.yaw) * f, S = me.S + Math.cos(me.yaw) * f * R / Math.max(R - me.h, 1);
-  const o = { S, h, z, vs: vs + me.vs, vh: vh + me.vh, vz: vz + me.vz, t: 0, live: true, n: 0, tr: [[S, h, z]], S0: S, drop }; balls.push(o);
+  castBall({ S, h, z, vs: vs + me.vs, vh: vh + me.vh, vz: vz + me.vz, drop });
+}
+function castBall(start) {
+  if (balls.length > 5) balls.shift();
+  const { S, h, z, drop } = start;
+  const o = { ...start, start, t: 0, live: true, n: 0, tr: [[S, h, z]], S0: S, drop }; balls.push(o);
   // the path instinct expects: the same throw under steady, straight-down gravity
   const g = w * w * R, gh = []; if (g > .01) { let t = 0; const dt = .01, rho = R - h; let x = 0, y = 0; while (t < 60) { x = o.vs * t; y = o.vh * t - g * t * t / 2; const r = Math.hypot(x, y - rho); if (r > R) break; gh.push([S + Math.atan2(x, rho - y) * R, R - r, z + o.vz * t]); t += dt; } o.gS = S + Math.atan2(x, rho - y) * R; o.gz = z + o.vz * t; } o.gh = gh;
 }
@@ -1438,7 +1514,7 @@ function stepBall(o, dt) {
 const key = {}, pad = { x: 0, y: 0 }; let auto = null, jump = false, flyK = 1, liftT = 0, liftDir = 1, felt = 1, eyeDip = 0;
 const PATH = 2.5; // the seaward pavement of Ocean Drive
 const blocked = (S, z) => { if (me.h > 2) return false; const a = mapOf(S), b = mapOf(me.S); return !!bAt(a.m, dOf(z), .45) && !bAt(b.m, dOf(me.z), .4) || spokeNear(S, z, .4) && !spokeNear(me.S, me.z, .35); };
-function wrapS() { const S1 = wrapTo(me.S, C); if (S1 !== me.S) { const d = S1 - me.S; me.S = S1; for (const o of balls) { o.S += d; o.S0 += d; o.gS += d; o.tr.forEach(p => p[0] += d); o.gh.forEach(p => p[0] += d); } } }
+function wrapS() { const S1 = wrapTo(me.S, C); if (S1 !== me.S) { const d = S1 - me.S; me.S = S1; for (const o of balls) { o.S += d; o.S0 += d; o.start.S += d; if (o.gS !== undefined) o.gS += d; o.tr.forEach(p => p[0] += d); o.gh.forEach(p => p[0] += d); } } }
 function stepMe(dt) {
   let f = (key.KeyW || key.ArrowUp ? 1 : 0) - (key.KeyS || key.ArrowDown ? 1 : 0) - pad.y, r = (key.KeyD || key.ArrowRight ? 1 : 0) - (key.KeyA || key.ArrowLeft ? 1 : 0) + pad.x, run = key.ShiftLeft || key.ShiftRight || Math.hypot(pad.x, pad.y) > .92; if (sim) { f = r = 0; run = false; } if (DOCK.on()) { auto = null; jump = false; return DOCK.step(dt, f, r); }
   if (st.view === 'drive') return stepCar(dt, f, r);
@@ -2107,6 +2183,236 @@ const boatLane = w => Math.max(.42 * w, Math.min(.58 * w, 13)); // far enough ou
 function boats(Sc) { const o = [], w0 = dm.sea - dm.sand; if (w0 < 13) return o; const n = Math.max(1, Math.round(C / 300)), gap = C / n, k0 = Math.round(Sc / gap); for (let i = -2; i <= 2; i++) for (const dir of [1, -1]) { const k = k0 + i, id = ((k % n) + n) % n; if (n < 4 && Math.abs(i) > n / 2) continue; const v = 13 + 7 * hs(id, dir + 1, 51), x = wrapTo(((id + .5 * (dir > 0)) * gap + dir * v * time) - Sc, C), z = dm.zB + dm.sand + (dir > 0 ? boatLane(w0) : w0 * (w0 < 31 ? .82 : .74)) + Math.min(2, w0 * .04) * Math.sin(time * .2 + id); o.push({ x, z, dir, id, y: .06 * Math.sin(time * 2.1 + id) }); } return o; }
 const STILL = new Set(['lamp', 'shade', 'tower', 'bird']), shV = new Map(), pS = m => { if (!shV.has(m)) shV.set(m, mesh(palmLow, 9, [[0, 3, 0], [1, 3, 3], [2, 3, 6]], [m.i, 5, [[3, 4, 0], [4, 1, 4]], 1])); return shV.get(m); }, palmLow = weld(palm(5, 3, 24, 3), 9);
 function wake(out, pts, a) { for (let i = 0; i < pts.length - 1; i++) { const p = pts[i], q = pts[i + 1], f = a * (1 - i / pts.length), g = a * (1 - (i + 1) / pts.length), wa = .16 + i * .05, v = (o, z, k) => out.push(o[0], o[1], o[2] + z, .95, .97, 1, k); v(p, -wa, f); v(p, wa, f); v(q, wa, g); v(p, -wa, f); v(q, wa, g); v(q, -wa, g); } }
+// Pick the actual ribbon in camera space. The saved launch stays independent
+// of the moving ball, including after a bounce, a lap or a change of view.
+const Throws = (() => {
+  const lab = $('lab'), note = $('traceNote'), ink = $('traceInk'), arc = $('arc');
+  const components = ['vs', 'vh', 'vz'], radial = o => R - o.h;
+  const tangent = o => w * radial(o) + o.vs;
+  const fall = o => tangent(o) ** 2 / radial(o);
+  const eligible = o => o && (!touring() || tour.id === 'orbit') && !tween && st.view !== 'out' && !DOCK.on() &&
+    o.start.h > .16 && o.start.h < roofAt(o.start.z) - .2 && Math.abs(o.start.z) < dm.W / 2 - .3;
+  let left = false, screen, selected, original, shot, space, flight, base, map, drag, playing, elapsed, slowMotion;
+  function project(Sc, ey, [right, up, back], tx, ty) {
+    const last = balls.findLast(eligible);
+    if (!last) {
+      if (!note.hidden) { note.hidden = true; ink.setAttribute('hidden', ''); }
+      screen = null; return;
+    }
+    const W = view.clientWidth, H = view.clientHeight;
+    screen = p => {
+      const q = toCam(...p, Sc, ey), z = -dot(back, q);
+      return z > .05 ? [(1 + dot(right, q) / (tx * z)) * W / 2, (1 - dot(up, q) / (ty * z)) * H / 2] : null;
+    };
+    if (touring() || document.body.classList.contains('bare')) {
+      note.hidden = true; ink.setAttribute('hidden', ''); return;
+    }
+    // Anchor the writing near the start, where it won't follow the bounces.
+    let anchor;
+    for (let i = Math.min(last.tr.length - 1, 22); i >= 0; i--) {
+      const p = screen(last.tr[i]);
+      if (p && p[0] > 0 && p[0] < W && p[1] > 0 && p[1] < H) { anchor = p; break; }
+    }
+    note.hidden = false;
+    setText('traceValue', num(fall(last.start) / G, 2) + ' g downward at release');
+    setText('traceCue', held ? 'P · Explore throw' : anchor ? (touch ? 'Tap path to explore' : 'Click path to explore') : 'Explore last throw');
+    const a = note.offsetWidth, b = note.offsetHeight;
+    const [x, y] = anchor || [W, H / 2];
+    // Leave a little room around the crosshair so the label doesn't flip
+    // sides each time a throw crosses the middle of the screen.
+    if (Math.abs(x - W / 2) > 20) left = x > W / 2;
+    const bottom = Math.max(8, H - b - (W <= 640 ? 88 : 122));
+    const Y = W <= 640 ? Math.min(bottom, 128) : clamp(y - b - 42, Math.min(bottom, 76), bottom);
+    const minX = !$('pad').hidden && Y + b > H - 162 ? 138 : 8;
+    const X = clamp(left ? x - a - 60 : x + 60, minX, W - a - 8);
+    note.style.transform = 'translate(' + Math.round(X) + 'px,' + Math.round(Y) + 'px)';
+    ink.toggleAttribute('hidden', !anchor);
+    if (anchor) {
+      const end = X + (x < X + a / 2 ? 14 : a - 14);
+      $('pin').setAttribute('cx', x); $('pin').setAttribute('cy', y);
+      $('leader').setAttribute('d', 'M' + x + ' ' + y + ' L' + end + ' ' + (Y + b - 3));
+    }
+  }
+  function pick(e) {
+    if (!screen) return false;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = e.pointerType === 'mouse' ? 10 : 20, match;
+    for (const o of balls.slice().reverse()) {
+      if (!eligible(o)) continue;
+      let a;
+      for (const p of [...o.tr, [o.S, o.h, o.z]]) {
+        const b = screen(p);
+        if (a && b) {
+          const d = segD(x, y, a, b);
+          if (d < best) { best = d; match = o; }
+        }
+        a = b;
+      }
+    }
+    if (match) open(match);
+    return !!match;
+  }
+
+  // Same free flight as the game. Stop the lesson at the first contact
+  // because a reflected ball has a different starting velocity.
+  function forecast(o) {
+    const contact = q => q.h <= .16 ? 'Floor' : q.h >= roofAt(q.z) - .2 ? 'Roof' :
+      Math.abs(q.z) >= dm.W / 2 - .3 ? 'Side wall' : '';
+    let end = 12, event = 'Preview', lo = 0;
+    for (let i = 1; i <= 12 * 120; i++) {
+      let hi = i / 120;
+      const hit = contact(fly({ ...o }, hi, w, R));
+      if (hit) {
+        for (let k = 0; k < 14; k++) {
+          const t = (lo + hi) / 2;
+          if (contact(fly({ ...o }, t, w, R))) hi = t; else lo = t;
+        }
+        end = hi; event = hit; break;
+      }
+      lo = hi;
+    }
+    return { end, event };
+  }
+  // Side view in the spin plane, in metres from release. The axial
+  // component still matters for a collision with the curved roof or walls.
+  function point(o, t) {
+    const r = radial(o), x = tangent(o) * t, y = o.vh * t;
+    if (space) return [x, y];
+    const c = Math.cos(w * t), s = Math.sin(w * t);
+    return [x * c + (y - r) * s, r + (y - r) * c - x * s];
+  }
+  // The point fixed to the ring where the ball was released.
+  const site = t => [radial(shot) * Math.sin(w * t), radial(shot) * (1 - Math.cos(w * t))];
+  const samples = (o, end) => Array.from({ length: 121 }, (_, i) => point(o, i * end / 120));
+  const move = (id, [x, y]) => { $(id).setAttribute('cx', x); $(id).setAttribute('cy', y); };
+  const changed = () => components.some(k => original[k] !== shot[k]);
+  function plot() {
+    const W = arc.clientWidth, H = arc.clientHeight, trail = samples(shot, flight.end);
+    const old = changed() ? samples(original, base.end) : [];
+    if (!drag) {
+      const sites = space ? trail.map((_, i) => site(i * flight.end / 120)) : [];
+      const all = trail.concat(old, sites), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+      const l = Math.min(...xs, -.3), r = Math.max(...xs, .3), b = Math.min(...ys, Math.max(-2, .16 - shot.h)), t = Math.max(...ys, .3);
+      const scale = Math.min((W - 60) / (r - l), (H - 84) / (t - b));
+      map = ([x, y]) => [W / 2 + (x - (l + r) / 2) * scale, H / 2 - (y - (b + t) / 2) * scale];
+      map.scale = scale;
+    }
+    const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + map(p).join(' ')).join('');
+    $('curve').setAttribute('d', path(trail)); $('originalArc').setAttribute('d', path(old));
+    move('releasePoint', map([0, 0]));
+    const [cx, cy] = map([0, radial(shot)]);
+    const radius = R * map.scale;
+    // A whole Bishop ring can be millions of pixels across. Draw only the
+    // visible floor here to avoid loss of precision in SVG arc rendering.
+    const floor = radius > 4 * W ? Array.from({ length: 65 }, (_, i) => {
+      const x = i * W / 64;
+      return (i ? 'L' : 'M') + x + ' ' + (cy + Math.sqrt(radius ** 2 - (x - cx) ** 2));
+    }).join('') : `M${cx - radius} ${cy}a${radius} ${radius} 0 1 0 ${2 * radius} 0a${radius} ${radius} 0 1 0 ${-2 * radius} 0`;
+    $('arcFloor').setAttribute('d', floor);
+    $('site').toggleAttribute('hidden', !space);
+    $('siteKey').hidden = !space;
+    setText('labCompare', old.length ? '┄ Original' : '');
+    setText('labEvent', flight.event + ' · ' + num(flight.end, 2) + ' s');
+    scrub(elapsed);
+  }
+  function scrub(t) {
+    elapsed = clamp(t, 0, flight.end);
+    if (elapsed >= flight.end) playing = false;
+    const q = fly({ ...shot }, elapsed, w, R);
+    if (space) move('site', map(site(elapsed)));
+    move('marble', map(point(shot, elapsed)));
+    $('labTime').value = elapsed / flight.end * 1000;
+    setText('labClock', num(elapsed, 2) + ' / ' + num(flight.end, 2) + ' s');
+    setText('labDistance', 'Height ' + dist(q.h));
+    setText('labPlay', playing ? 'Pause' : elapsed === flight.end ? 'Replay' : 'Play');
+  }
+  function explain() {
+    const v = tangent(shot), still = Math.hypot(v, shot.vh, shot.vz) < 1e-8;
+    const spin = w * radial(shot);
+    setText('labMath', space ? 'x = (ωr + vₛ)t' : 'a↓ = (ωr + vₛ)² / r');
+    setText('labResult', space ? num(v, 2) + ' m/s tangentially' : num(fall(shot) / G, 2) + ' g downward at release');
+    const drop = !shot.vs && !shot.vh && !shot.vz && flight.event === 'Floor';
+    const drift = drop ? shot.S - fly({ ...shot }, flight.end, w, R).S : 0;
+    setText('labWhy', still ? (w ? 'The throw cancels the spin. The ball stays still in space as the floor turns beneath it.' : 'No spin and no launch speed. The ball stays where you let go.') :
+      space ? 'The ball flies straight. The gold dot follows the release point on the ring. x measures distance along the initial tangent.' :
+      !w ? 'With no spin the ball travels straight. The curved floor can still meet it.' :
+      drop ? 'The ball lands ' + dist(drift) + ' behind the release point. As it moves away from the axis, its angle changes more slowly than the floor’s.' :
+      Math.abs(v) > spin ? 'The ball moves faster around the axis than a dropped ball. Its height curves downward more sharply. Try reducing Spinward.' :
+      Math.abs(v) < spin ? 'Throwing against the spin reduces the initial downward acceleration of the ball’s height. Try Stop in space.' :
+      'Even a dropped ball keeps the ring’s sideways speed. It flies straight in space while the floor curves up to meet it.');
+    setText('labTerms', (space ? 't is time since release. ' : 'a↓ is the rate at which upward speed decreases. ') +
+      'At release, spin ω gives the ball ' + num(spin, 2) + ' m/s at radius r = ' + dist(radial(shot)) +
+      '. Add its spinward speed vₛ relative to the ring. Across is perpendicular to this view.');
+  }
+  function update() {
+    flight = changed() ? forecast(shot) : base;
+    for (const k of components) {
+      const input = $(k + 'Lab'), limit = Math.max(40, Math.ceil(Math.abs(shot[k])), Math.ceil(Math.abs(original[k])), +input.max);
+      input.min = -limit; input.max = limit; input.value = shot[k];
+      setText(k + 'Out', num(shot[k], 1) + ' m/s');
+    }
+    $('labRing').setAttribute('aria-pressed', !space); $('labSpace').setAttribute('aria-pressed', space);
+    explain(); plot();
+  }
+  function open(o) {
+    if (!eligible(o) || lab.open) return;
+    clearTimeout(retry); retry = 0; release();
+    selected = o; original = { ...o.start }; shot = { ...original }; base = forecast(original);
+    space = false; playing = !calm; elapsed = 0; drag = null;
+    for (const k of components) $(k + 'Lab').max = 40;
+    slowMotion = base.end < 1;
+    $('labSlow').setAttribute('aria-pressed', slowMotion);
+    lab.showModal(); update(); lab.scrollTop = 0;
+  }
+  const latest = () => open(balls.findLast(eligible));
+  note.onclick = latest;
+  $('labClose').onclick = () => lab.close();
+  $('labFire').onclick = () => {
+    lab.close(); leaveTour();
+    const index = balls.indexOf(selected);
+    if (index < 0) return;
+    balls.splice(index, 1);
+    $('say').classList.remove('on');
+    castBall({ ...shot, drop: !changed() && original.drop });
+  };
+  $('labSlow').onclick = () => { slowMotion = !slowMotion; $('labSlow').setAttribute('aria-pressed', slowMotion); };
+  $('labPlay').onclick = () => { playing = !playing; scrub(elapsed >= flight.end ? 0 : elapsed); };
+  $('labTime').oninput = e => { playing = false; scrub(flight.end * e.target.value / 1000); };
+  $('labReset').onclick = () => { shot = { ...original }; playing = false; elapsed = 0; update(); };
+  $('labStill').onclick = () => { shot.vs = -w * radial(shot); shot.vh = shot.vz = 0; playing = false; elapsed = 0; update(); };
+  $('labRing').onclick = () => { space = false; update(); };
+  $('labSpace').onclick = () => { space = true; update(); };
+  for (const k of components) $(k + 'Lab').oninput = e => {
+    shot[k] = +e.target.value; playing = false; elapsed = 0; update();
+  };
+  // At fixed time the inverse of the frame rotation turns a screen drag
+  // into a velocity change. Keep the scale fixed until the pointer lifts.
+  arc.onpointerdown = e => {
+    if (drag || e.button) return;
+    const rect = arc.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
+    let near = 26, index = -1;
+    samples(shot, flight.end).forEach((p, i) => {
+      const [a, b] = map(p), d = Math.hypot(a - x, b - y);
+      if (d <= near) { near = d; index = i; }
+    });
+    if (index < 0) return;
+    playing = false; scrub(flight.end * Math.max(index, 12) / 120);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: elapsed, vs: shot.vs, vh: shot.vh };
+    arc.setPointerCapture(e.pointerId);
+  };
+  arc.onpointermove = e => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const angle = space ? 0 : w * drag.t, c = Math.cos(angle), s = Math.sin(angle);
+    const dx = (e.clientX - drag.x) / (map.scale * drag.t), dy = (drag.y - e.clientY) / (map.scale * drag.t);
+    const limit = k => Math.max(40, Math.abs(drag[k]));
+    shot.vs = clamp(drag.vs + dx * c - dy * s, -limit('vs'), limit('vs'));
+    shot.vh = clamp(drag.vh + dx * s + dy * c, -limit('vh'), limit('vh'));
+    elapsed = drag.t; update();
+  };
+  arc.onlostpointercapture = () => { drag = null; if (lab.open) plot(); };
+  new ResizeObserver(() => { if (lab.open) plot(); }).observe(arc);
+  return { project, pick, latest, active: () => lab.open, tick(dt) { if (playing) scrub(elapsed + dt * (slowMotion ? .25 : 1)); } };
+})();
 // ---------- frames: storage for light, shadows, reflections and the film chain ----------
 const DFMT = REV ? [gl.DEPTH_COMPONENT32F, gl.FLOAT] : [gl.DEPTH_COMPONENT24, gl.UNSIGNED_INT], CFMT = HDR ? gl.RGBA16F : gl.RGBA8, BFMT = HDR && gl.getExtension('EXT_color_buffer_float') ? gl.R11F_G11F_B10F : CFMT;
 // 2 everything, 1 without contact shading and sun shafts, 0 without sun shadows. It steps down by itself if frames stay slow
@@ -2231,6 +2537,7 @@ function draw(dt) {
   } else if (!late) { gl.disable(gl.DEPTH_TEST); use(PR.sky); full(); gl.enable(gl.DEPTH_TEST); }
   city('', 1e9); if (LR) ledges('', LR); things(''); BOAT.hullDraw(PR.prop); DOCK.draw(Sc, cam); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); CROWD.draw({ uTm: time, ...(dk ? DOCK.lamp : {}) }); if (!out) GATOR.draw(); CAR.draw(); green(''); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); inst(PR.prop, PV.tuft.v, PV.tuft.n, PV.tuft.c, DS); inst(PR.spoke, spV, spB.length / 2, SPOKES, D0); if (!direct) sheet(PR.ground, 'ground', wa); sheet(PR.hull, 'hull'); if (late) { use(PR.sky); full(); }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (!out) { pools(); CAR.draw(1); } signs();
+  Throws.project(Sc, ey, cam.B, tx, ty);
   const rb = []; for (const q of bo) for (const sd of [-1, 1]) { const pts = []; for (let i = 0; i < 14; i++) pts.push(toCam(Sc + q.x - q.dir * (4 + i * 3.4), .07, q.z + sd * (.7 + i * .42), Sc, ey)); wake(rb, pts, .34); }
   for (const o of balls) { const f = p => toCam(p[0], p[1], p[2], Sc, ey); if (o.gh.length > 1) ribbon(rb, o.gh.filter((_, i) => i % 3 === 0 || i === o.gh.length - 1).map(f), [.35, .98, .92, .8], .016, .5); ribbon(rb, [...o.tr, [o.S, o.h, o.z]].map(f), [1, .16, .52, .95], .026); }
   if (dk) DOCK.jets(rb, DOCK.toEye(Sc, cam)); if (!out) DAY.trails(rb, p => toCam(p[0], p[1], p[2], Sc, ey), cam); if (rb.length) { fill(ribB, new Float32Array(rb)); use(PR.rib); gl.bindVertexArray(ribV); gl.drawArrays(gl.TRIANGLES, 0, rb.length / 7); }
@@ -2257,7 +2564,9 @@ function step(dt) { if (!sunny?.hold) { const g = MOODS.indexOf(st.mood), k = dt
   if (tween) { tween.t += dt / tween.dur; const u = ss(0, 1, tween.t), last = tween.t >= 1; st.x = mix(tween.x0, tween.x1, u); const T = tween; resize(last ? T.end : Math.exp(mix(T.a, T.b, u))); if (last) tween = null; }
   if (st.view !== 'out') { const n = Math.ceil(dt / .012); for (let i = 0; i < n; i++) stepMe(dt / n); } balls.forEach(o => stepBall(o, dt)); }
 function tick(t) {
-  const raw = t - last, dt = clamp(raw / 1000, .001, .05); last = t; if (refit) { refit = false; fit(); } edgeTurn(dt); step(dt); draw(dt);
+  const raw = t - last, dt = clamp(raw / 1000, .001, .05); last = t;
+  if (Throws.active()) { Throws.tick(dt); requestAnimationFrame(tick); return; }
+  if (refit) { refit = false; fit(); } edgeTurn(dt); step(dt); draw(dt);
   if (raw < 200) { avg += (raw - avg) * .05; if (avg > 25 && ++slow > 40) { slow = 0; if (scale > .75) { scale *= .85; refit = true; } else if (level > 1) level = 1; else if (scale > .55) { scale *= .85; refit = true; } else if (level && avg > 40) level = 0; } else if (avg < 17.6 && (scale < 1 || level < TOP && again) && ++fast > 240) { fast = 0; if (scale < 1) { scale = Math.min(1, scale * 1.1); refit = true; } else { level++; again--; } } }
   if (t - hud > 90) { hud = t; const o = st.view === 'out', dr = st.view === 'drive'; setText('mG', o ? num(st.x ** 2, 2) + ' g' : num(felt, 2) + ' g'); setText('mGl', o ? 'Gravity at the floor' : me.air ? 'You feel, in mid-air' : 'Gravity you feel'); $('mHw').hidden = o || st.view === 'foot' && !me.air; setText('mHl', DOCK.on() ? DOCK.hud()[0] : DAY.on() ? 'Local time' : dr ? car.boat ? 'Boat' : 'Car' : 'Height'); setText('mH', DOCK.on() ? DOCK.hud()[1] : DAY.on() ? DAY.clockAt(tour.t) : dr ? num(Math.abs(car.v) * 2.23694) + ' mph' : dist(Math.max(me.h, 0))); setText('where', o ? 'The Magic City from outside' : DOCK.on() ? DOCK.where() : placeName()); $('dot').hidden = !held || dr || touring() || DOCK.on(); if (tour) tourHud(); if (t > say0 && !touring()) $('say').classList.remove('on'); }
   requestAnimationFrame(tick);
@@ -2417,6 +2726,8 @@ $('tries').onclick = e => { const b = e.target.closest('button'); if (b) { TRY[b
 const MOVE = /^(Key[WASD]|Arrow(Up|Down|Left|Right))$/;
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; const inp = e.target.matches?.('input'), btn = e.target.matches?.('button'), k = e.code;
+  if (Throws.active()) return;
+  if (k === 'KeyP' && !e.repeat) return Throws.latest();
   if (k === 'Escape' && held === 'soft') release(); if (inp && /^Arrow/.test(k)) return; if (btn && (k === 'Space' || k === 'Enter')) return;
   if (/^Arrow|Space/.test(k)) e.preventDefault(); if (tour && !e.repeat) { if (k === 'KeyK' || k === 'Space' && touring()) return playPause(); if (k === 'KeyJ') return wind(-1); if (k === 'KeyL') return wind(1); if (MOVE.test(k) || k === 'KeyF' || k === 'KeyG' || k === 'Space') leaveTour(); }
   key[k] = true; if (k === 'Space') jump = true; if (e.repeat) return;
@@ -2428,7 +2739,7 @@ addEventListener('keyup', e => key[e.code] = false); addEventListener('blur', ()
 let held = '', canLock = false, retry = 0; const edge = { x: 0, y: 0 };
 function hold(v) { held = v; edge.x = edge.y = 0; document.body.classList.toggle('held', !!v); setHelp(); }
 function release() { if (held === 'lock') document.exitPointerLock?.(); if (held) hold(''); }
-function refused() { if (held) return; if (!canLock) return hold('soft'); if (!retry) retry = setTimeout(() => { retry = 0; if (!held && st.view !== 'out') lock(); }, 1300); } // browsers make you wait a moment after Esc
+function refused() { if (held || Throws.active()) return; if (!canLock) return hold('soft'); if (!retry) retry = setTimeout(() => { retry = 0; if (!held && st.view !== 'out') lock(); }, 1300); } // browsers make you wait a moment after Esc
 function lock() { if (!cv.requestPointerLock) return refused(); try { cv.requestPointerLock()?.catch?.(refused); } catch { refused(); } }
 document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement === cv) { canLock = true; clearTimeout(retry); retry = 0; hold('lock'); } else if (held === 'lock') hold(''); });
 document.addEventListener('pointerlockerror', refused);
@@ -2445,6 +2756,7 @@ cv.addEventListener('mouseleave', () => edge.x = edge.y = 0);
 function edgeTurn(dt) { if (held === 'soft') { const f = v => Math.sign(v) * Math.max(0, Math.abs(v) - .7) / .3; if (f(edge.x) || f(edge.y)) turn(f(edge.x) * 2.4 * dt, -f(edge.y) * .8 * dt); } }
 const ptr = new Map(); let pin = 0;
 cv.addEventListener('pointerdown', e => {
+  if (!held && !e.button && !ptr.size && Throws.pick(e)) return;
   if (e.pointerType === 'mouse' && st.view !== 'out') { cv.focus({ preventScroll: true }); if (e.button) return; if (!held) lock(); else if (touring()) playPause(); else { leaveTour(); throwBall(); } return; }
   cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); pin = 0; cv.focus({ preventScroll: true });
 });
